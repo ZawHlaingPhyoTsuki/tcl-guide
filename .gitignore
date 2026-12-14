@@ -9,7 +9,6 @@ build
 *.tsbuildinfo
 
 # Generated files
-apps/web/src/routeTree.gen.ts
 local.db
 local.db-*
 
@@ -39,8 +38,6 @@ yarn-error.log*
 lerna-debug.log*
 .pnpm-debug.log*
 
-# Turbo
-.turbo
 .nx
 
 # Better-T-Stack

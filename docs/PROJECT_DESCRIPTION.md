@@ -47,14 +47,15 @@ environment variable, and the dashboard layout redirects non-admins away.
 
 ## Tech snapshot
 
-- **Monorepo**: Turborepo + pnpm workspaces.
-- **Web** (`apps/web`): Next.js + React + Tailwind CSS, shadcn/ui components
+- **Repository**: two standalone pnpm projects (`web/`, `server/`), no shared
+  workspace or build tool.
+- **Web** (`web/`): Next.js + React + Tailwind CSS, shadcn/ui components
   (Base UI primitives) owned directly by the app.
-- **API** (`apps/server`): NestJS modular monolith — business modules under
+- **API** (`server/`): NestJS modular monolith — business modules under
   `src/modules/*` (areas, categories, places, uploads), Prisma + PostgreSQL,
   Better Auth, REST with OpenAPI/Swagger.
 - **Deploy**: Docker Compose (web + server).
-- **Env**: each app owns a `.env.schema`; Varlock generates typed accessors.
+- **Env**: each project owns an ignored `.env` file and a committed `.env.example`.
 
 See `README.md` for setup and scripts, `GLOSSARY.md` for domain language,
 `TODO.md` for the current task list, and `docs/adr/` for decisions.
