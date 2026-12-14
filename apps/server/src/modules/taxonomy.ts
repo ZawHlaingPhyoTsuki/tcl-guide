@@ -1,10 +1,10 @@
-export const withPlaceCount = { _count: { select: { places: true } } } as const;
+export const withProductCount = { _count: { select: { products: true } } } as const;
 
-type WithPlaceCount = { _count: { places: number } };
+type WithProductCount = { _count: { products: number } };
 
-export function toAdminItem<T extends WithPlaceCount>(
+export function toAdminItem<T extends WithProductCount>(
   item: T,
-): Omit<T, "_count"> & { placeCount: number } {
+): Omit<T, "_count"> & { productCount: number } {
   const { _count, ...rest } = item;
-  return { ...rest, placeCount: _count.places };
+  return { ...rest, productCount: _count.products };
 }

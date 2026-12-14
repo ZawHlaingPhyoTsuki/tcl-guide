@@ -13,15 +13,23 @@
 
 ## Next up
 
-- [ ] Define the v2 Prisma schema: Shop, Product, Variant, Category, Order,
-      OrderItem, merchant membership.
-- [ ] Decide order and payment status vocabularies and permitted transitions.
+- [x] Define the v2 Prisma schema: Shop, Product, Variant, Category, Order,
+      OrderItem (single shop owner for now).
+- [x] Decide order and payment status vocabularies (PENDING/CONFIRMED/
+      DELIVERED/CANCELLED; UNPAID/PAID).
 - [ ] Decide the money helper API (integer amount + currency, no FX).
 - [ ] Set up Better Auth roles: customer (optional account), merchant, admin.
-- [ ] Seed a demo shop, categories, and products for local development.
+- [x] Seed a demo shop, categories, and products for local development.
 
 ## Merchant
 
+- [ ] Shop creation rules:
+  - Signup defaults to `customer`.
+  - Customer creates a shop -> promoted to `merchant`.
+  - Merchant already owns a shop -> 409 Conflict on a second create (enforced by DB unique constraint).
+  - Admin attempts to create a shop -> 403 Forbidden.
+  - Merchant actions verify `shop.ownerId === session.user.id`.
+  - Admin demoting a merchant who still owns a shop must be blocked (admin rule).
 - [ ] Shop setup and edit form.
 - [ ] Product create/edit with publish, unpublish, archive.
 - [ ] Product image upload and ordering.
@@ -59,7 +67,6 @@
 
 ## Codebase
 
-- [ ] Retire v1 modules (places, areas, tags) from `apps/server` once v2
-      endpoints exist.
-- [ ] Retire v1 public pages and dashboard screens.
-- [ ] Update seeds and fixtures to the shop model.
+- [x] Retire v1 server modules (places, areas).
+- [ ] Retire v1 web pages and dashboard screens.
+- [x] Update seeds and fixtures to the shop model.

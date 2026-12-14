@@ -9,13 +9,23 @@ model User {
   sessions      Session[]
   accounts      Account[]
 
-  role       String?
-  banned     Boolean?  @default(false)
+  // Hand-maintained: auth:generate is not used, so this file is the source.
+  role       UserRole @default(customer)
+  banned     Boolean? @default(false)
   banReason  String?
   banExpires DateTime?
 
+  shop   Shop?   @relation("ShopOwner")
+  orders Order[] @relation("OrderCustomer")
+
   @@unique([email])
   @@map("user")
+}
+
+enum UserRole {
+  customer
+  merchant
+  admin
 }
 
 model Session {

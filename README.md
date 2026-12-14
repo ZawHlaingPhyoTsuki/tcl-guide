@@ -139,6 +139,6 @@ tcl-guide/
 - `pnpm run docker:logs`: Tail logs from the Docker Compose stack
 - `pnpm run docker:down`: Stop the Docker Compose stack
 
-## Better Auth Schema Generation
+## Auth schema
 
-After changing auth plugins or schema options, run `pnpm run auth:generate` from the project root. The script runs the Better Auth CLI through `varlock run` from `apps/server`, loading the auth instance from `src/services.ts`. Review the schema changes in `apps/server/prisma/schema/auth.prisma`, then push or migrate to apply them.
+`apps/server/prisma/schema/auth.prisma` is maintained by hand; the Better Auth CLI is not used. When changing auth plugins or schema options, edit that file directly, then create and apply a migration.

@@ -27,13 +27,13 @@ The public-facing view of a Shop at its shareable URL.
 _Avoid_: Shop page, Store
 
 **Product**:
-A sellable listing owned by a Shop. Has a name, price, currency, images,
-category, publication state, and optional Variants.
+A sellable listing owned by a Shop. Has a name, prices (dual currency: `priceMmk`
+and/or `priceThb`), images, category, publication state, and optional Variants.
 _Avoid_: Item, Listing (use Product), SKU (a SKU is a Variant-level code)
 
 **Variant**:
 An optional concrete option of a Product (for example size or color) with its
-own price and stock.
+own prices (`priceMmk` and/or `priceThb`) and stock.
 _Avoid_: Option, SKU (a SKU identifies a Variant, it is not the term)
 
 **Stock**:
@@ -69,7 +69,8 @@ _Avoid_: Cash payment, Offline payment
 **Money**:
 An amount stored as a whole integer in its Currency, with an explicit
 Currency code: MMK or THB. Both have no decimals. There is no implicit FX
-conversion.
+conversion. Products and variants can define dual pricing (`priceMmk` and
+`priceThb`), allowing either or both to be displayed.
 _Avoid_: Price (a Price is a Money amount on a Product), Float, Amount
 
 **Currency**:
@@ -86,6 +87,12 @@ _Avoid_: Cache, Audit copy
 A rating and comment from a Customer with an eligible completed purchase of
 the Product. Not part of the first release.
 _Avoid_: Rating, Feedback, Testimonial
+
+**Role**:
+The authorization level of a User: `customer` (default upon signup; can browse
+and place orders), `merchant` (owns and manages exactly one Shop and its listings),
+or `admin` (moderates shops, products, and categories).
+_Avoid_: UserType, PermissionGroup
 
 **Admin**:
 A platform user with the `admin` role who reviews Shops, moderates Products,

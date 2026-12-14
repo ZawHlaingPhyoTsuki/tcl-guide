@@ -11,13 +11,15 @@ squash after deploying.
 
 ## Migration history
 
-v2 starts a fresh migration baseline when Phase 1 lands. Record the baseline
-migration name here at that point.
+v2 started a fresh baseline on 2026-10-31: `20261031000000_init`. It replaces
+the v1 history (`20261007073603_init`) and creates the shop, catalog, and order
+tables. Dev databases must be reset before applying it.
 
-## Phase 1 — Schema (pending)
+## Phase 1 — Schema (done)
 
-`Shop`, `Product`, `Variant`, `Order`, `OrderItem`, `Category`, merchant
-membership; publication state, money + currency, order-item snapshots.
+`Shop`, `Product`, `ProductVariant`, `Category`, `Order`, `OrderItem`; product
+publication states, integer money with `Currency`, order-item snapshots. v1
+`Place`/`Area` models and modules removed.
 
 ## Phase 2 — Auth and merchant roles (pending)
 
