@@ -8,7 +8,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useDictionary } from "@/i18n/dictionary-provider";
@@ -33,8 +32,6 @@ export function MobilePublicMenu() {
       <DropdownMenuContent align="end" className="w-48 sm:hidden">
         <DropdownMenuItem render={<Link href="/about" />}>{t.nav.about}</DropdownMenuItem>
         <DropdownMenuItem render={<Link href="/contact" />}>{t.nav.contact}</DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem render={<Link href="/login" />}>{t.nav.login}</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

@@ -34,11 +34,10 @@ pnpm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000). Create the single admin
-account using `ADMIN_EMAIL` from `.env`. The Better Auth CLI prompts for a
-password:
+account with the Better Auth CLI (prompts for password unless you pass `--password`):
 
 ```bash
-pnpm run admin:create -- "Admin"
+pnpm dlx auth@1.7.30 create-admin --email "$ADMIN_EMAIL" --name "Admin" --role admin
 ```
 
 Public registration is disabled, and server-side authorization only accepts
@@ -70,7 +69,6 @@ Run these from the repository root:
 - `pnpm run check-types`: type-check
 - `pnpm run test`: run tests
 - `pnpm run lint` / `pnpm run format`: lint and formatting checks
-- `pnpm run admin:create -- "Admin"`: create the configured admin account
 
 ## Deployment
 

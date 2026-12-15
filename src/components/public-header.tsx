@@ -8,9 +8,6 @@ import { getLocale } from "@/i18n/get-locale";
 import { LocaleToggle } from "@/i18n/locale-toggle";
 import { MobilePublicMenu } from "./mobile-public-menu";
 
-const linkClassName =
-  "inline-flex h-9 items-center rounded-full px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground";
-
 export async function PublicHeader() {
   const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
   return (
@@ -27,9 +24,6 @@ export async function PublicHeader() {
 
         <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
           <LocaleToggle locale={locale} />
-          <Link href="/login" className={`${linkClassName} hidden sm:inline-flex`}>
-            {t.nav.login}
-          </Link>
           <Link
             href="/map"
             className={buttonVariants({

@@ -88,7 +88,7 @@ const placeData = [
     priceLevel: "LOW",
     tags: ["takeaway", "vegetarian"],
   },
-];
+] as const;
 
 function assertSafeTarget() {
   const allowProduction = process.argv.includes("--allow-production");
@@ -195,7 +195,7 @@ async function main() {
         hoursText: "Demo hours",
         priceLevel: place.priceLevel,
         priceNote: "Demo data",
-        tags: place.tags,
+        tags: [...place.tags],
         latitude: place.latitude,
         longitude: place.longitude,
         photos: [],

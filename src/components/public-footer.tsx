@@ -35,9 +35,6 @@ export async function PublicFooter() {
           <Link href="/contact" className={linkClass}>
             {t.nav.contact}
           </Link>
-          <Link href="/login" className={linkClass}>
-            {t.nav.login}
-          </Link>
         </nav>
       </div>
       <div className="border-t border-border/60">
