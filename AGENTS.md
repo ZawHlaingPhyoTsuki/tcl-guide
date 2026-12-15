@@ -1,3 +1,21 @@
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
+
 # TCL Guide — Agent Instructions
 
 ## Project Overview
@@ -8,13 +26,13 @@ The initial product focuses on helping people discover restaurants and
 food-related businesses more easily than through Telegram posts or
 scattered social media information.
 
-The project is also intended to be a serious backend-learning project,
-so backend architecture, API design, validation, authentication,
-database design, testing, and documentation are important.
+The project is also intended to be a serious full-stack learning project, so
+server-side architecture, validation, authentication, database design, testing,
+and documentation are important.
 
 ## WHAT NOT TO DO
 
-Don't run the server and the web build at the same time; run them separately, one at a time.
+Don't run the development server and production build at the same time.
 
 ## Tech Stack
 
@@ -25,17 +43,10 @@ Don't run the server and the web build at the same time; run them separately, on
 - React
 - shadcn/ui
 
-### API
-
-- NestJS
-- TypeScript
-- REST API
-- OpenAPI / Swagger
-
 ### Database
 
 - PostgreSQL
-- Prisma
+- Drizzle ORM
 
 ### Authentication
 
@@ -43,21 +54,22 @@ Don't run the server and the web build at the same time; run them separately, on
 
 ### Repository
 
-Two standalone pnpm projects with no shared workspace or build tool:
+One pnpm project:
 
-- `web/`
-- `server/`
+- Repository root (Next.js full-stack application)
 
 ## Architecture
 
-Use a modular monolith.
+Next.js owns the UI, server actions, server-side queries, authentication, and
+database access. Public pages use server-side reads; admin mutations are
+authenticated server actions.
 
 ```text
-Next.js Web
-    ↓ HTTP / REST
-NestJS API
+Next.js App Router (repository root)
     ↓
-Prisma
+Server Actions / Queries + Better Auth
+    ↓
+Drizzle
     ↓
 PostgreSQL
 ```

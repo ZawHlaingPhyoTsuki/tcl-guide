@@ -41,21 +41,20 @@ Content is bilingual (Burmese + English) throughout.
 
 ## Access model
 
-Public browsing needs no account. All management is gated by Better Auth
-(admin plugin); the first admin is bootstrapped from the `ADMIN_EMAIL`
-environment variable, and the dashboard layout redirects non-admins away.
+Public browsing needs no account. Better Auth manages the single admin account,
+provisioned from the CLI using `ADMIN_EMAIL`; public registration is disabled.
+Dashboard reads and mutations verify the configured admin email on the server.
 
 ## Tech snapshot
 
-- **Repository**: two standalone pnpm projects (`web/`, `server/`), no shared
-  workspace or build tool.
-- **Web** (`web/`): Next.js + React + Tailwind CSS, shadcn/ui components
-  (Base UI primitives) owned directly by the app.
-- **API** (`server/`): NestJS modular monolith — business modules under
-  `src/modules/*` (areas, categories, places, uploads), Prisma + PostgreSQL,
-  Better Auth, REST with OpenAPI/Swagger.
-- **Deploy**: Docker Compose (web + server).
-- **Env**: each project owns an ignored `.env` file and a committed `.env.example`.
+- **Repository**: one standalone pnpm project at the repository root.
+- **Application**: Next.js full-stack app with React, Tailwind CSS,
+  shadcn/ui components (Base UI primitives), Better Auth, and Drizzle.
+- **Database**: Neon PostgreSQL; server-side queries and authenticated mutations
+  run in the Next.js application.
+- **Uploads**: Neon S3-compatible object storage.
+- **Deploy**: Vercel.
+- **Env**: root `.env` is ignored; `.env.example` documents required values.
 
 See `README.md` for setup and scripts, `GLOSSARY.md` for domain language,
 `TODO.md` for the current task list, and `docs/adr/` for decisions.

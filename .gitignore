@@ -1,20 +1,34 @@
 # Dependencies
 node_modules
 .pnp
-.pnp.js
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
 
 # Build outputs
 dist
 build
 *.tsbuildinfo
+/.next/
+/out/
+next-env.d.ts
+.vinxi
+.output
+.react-router/
+.tanstack/
+.nitro/
 
 # Generated files
 local.db
 local.db-*
 
 # Environment variables
-.env
-.env*.local
+.env*
+!.env.example
+*.pem
 
 # IDEs and editors
 .vscode/*
@@ -53,4 +67,13 @@ coverage
 .cache
 tmp
 temp
+dev-dist
+.dev.vars*
+.open-next
+.local
+
+# Deployment
+.vercel
+.netlify
+.wrangler
 .neon

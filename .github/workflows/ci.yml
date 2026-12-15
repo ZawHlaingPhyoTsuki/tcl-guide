@@ -1,8 +1,4 @@
-# PR checks: lint, format, types, and tests run in parallel; build is gated on all four.
-# Web and server are independent projects with their own lockfiles, so each job
-# installs both from their own directories. No secrets required: .env stubs come
-# from the committed .env.example files, server tests mock Prisma/env, and
-# `prisma generate` needs no live database.
+# PR checks run in parallel; the production build is gated on all four.
 name: ci
 
 on:
@@ -16,14 +12,6 @@ concurrency:
   group: ci-${{ github.head_ref }}
   cancel-in-progress: true
 
-# Stubs for required env vars that .env.example ships empty (never connected:
-# tests are mocked, generate/build touch no network). Obvious dummies, not secrets.
-env:
-  AWS_ENDPOINT_URL_S3: https://storage.ci.invalid
-  AWS_REGION: ap-southeast-1
-  AWS_ACCESS_KEY_ID: ci-stub
-  AWS_SECRET_ACCESS_KEY: ci-stub
-
 jobs:
   lint:
     name: lint
@@ -36,16 +24,12 @@ jobs:
           version: 12.8.1
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
-          cache-dependency-path: |
-            web/pnpm-lock.yaml
-            server/pnpm-lock.yaml
-      - run: cp web/.env.example web/.env && cp server/.env.example server/.env
-      - run: pnpm --dir web install --frozen-lockfile
-      - run: pnpm --dir server install --frozen-lockfile
-      - run: pnpm --dir web lint
-      - run: pnpm --dir server lint
+          cache-dependency-path: pnpm-lock.yaml
+      - run: cp .env.example .env
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run lint
 
   format:
     name: format
@@ -58,16 +42,12 @@ jobs:
           version: 12.8.1
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
-          cache-dependency-path: |
-            web/pnpm-lock.yaml
-            server/pnpm-lock.yaml
-      - run: cp web/.env.example web/.env && cp server/.env.example server/.env
-      - run: pnpm --dir web install --frozen-lockfile
-      - run: pnpm --dir server install --frozen-lockfile
-      - run: pnpm --dir web format
-      - run: pnpm --dir server format
+          cache-dependency-path: pnpm-lock.yaml
+      - run: cp .env.example .env
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run format
 
   types:
     name: types
@@ -80,20 +60,13 @@ jobs:
           version: 12.8.1
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
-          cache-dependency-path: |
-            web/pnpm-lock.yaml
-            server/pnpm-lock.yaml
-      - run: cp web/.env.example web/.env && cp server/.env.example server/.env
-      - run: pnpm --dir web install --frozen-lockfile
-      - run: pnpm --dir server install --frozen-lockfile
-      - run: pnpm --dir server db:generate
-      # PageProps and other route types are generated into .next (gitignored),
-      # so a fresh checkout needs typegen before tsc can see them.
-      - run: pnpm --dir web exec next typegen
-      - run: pnpm --dir web check-types
-      - run: pnpm --dir server check-types
+          cache-dependency-path: pnpm-lock.yaml
+      - run: cp .env.example .env
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec next typegen
+      - run: pnpm run check-types
 
   test:
     name: test
@@ -106,16 +79,12 @@ jobs:
           version: 12.8.1
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
-          cache-dependency-path: |
-            web/pnpm-lock.yaml
-            server/pnpm-lock.yaml
-      - run: cp web/.env.example web/.env && cp server/.env.example server/.env
-      - run: pnpm --dir web install --frozen-lockfile
-      - run: pnpm --dir server install --frozen-lockfile
-      - run: pnpm --dir server db:generate
-      - run: pnpm --dir server test
+          cache-dependency-path: pnpm-lock.yaml
+      - run: cp .env.example .env
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run test
 
   build:
     name: build
@@ -129,14 +98,9 @@ jobs:
           version: 12.8.1
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
-          cache-dependency-path: |
-            web/pnpm-lock.yaml
-            server/pnpm-lock.yaml
-      - run: cp web/.env.example web/.env && cp server/.env.example server/.env
-      - run: pnpm --dir web install --frozen-lockfile
-      - run: pnpm --dir server install --frozen-lockfile
-      - run: pnpm --dir server db:generate
-      - run: pnpm --dir web build
-      - run: pnpm --dir server build
+          cache-dependency-path: pnpm-lock.yaml
+      - run: cp .env.example .env
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build

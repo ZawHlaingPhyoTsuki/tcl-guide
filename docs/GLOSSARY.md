@@ -13,7 +13,7 @@ A grouping for Places (restaurant, cafe, bakery, street_food, bar, hotel, shop).
 _Avoid_: Type, Tag, Cuisine (cuisine is a future refinement, not today's term)
 
 **Admin**:
-A user with the `admin` role (via the Better Auth admin plugin) who can create and manage Places. The first admin is bootstrapped from the `ADMIN_EMAIL` environment variable.
+A single Better Auth user whose email matches `ADMIN_EMAIL`. Provision the account through the Better Auth CLI; public registration is disabled.
 _Avoid_: Moderator, Owner, Staff
 
 **Area**:
