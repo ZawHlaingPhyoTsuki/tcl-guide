@@ -33,13 +33,12 @@ pnpm run db:migrate
 pnpm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Provision the one admin
-account from the repository root with the Better Auth CLI, using the
-`ADMIN_EMAIL` value.
-The CLI prompts for a password:
+Open [http://localhost:3000](http://localhost:3000). Create the single admin
+account using `ADMIN_EMAIL` from `.env`. The Better Auth CLI prompts for a
+password:
 
 ```bash
-pnpm dlx auth@1.7.30 create-admin --email admin@example.com --name "Admin" --role admin
+pnpm run admin:create -- "Admin"
 ```
 
 Public registration is disabled, and server-side authorization only accepts
@@ -52,9 +51,14 @@ Drizzle schema and SQL migrations live in `src/lib/db/schema.ts` and `drizzle/`.
 - The first migration keeps existing Place, Category, and Area data. It removes
   the legacy JWT `users` and `refresh_tokens` tables; provision the admin again
   with the Better Auth CLI after applying migrations.
+- For Neon, set `DATABASE_URL_UNPOOLED` in `.env` when available; the migration
+  config prefers it over the pooled application URL.
 - `pnpm run db:generate`: generate a migration after changing the schema.
 - `pnpm run db:migrate`: apply committed migrations.
 - `pnpm run db:push`: push schema changes directly during local development.
+- `pnpm run db:seed:dummy`: add demo categories, areas, and places. It is
+  idempotent and refuses the linked `production` branch unless explicitly
+  overridden.
 
 ## Scripts
 
@@ -66,6 +70,7 @@ Run these from the repository root:
 - `pnpm run check-types`: type-check
 - `pnpm run test`: run tests
 - `pnpm run lint` / `pnpm run format`: lint and formatting checks
+- `pnpm run admin:create -- "Admin"`: create the configured admin account
 
 ## Deployment
 
