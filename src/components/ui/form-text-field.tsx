@@ -9,6 +9,8 @@ type FormTextFieldProps = {
   label: string;
   placeholder?: string;
   hint?: React.ReactNode;
+  type?: string;
+  min?: string;
   field: {
     name: string;
     state: { value: string; meta: { errors: unknown } };
@@ -17,7 +19,7 @@ type FormTextFieldProps = {
   };
 };
 
-export function FormTextField({ id, label, placeholder, hint, field }: FormTextFieldProps) {
+export function FormTextField({ id, label, placeholder, hint, type, min, field }: FormTextFieldProps) {
   const messages = errorMessages(field.state.meta.errors);
   return (
     <Field data-invalid={messages.length > 0}>
@@ -25,6 +27,8 @@ export function FormTextField({ id, label, placeholder, hint, field }: FormTextF
       <Input
         id={id}
         name={field.name}
+        type={type}
+        min={min}
         value={field.state.value}
         onBlur={field.handleBlur}
         onChange={(event) => field.handleChange(event.target.value)}

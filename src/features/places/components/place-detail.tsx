@@ -5,13 +5,14 @@ import {
   Clock,
   MapPin,
   MessageSquareWarning,
+  Music2,
   Navigation,
   Phone,
   Send,
   Wallet,
   type LucideIcon,
 } from "lucide-react";
-import { PRICE_LEVEL_LABELS } from "../places-constants";
+import { formatPriceRange } from "../places-constants";
 import type { Place } from "../types/place";
 import { FacebookIcon } from "@/components/icons/facebook-icon";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -124,14 +125,16 @@ export async function PlaceDetail({
 }) {
   const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
   const hasMap = place.latitude !== null && place.longitude !== null;
+  const price = formatPriceRange(place.priceMin, place.priceMax);
   const hasInfo =
     place.addressText ||
     place.hoursText ||
     place.phone ||
     place.phoneSecondary ||
     place.facebookUrl ||
+    place.tiktokUrl ||
     place.telegramHandle ||
-    place.priceNote;
+    price;
   const name = displayName(place.nameMy, place.nameEn, locale);
   const secondaryName = displayName(place.nameEn, place.nameMy, locale);
 
@@ -150,11 +153,7 @@ export async function PlaceDetail({
             {place.area ? (
               <Chip>{displayName(place.area.nameMy, place.area.nameEn, locale)}</Chip>
             ) : null}
-            {place.priceLevel ? (
-              <Chip>
-                {PRICE_LEVEL_LABELS[place.priceLevel].symbol} · {t.priceLevels[place.priceLevel]}
-              </Chip>
-            ) : null}
+            {price ? <Chip>{price}</Chip> : null}
           </div>
 
           <h1 className="mt-4 font-heading text-3xl leading-[1.4] font-semibold tracking-tight text-balance sm:text-4xl">
@@ -215,9 +214,9 @@ export async function PlaceDetail({
                   </a>
                 </InfoRow>
               ) : null}
-              {place.priceNote ? (
+              {price ? (
                 <InfoRow icon={Wallet} label={t.detail.price}>
-                  {place.priceNote}
+                  {price}
                 </InfoRow>
               ) : null}
               {place.facebookUrl ? (
@@ -229,6 +228,18 @@ export async function PlaceDetail({
                     className={linkClass}
                   >
                     {t.detail.facebook}
+                  </a>
+                </InfoRow>
+              ) : null}
+              {place.tiktokUrl ? (
+                <InfoRow icon={Music2} label={t.detail.tiktok}>
+                  <a
+                    href={place.tiktokUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    {t.detail.tiktok}
                   </a>
                 </InfoRow>
               ) : null}

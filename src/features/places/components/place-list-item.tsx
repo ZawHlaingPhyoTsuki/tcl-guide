@@ -10,6 +10,7 @@ import { cn } from "cn";
 import { useDictionary, useLocale } from "@/i18n/dictionary-provider";
 import { displayName } from "@/i18n/display-name";
 
+import { formatPriceRange } from "../places-constants";
 import type { Place } from "../types/place";
 
 export function PlaceListItem({
@@ -32,7 +33,9 @@ export function PlaceListItem({
     if (active) ref.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }, [active]);
 
-  const status = [place.hoursText, place.priceNote].filter(Boolean).join(" · ");
+  const status = [place.hoursText, formatPriceRange(place.priceMin, place.priceMax)]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <div

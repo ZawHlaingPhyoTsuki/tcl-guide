@@ -43,10 +43,18 @@ const placeInputFields = {
       (value) => value === undefined || isHttpsUrl(value),
       "Enter a valid Facebook URL starting with https://",
     ),
+  tiktokUrl: z
+    .string()
+    .trim()
+    .optional()
+    .refine(
+      (value) => value === undefined || isHttpsUrl(value),
+      "Enter a valid TikTok URL starting with https://",
+    ),
   telegramHandle,
   hoursText: z.string().trim().optional(),
-  priceNote: z.string().trim().optional(),
-  priceLevel: z.enum(["LOW", "MID", "HIGH"]).optional(),
+  priceMin: z.number().int().min(0).nullable().optional(),
+  priceMax: z.number().int().min(0).nullable().optional(),
   tags: z.array(z.enum(PLACE_TAGS)).optional(),
   latitude: z.number().min(-90).max(90).nullable().optional(),
   longitude: z.number().min(-180).max(180).nullable().optional(),
@@ -56,8 +64,13 @@ const placeInputFields = {
 
 // Coordinates only make sense as a pair: a place with one but not the other
 // would render a map pin in the wrong place (or nowhere at all).
-function checkCoordinatesPaired(
-  value: { latitude?: number | null; longitude?: number | null },
+function checkPlaceRules(
+  value: {
+    latitude?: number | null;
+    longitude?: number | null;
+    priceMin?: number | null;
+    priceMax?: number | null;
+  },
   ctx: z.RefinementCtx,
 ) {
   const hasLat = value.latitude !== undefined && value.latitude !== null;
@@ -69,16 +82,23 @@ function checkCoordinatesPaired(
       path: hasLat ? ["longitude"] : ["latitude"],
     });
   }
+  if (value.priceMin != null && value.priceMax != null && value.priceMin > value.priceMax) {
+    ctx.addIssue({
+      code: "custom",
+      message: "Min price cannot be greater than max price",
+      path: ["priceMin"],
+    });
+  }
 }
 
-export const placeInputSchema = z.object(placeInputFields).superRefine(checkCoordinatesPaired);
+export const placeInputSchema = z.object(placeInputFields).superRefine(checkPlaceRules);
 
 // Note: .partial() must run on the unrefined object first; zod v4 rejects
 // .partial() on schemas that already carry refinements.
 export const placeUpdateSchema = z
   .object(placeInputFields)
   .partial()
-  .superRefine(checkCoordinatesPaired);
+  .superRefine(checkPlaceRules);
 
 export type PlaceInput = z.infer<typeof placeInputSchema>;
 
@@ -98,10 +118,11 @@ export const placeFormSchema = z.object({
   phone: z.string(),
   phoneSecondary: z.string(),
   facebookUrl: z.string(),
+  tiktokUrl: z.string(),
   telegramHandle: z.string(),
   hoursText: z.string(),
-  priceLevel: z.string(),
-  priceNote: z.string(),
+  priceMin: z.string(),
+  priceMax: z.string(),
   tags: z.array(z.enum(PLACE_TAGS)),
   isActive: z.boolean(),
 });

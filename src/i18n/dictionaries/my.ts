@@ -100,6 +100,7 @@ export const my: Dictionary = {
     location: "တည်နေရာ",
     phoneSecondary: "ဒုတိယဖုန်း",
     facebook: "Facebook",
+    tiktok: "TikTok",
     telegram: "Telegram",
     share: "မျှဝေရန်",
     copied: "လင့်ခ် ကူးပြီးပါပြီ",
@@ -129,11 +130,7 @@ export const my: Dictionary = {
   popup: {
     viewPlace: "ဆိုင်ကြည့်ရန်",
   },
-  priceLevels: {
-    LOW: "ဈေးသက်သာ",
-    MID: "အလယ်အလတ်",
-    HIGH: "အဆင့်မြင့်",
-  },
+
   tagLabels: {
     halal: "ဟာလာလ်",
     vegetarian: "သတ်သတ်လွတ်",
@@ -254,8 +251,8 @@ export const my: Dictionary = {
     categoryPlaceholder: "အမျိုးအစား ရွေးပါ",
     area: "ဧရိယာ",
     areaEmpty: "ဧရိယာ မရှိ",
-    priceLevel: "ဈေးနှုန်း အဆင့်",
-    priceLevelEmpty: "ဈေးနှုန်း မရှိ",
+    priceMin: "အနည်းဆုံး ဈေး (THB)",
+    priceMax: "အများဆုံး ဈေး (THB)",
     description: "ဖော်ပြချက်",
     photos: "ဓာတ်ပုံများ",
     photoLabel: (index: number) => `ဓာတ်ပုံ ${index}`,
@@ -266,9 +263,9 @@ export const my: Dictionary = {
     phone: "ဖုန်း",
     phoneSecondary: "ဒုတိယ ဖုန်း",
     facebookUrl: "Facebook လင့်",
+    tiktokUrl: "TikTok လင့်",
     telegramHandle: "Telegram အမည်",
     hours: "ဆိုင်ဖွင့်ချိန်",
-    priceNote: "ဈေးနှုန်း မှတ်ချက်",
     tags: "Tag များ",
     location: "တည်နေရာ",
     locationHint: "ဆိုင်တည်နေရာ သတ်မှတ်ဖို့ မြေပုံကို နှိပ်ပါ သို့မဟုတ် အမှတ်ကို ဆွဲပါ။",

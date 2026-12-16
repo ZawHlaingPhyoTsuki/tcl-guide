@@ -8,6 +8,7 @@ import { MapPopup } from "@/components/ui/map";
 import { useDictionary, useLocale } from "@/i18n/dictionary-provider";
 import { displayName } from "@/i18n/display-name";
 
+import { formatPriceRange } from "../../places-constants";
 import type { Place } from "../../types/place";
 import { ArrowRight } from "lucide-react";
 
@@ -44,9 +45,11 @@ export function PlaceMapPopup({
             {displayName(place.category.nameMy, place.category.nameEn, locale)}
           </span>
           <p className="font-heading leading-snug font-semibold wrap-break-word">{name}</p>
-          {place.hoursText || place.priceNote ? (
+          {place.hoursText || place.priceMin != null || place.priceMax != null ? (
             <p className="text-xs leading-relaxed wrap-break-word text-muted-foreground">
-              {[place.hoursText, place.priceNote].filter(Boolean).join(" · ")}
+              {[place.hoursText, formatPriceRange(place.priceMin, place.priceMax)]
+                .filter(Boolean)
+                .join(" · ")}
             </p>
           ) : null}
         </div>
