@@ -3,6 +3,7 @@ import { Map as MapIcon } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { PublicBrandLink } from "@/components/public-brand-link";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { getLocale } from "@/i18n/get-locale";
 import { LocaleToggle } from "@/i18n/locale-toggle";
@@ -23,6 +24,7 @@ export async function PublicHeader() {
         <div className="hidden items-center gap-1 sm:flex">{/* About, Contact: unchanged */}</div>
 
         <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <ThemeToggle />
           <LocaleToggle locale={locale} />
           <Link
             href="/map"

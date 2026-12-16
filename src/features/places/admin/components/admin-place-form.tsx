@@ -27,7 +27,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { X } from "lucide-react";
 
 import { createPlace, removeUpload, requestUpload, updatePlace } from "../../places-actions";
-import { errorMessages, toOptional } from "@/lib/form";
+import { errorMessages, toOptional, userError } from "@/lib/form";
 import { cn } from "cn";
 import { formatPhotoShrinkHint, PLACE_TAGS, PRICE_LEVEL_LABELS } from "../../places-constants";
 import { prepareImageForUpload } from "../../places-image";
@@ -230,7 +230,7 @@ export function AdminPlaceForm({
       } catch (requestError) {
         // The place was not saved, so batch URLs would orphan — delete them.
         await Promise.allSettled(uploaded.map((url) => removeUpload(url)));
-        setError(requestError instanceof Error ? requestError.message : t.adminForm.errorSave);
+        setError(userError(requestError, t.adminForm.errorSave));
       } finally {
         setIsSaving(false);
       }
