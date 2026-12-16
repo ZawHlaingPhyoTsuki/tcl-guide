@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Clock,
   MapPin,
-  MessageSquareWarning,
   Music2,
   Navigation,
   Phone,
@@ -23,6 +22,7 @@ import { PlaceGallery } from "./place-gallery";
 import { PlaceLocationMap } from "./place-location-map";
 import { SharePlaceButton } from "./share-place-button";
 import { formatRelativeUpdated } from "./relative-updated";
+import { ReportPlaceDialog } from "@/features/reports/components/report-place-dialog";
 
 type IconType = LucideIcon | typeof FacebookIcon;
 
@@ -275,17 +275,11 @@ export async function PlaceDetail({
           </section>
         ) : null}
 
-        <Link
-          href={`/contact?place=${encodeURIComponent(name)}` as never}
+        <ReportPlaceDialog
+          placeId={place.id}
+          placeName={name}
           className="group flex items-center gap-3 rounded-2xl border border-dashed border-border p-4 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground lg:col-start-1 lg:row-start-4"
-        >
-          <MessageSquareWarning className="size-4 shrink-0 text-primary" aria-hidden />
-          <span className="flex-1 leading-relaxed">{t.detail.correction}</span>
-          <ArrowRight
-            className="size-4 shrink-0 transition-transform group-hover:translate-x-1"
-            aria-hidden
-          />
-        </Link>
+        />
       </article>
 
       {nearbyPlaces.length > 0 ? (

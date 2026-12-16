@@ -26,11 +26,6 @@ export async function AdminDashboard() {
 
   return (
     <div className="grid gap-8">
-      <section className="grid gap-2 border-b pb-6">
-        <p className="text-sm text-muted-foreground">{t.overview.introKicker}</p>
-        <h1 className="max-w-2xl text-3xl font-semibold tracking-tight">{t.overview.introTitle}</h1>
-        <p className="max-w-xl text-sm leading-6 text-muted-foreground">{t.overview.introBody}</p>
-      </section>
       <section className="grid gap-3 sm:grid-cols-3" aria-label={t.overview.summaryLabel}>
         <SummaryCard
           label={t.overview.allPlaces}

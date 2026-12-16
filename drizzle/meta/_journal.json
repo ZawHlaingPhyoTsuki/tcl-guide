@@ -22,6 +22,13 @@
       "when": 1797395657460,
       "tag": "0002_vengeful_ezekiel_stane",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797400793917,
+      "tag": "0003_heavy_meltdown",
+      "breakpoints": true
     }
   ]
 }

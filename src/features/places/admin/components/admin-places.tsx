@@ -123,12 +123,8 @@ export function AdminPlaces({
   }
 
   return (
-    <div className="grid gap-5">
-      <div className="flex flex-col gap-4 border-b pb-5 sm:flex-row sm:items-end sm:justify-between">
-        <div className="grid gap-1">
-          <p className="text-sm text-muted-foreground">{t.adminPlaces.kicker}</p>
-          <h2 className="text-2xl font-semibold tracking-tight">{t.adminPlaces.title}</h2>
-        </div>
+    <div className="grid gap-4">
+      <div className="flex justify-end">
         <Button
           onClick={() => {
             setEditing(null);

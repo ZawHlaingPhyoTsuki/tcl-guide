@@ -3,6 +3,7 @@
 import Link from "next/link";
 import {
   BookOpenIcon,
+  FlagIcon,
   House as IconHouse,
   LayoutDashboardIcon,
   MapPinIcon,
@@ -42,6 +43,7 @@ export function AppSidebar({ user, ...props }: AppSidebarProps) {
       { title: t.dashboard.places, url: "/dashboard/places", icon: <MapPinIcon /> },
       { title: t.dashboard.categories, url: "/dashboard/categories", icon: <TagIcon /> },
       { title: t.dashboard.areas, url: "/dashboard/areas", icon: <MapPinnedIcon /> },
+      { title: t.dashboard.reports, url: "/dashboard/reports", icon: <FlagIcon /> },
     ],
     navSecondary: [
       {

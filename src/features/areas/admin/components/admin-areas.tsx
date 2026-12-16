@@ -114,12 +114,8 @@ export function AdminAreas({ initialAreas }: { initialAreas: AdminArea[] }) {
   const ordered = [...areas].sort(byOrder);
 
   return (
-    <div className="grid gap-5">
-      <div className="flex flex-col gap-4 border-b pb-5 sm:flex-row sm:items-end sm:justify-between">
-        <div className="grid gap-1">
-          <p className="text-sm text-muted-foreground">{t.adminAreas.kicker}</p>
-          <h2 className="text-2xl font-semibold tracking-tight">{t.adminAreas.title}</h2>
-        </div>
+    <div className="grid gap-4">
+      <div className="flex justify-end">
         <Button
           onClick={() => {
             setEditing(null);
