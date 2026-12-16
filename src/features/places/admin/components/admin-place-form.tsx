@@ -27,9 +27,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { X } from "lucide-react";
 
 import { createPlace, removeUpload, requestUpload, updatePlace } from "../../places-actions";
-import { errorMessages, toOptional } from "@/lib/form";
+import { errorMessages, toOptional, userError } from "@/lib/form";
 import { cn } from "cn";
-import { formatPhotoShrinkHint, PLACE_TAGS, PRICE_LEVEL_LABELS } from "../../places-constants";
+import { formatPhotoShrinkHint, PLACE_TAGS } from "../../places-constants";
 import { prepareImageForUpload } from "../../places-image";
 import { slugifyPlaceName } from "../../places-slug";
 
@@ -131,7 +131,9 @@ export function AdminPlaceForm({
 
   // Object URLs are local-only; revoke leftovers if the sheet closes early.
   const pendingRef = useRef(pending);
-  pendingRef.current = pending;
+  useEffect(() => {
+    pendingRef.current = pending;
+  }, [pending]);
   useEffect(
     () => () => {
       pendingRef.current.forEach((item) => URL.revokeObjectURL(item.previewUrl));
@@ -153,10 +155,11 @@ export function AdminPlaceForm({
       phone: place?.phone ?? "",
       phoneSecondary: place?.phoneSecondary ?? "",
       facebookUrl: place?.facebookUrl ?? "",
+      tiktokUrl: place?.tiktokUrl ?? "",
       telegramHandle: place?.telegramHandle ?? "",
       hoursText: place?.hoursText ?? "",
-      priceLevel: place?.priceLevel ?? "",
-      priceNote: place?.priceNote ?? "",
+      priceMin: place?.priceMin?.toString() ?? "",
+      priceMax: place?.priceMax?.toString() ?? "",
       tags: place?.tags ?? [],
       isActive: place?.isActive ?? true,
     } satisfies PlaceFormValues,
@@ -172,6 +175,10 @@ export function AdminPlaceForm({
       // Upload staged files first. On failure the batch URLs are deleted
       // again, so a failed save never leaves orphans behind either.
       const uploaded: string[] = [];
+      const priceMin =
+        value.priceMin.trim() === "" ? (place ? null : undefined) : Number(value.priceMin);
+      const priceMax =
+        value.priceMax.trim() === "" ? (place ? null : undefined) : Number(value.priceMax);
       const input: PlaceInput = {
         nameMy: value.nameMy.trim(),
         nameEn: toOptional(value.nameEn),
@@ -183,10 +190,11 @@ export function AdminPlaceForm({
         phone: toOptional(value.phone),
         phoneSecondary: toOptional(value.phoneSecondary),
         facebookUrl: toOptional(value.facebookUrl),
+        tiktokUrl: toOptional(value.tiktokUrl),
         telegramHandle: toOptional(value.telegramHandle),
         hoursText: toOptional(value.hoursText),
-        priceLevel: toOptional(value.priceLevel) as PlaceInput["priceLevel"],
-        priceNote: toOptional(value.priceNote),
+        priceMin,
+        priceMax,
         tags: value.tags,
         latitude: latitude ? Number(latitude) : place ? null : undefined,
         longitude: longitude ? Number(longitude) : place ? null : undefined,
@@ -230,7 +238,7 @@ export function AdminPlaceForm({
       } catch (requestError) {
         // The place was not saved, so batch URLs would orphan — delete them.
         await Promise.allSettled(uploaded.map((url) => removeUpload(url)));
-        setError(requestError instanceof Error ? requestError.message : t.adminForm.errorSave);
+        setError(userError(requestError, t.adminForm.errorSave));
       } finally {
         setIsSaving(false);
       }
@@ -350,25 +358,32 @@ export function AdminPlaceForm({
             />
           )}
         </form.Field>
-        <form.Field name="priceLevel">
-          {(field) => (
-            <FormSelect
-              id="priceLevel"
-              label={t.adminForm.priceLevel}
-              field={field}
-              placeholder={t.adminForm.priceLevelEmpty}
-              options={[
-                { value: EMPTY_OPTION_VALUE, label: t.adminForm.priceLevelEmpty },
-                ...(Object.keys(PRICE_LEVEL_LABELS) as (keyof typeof PRICE_LEVEL_LABELS)[]).map(
-                  (level) => ({
-                    value: level,
-                    label: `${PRICE_LEVEL_LABELS[level].symbol} · ${t.priceLevels[level]}`,
-                  }),
-                ),
-              ]}
-            />
-          )}
-        </form.Field>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <form.Field name="priceMin">
+            {(field) => (
+              <FormTextField
+                id="priceMin"
+                label={t.adminForm.priceMin}
+                field={field}
+                type="number"
+                min="0"
+                placeholder="100"
+              />
+            )}
+          </form.Field>
+          <form.Field name="priceMax">
+            {(field) => (
+              <FormTextField
+                id="priceMax"
+                label={t.adminForm.priceMax}
+                field={field}
+                type="number"
+                min="0"
+                placeholder="200"
+              />
+            )}
+          </form.Field>
+        </div>
         <form.Field name="descriptionMy">
           {(field) => {
             const messages = errorMessages(field.state.meta.errors);
@@ -425,6 +440,7 @@ export function AdminPlaceForm({
               ].map((thumb) => (
                 <Attachment key={thumb.key} size="sm" state="done" className="min-w-0">
                   <AttachmentMedia variant="image">
+                    {/* oxlint-disable-next-line nextjs/no-img-element -- preview URLs may be local object URLs */}
                     <img src={thumb.src} alt={thumb.label} />
                   </AttachmentMedia>
                   <AttachmentTrigger
@@ -456,9 +472,9 @@ export function AdminPlaceForm({
               ["phone", t.adminForm.phone],
               ["phoneSecondary", t.adminForm.phoneSecondary],
               ["facebookUrl", t.adminForm.facebookUrl],
+              ["tiktokUrl", t.adminForm.tiktokUrl],
               ["telegramHandle", t.adminForm.telegramHandle],
               ["hoursText", t.adminForm.hours],
-              ["priceNote", t.adminForm.priceNote],
             ] as const
           ).map(([key, label]) => (
             <form.Field key={key} name={key}>
@@ -468,11 +484,9 @@ export function AdminPlaceForm({
         </div>
         <form.Field name="tags">
           {(field) => (
-            <div className="grid gap-2">
-              <span id="place-tags-label" className="text-sm font-medium">
-                {t.adminForm.tags}
-              </span>
-              <div role="group" aria-labelledby="place-tags-label" className="flex flex-wrap gap-2">
+            <fieldset className="grid gap-2">
+              <legend className="text-sm font-medium">{t.adminForm.tags}</legend>
+              <div className="flex flex-wrap gap-2">
                 {PLACE_TAGS.map((tag) => {
                   const checked = field.state.value.includes(tag);
                   return (
@@ -503,7 +517,7 @@ export function AdminPlaceForm({
                   );
                 })}
               </div>
-            </div>
+            </fieldset>
           )}
         </form.Field>
         <div className="grid gap-2">

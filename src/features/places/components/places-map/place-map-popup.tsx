@@ -8,6 +8,7 @@ import { MapPopup } from "@/components/ui/map";
 import { useDictionary, useLocale } from "@/i18n/dictionary-provider";
 import { displayName } from "@/i18n/display-name";
 
+import { formatPriceRange } from "../../places-constants";
 import type { Place } from "../../types/place";
 import { ArrowRight } from "lucide-react";
 
@@ -32,21 +33,26 @@ export function PlaceMapPopup({
     >
       <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-3">
         {place.photos[0] ? (
-          <img
-            src={place.photos[0]}
-            alt=""
-            loading="lazy"
-            className="h-28 w-full rounded-xl object-cover"
-          />
+          <>
+            {/* oxlint-disable-next-line nextjs/no-img-element -- external/storage URL */}
+            <img
+              src={place.photos[0]}
+              alt=""
+              loading="lazy"
+              className="h-28 w-full rounded-xl object-cover"
+            />
+          </>
         ) : null}
         <div className="grid min-w-0 gap-1">
           <span className="w-fit max-w-full truncate rounded-full bg-primary/10 px-2.5 py-0.5 text-xs leading-normal font-semibold text-primary">
             {displayName(place.category.nameMy, place.category.nameEn, locale)}
           </span>
           <p className="font-heading leading-snug font-semibold wrap-break-word">{name}</p>
-          {place.hoursText || place.priceNote ? (
+          {place.hoursText || place.priceMin != null || place.priceMax != null ? (
             <p className="text-xs leading-relaxed wrap-break-word text-muted-foreground">
-              {[place.hoursText, place.priceNote].filter(Boolean).join(" · ")}
+              {[place.hoursText, formatPriceRange(place.priceMin, place.priceMax)]
+                .filter(Boolean)
+                .join(" · ")}
             </p>
           ) : null}
         </div>

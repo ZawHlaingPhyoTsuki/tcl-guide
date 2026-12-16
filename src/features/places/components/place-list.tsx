@@ -20,16 +20,13 @@ export function PlaceList({
     return <p className="text-muted-foreground p-1 text-sm">{t.list.empty}</p>;
   }
   return (
-    <div className="grid gap-2" role="list">
+    <ul className="grid list-none gap-2 p-0">
       {places.map((place) => (
-        <PlaceListItem
-          key={place.id}
-          place={place}
-          active={place.id === selectedPlaceId}
-          onSelect={onSelect}
-        />
+        <li key={place.id} className="list-none">
+          <PlaceListItem place={place} active={place.id === selectedPlaceId} onSelect={onSelect} />
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 

@@ -1,6 +1,6 @@
 import type { Category } from "../../categories/types/category";
 import type { Area } from "../../areas/types/area";
-import type { PlaceTag, PriceLevel } from "../places-constants";
+import type { PlaceTag } from "../places-constants";
 
 export type PlaceSummary = {
   allPlaces: number;
@@ -20,10 +20,11 @@ export type PlaceMutation = {
   phone?: string;
   phoneSecondary?: string;
   facebookUrl?: string;
+  tiktokUrl?: string;
   telegramHandle?: string;
   hoursText?: string;
-  priceNote?: string;
-  priceLevel?: PriceLevel;
+  priceMin?: number | null;
+  priceMax?: number | null;
   tags?: PlaceTag[];
   latitude?: number | null;
   longitude?: number | null;
@@ -50,10 +51,11 @@ export type Place = {
   phone: string | null;
   phoneSecondary: string | null;
   facebookUrl: string | null;
+  tiktokUrl: string | null;
   telegramHandle: string | null;
   hoursText: string | null;
-  priceNote: string | null;
-  priceLevel: PriceLevel | null;
+  priceMin: number | null;
+  priceMax: number | null;
   tags: PlaceTag[];
   latitude: number | null;
   longitude: number | null;

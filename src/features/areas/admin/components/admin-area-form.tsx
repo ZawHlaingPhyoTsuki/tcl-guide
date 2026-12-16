@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
 import { FormTextField } from "@/components/ui/form-text-field";
-import { toOptional } from "@/lib/form";
+import { toOptional, userError } from "@/lib/form";
 import { useDictionary } from "@/i18n/dictionary-provider";
 
 import { createArea, updateArea } from "../../areas-actions";
@@ -43,7 +43,7 @@ export function AdminAreaForm({
           : await createArea({ slug: value.slug.trim(), nameMy: value.nameMy.trim(), nameEn });
         onSaved(saved);
       } catch (requestError) {
-        setError(requestError instanceof Error ? requestError.message : t.adminAreaForm.errorSave);
+        setError(userError(requestError, t.adminAreaForm.errorSave));
       } finally {
         setIsSaving(false);
       }

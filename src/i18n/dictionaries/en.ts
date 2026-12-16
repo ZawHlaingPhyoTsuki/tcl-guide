@@ -98,6 +98,7 @@ export const en = {
     location: "Location",
     phoneSecondary: "Second phone",
     facebook: "Facebook",
+    tiktok: "TikTok",
     telegram: "Telegram",
     share: "Share",
     copied: "Link copied",
@@ -127,11 +128,7 @@ export const en = {
   popup: {
     viewPlace: "View Place",
   },
-  priceLevels: {
-    LOW: "Budget",
-    MID: "Moderate",
-    HIGH: "Premium",
-  },
+
   tagLabels: {
     halal: "Halal",
     vegetarian: "Vegetarian",
@@ -256,8 +253,8 @@ export const en = {
     categoryPlaceholder: "Select a category",
     area: "Area",
     areaEmpty: "No area",
-    priceLevel: "Price level",
-    priceLevelEmpty: "No price level",
+    priceMin: "Min price (THB)",
+    priceMax: "Max price (THB)",
     description: "Description",
     photos: "Photos",
     photoLabel: (index: number) => `Photo ${index}`,
@@ -268,9 +265,9 @@ export const en = {
     phone: "Phone",
     phoneSecondary: "Second phone",
     facebookUrl: "Facebook URL",
+    tiktokUrl: "TikTok URL",
     telegramHandle: "Telegram handle",
     hours: "Hours",
-    priceNote: "Price note",
     tags: "Tags",
     location: "Location",
     locationHint: "Tap the map or drag the marker to set the Place location.",

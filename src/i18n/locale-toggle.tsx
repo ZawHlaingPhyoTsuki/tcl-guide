@@ -15,11 +15,13 @@ export function LocaleToggle({ locale, className }: { locale: Locale; className?
   const [pending, startTransition] = useTransition();
 
   return (
-    <div
-      role="group"
-      aria-label={t.localeToggle.label}
-      className={cn("inline-flex h-8 items-center rounded-full border p-0.5 text-xs", className)}
+    <fieldset
+      className={cn(
+        "m-0 inline-flex h-8 items-center rounded-full border p-0.5 text-xs",
+        className,
+      )}
     >
+      <legend className="sr-only">{t.localeToggle.label}</legend>
       {(
         [
           { value: "my", label: t.localeToggle.myanmar },
@@ -47,6 +49,6 @@ export function LocaleToggle({ locale, className }: { locale: Locale; className?
           {option.label}
         </button>
       ))}
-    </div>
+    </fieldset>
   );
 }

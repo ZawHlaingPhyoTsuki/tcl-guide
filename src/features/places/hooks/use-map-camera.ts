@@ -71,7 +71,7 @@ export function useMapCamera({
       padding: computePadding(viewport, isDesktop, true),
       duration: 600,
     });
-  }, [mapRef, selectedId, selectedLng, selectedLat, sidebarOpen, drawerRatio, isDesktop]);
+  }, [mapRef, selectedId, selectedLng, selectedLat, sidebarOpen, drawerRatio, isDesktop, viewport]);
 
   // Results: when search/category changes, zoom to fit every matching pin.
   // Skipped while a place is selected so a refetch doesn't yank the view away.
@@ -98,5 +98,5 @@ export function useMapCamera({
         duration: 600,
       },
     );
-  }, [mapRef, places, fitResults, selectedId, sidebarOpen, drawerRatio, isDesktop]);
+  }, [mapRef, places, fitResults, selectedId, sidebarOpen, drawerRatio, isDesktop, viewport]);
 }

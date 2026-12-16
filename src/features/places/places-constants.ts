@@ -1,13 +1,12 @@
 // Feature-wide UI strings for places. English labels for now; translated later.
 // Keep every places UI string here, never scattered inline.
 
-export const PRICE_LEVEL_LABELS = {
-  LOW: { symbol: "$", name: "Budget" },
-  MID: { symbol: "$$", name: "Moderate" },
-  HIGH: { symbol: "$$$", name: "Premium" },
-} as const;
-
-export type PriceLevel = keyof typeof PRICE_LEVEL_LABELS;
+export function formatPriceRange(min: number | null | undefined, max: number | null | undefined) {
+  if (min == null && max == null) return null;
+  if (min != null && max != null) return `${min}–${max} ฿`;
+  if (min != null) return `From ${min} ฿`;
+  return `Up to ${max} ฿`;
+}
 
 export const PLACE_TAG_LABELS = {
   halal: "Halal",

@@ -22,28 +22,30 @@ export function LandingSearch() {
   }
 
   return (
-    <form onSubmit={submit} role="search" className="flex w-full min-w-0 gap-2">
-      <InputGroup className="h-12 min-w-0 flex-1 rounded-full border-border/80 bg-card shadow-sm transition-shadow focus-within:ring-2 focus-within:ring-primary/25">
-        <InputGroupInput
-          placeholder={t.landing.searchPlaceholder}
-          type="search"
-          value={value}
-          onChange={(event) => setValue(event.target.value)}
-          aria-label={t.landing.searchLabel}
-          className="h-full"
-        />
-        <InputGroupAddon align="inline-end">
-          <Search className="size-4 text-muted-foreground" />
-        </InputGroupAddon>
-      </InputGroup>
-      <Button
-        type="submit"
-        size="lg"
-        variant="secondary"
-        className="h-12 shrink-0 rounded-full px-6"
-      >
-        {t.landing.searchButton}
-      </Button>
-    </form>
+    <search className="w-full min-w-0">
+      <form onSubmit={submit} className="flex w-full min-w-0 gap-2">
+        <InputGroup className="h-12 min-w-0 flex-1 rounded-full border-border/80 bg-card shadow-sm transition-shadow focus-within:ring-2 focus-within:ring-primary/25">
+          <InputGroupInput
+            placeholder={t.landing.searchPlaceholder}
+            type="search"
+            value={value}
+            onChange={(event) => setValue(event.target.value)}
+            aria-label={t.landing.searchLabel}
+            className="h-full"
+          />
+          <InputGroupAddon align="inline-end">
+            <Search className="size-4 text-muted-foreground" />
+          </InputGroupAddon>
+        </InputGroup>
+        <Button
+          type="submit"
+          size="lg"
+          variant="secondary"
+          className="h-12 shrink-0 rounded-full px-6"
+        >
+          {t.landing.searchButton}
+        </Button>
+      </form>
+    </search>
   );
 }

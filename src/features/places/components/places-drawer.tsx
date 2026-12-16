@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { PanelLeftOpen } from "lucide-react";
+import { ChevronUp, PanelLeftOpen } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -93,7 +93,11 @@ export function PlacesDrawer({
           />
         }
       >
-        <PanelLeftOpen className={classes.triggerIcon} aria-hidden />
+        {variant === "bottom" ? (
+          <ChevronUp className={classes.triggerIcon} aria-hidden />
+        ) : (
+          <PanelLeftOpen className={classes.triggerIcon} aria-hidden />
+        )}
       </DrawerTrigger>
       <DrawerContent aria-label={t.drawer.title} initialFocus={false} className={classes.content}>
         <DrawerTitle className="sr-only">{t.drawer.title}</DrawerTitle>

@@ -244,6 +244,7 @@ export function AdminPlaces({
                     )}
                     className="block size-full cursor-zoom-in"
                   >
+                    {/* oxlint-disable-next-line nextjs/no-img-element -- external/storage URL */}
                     <img src={place.photos[0]} alt="" />
                   </button>
                 </ItemMedia>

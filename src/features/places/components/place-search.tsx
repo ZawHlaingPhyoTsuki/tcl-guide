@@ -25,6 +25,7 @@ export function PlaceSearch({ className }: { className?: string }) {
 
   // Keep input in sync with back/forward navigation.
   useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect -- sync input with URL state
     setValue(searchParams.get("search") ?? "");
   }, [searchParams]);
 

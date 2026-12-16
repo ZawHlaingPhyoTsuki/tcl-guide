@@ -6,7 +6,7 @@ import { inArray, max } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/neon-http";
 import { neon } from "@neondatabase/serverless";
 
-import { schema } from "../src/lib/db/schema.ts";
+import { schema } from "../src/lib/db/schema/index.ts";
 
 const categoryData = [
   { slug: "restaurant", nameMy: "စားသောက်ဆိုင်", nameEn: "Restaurant" },
@@ -30,7 +30,8 @@ const placeData = [
     area: "san-sai",
     latitude: 20.4448,
     longitude: 99.8796,
-    priceLevel: "LOW",
+    priceMin: 100,
+    priceMax: 200,
     tags: ["dine-in", "takeaway"],
   },
   {
@@ -41,7 +42,8 @@ const placeData = [
     area: "town-center",
     latitude: 20.4417,
     longitude: 99.8759,
-    priceLevel: "MID",
+    priceMin: 150,
+    priceMax: 350,
     tags: ["dine-in", "wifi"],
   },
   {
@@ -52,7 +54,8 @@ const placeData = [
     area: "night-market",
     latitude: 20.4504,
     longitude: 99.8787,
-    priceLevel: "LOW",
+    priceMin: 50,
+    priceMax: 150,
     tags: ["takeaway"],
   },
   {
@@ -63,7 +66,8 @@ const placeData = [
     area: "night-market",
     latitude: 20.4482,
     longitude: 99.8831,
-    priceLevel: "LOW",
+    priceMin: 100,
+    priceMax: 200,
     tags: ["dine-in", "takeaway"],
   },
   {
@@ -74,7 +78,8 @@ const placeData = [
     area: "town-center",
     latitude: 20.4459,
     longitude: 99.8862,
-    priceLevel: "MID",
+    priceMin: 120,
+    priceMax: 300,
     tags: ["dine-in", "air-conditioned"],
   },
   {
@@ -85,7 +90,8 @@ const placeData = [
     area: "san-sai",
     latitude: 20.4436,
     longitude: 99.8814,
-    priceLevel: "LOW",
+    priceMin: 60,
+    priceMax: 120,
     tags: ["takeaway", "vegetarian"],
   },
 ] as const;
@@ -193,8 +199,8 @@ async function main() {
         areaId,
         addressText: `Demo location, ${place.area}`,
         hoursText: "Demo hours",
-        priceLevel: place.priceLevel,
-        priceNote: "Demo data",
+        priceMin: place.priceMin,
+        priceMax: place.priceMax,
         tags: [...place.tags],
         latitude: place.latitude,
         longitude: place.longitude,
