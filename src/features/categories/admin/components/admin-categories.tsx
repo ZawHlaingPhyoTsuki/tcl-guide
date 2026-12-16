@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -39,20 +39,18 @@ export function AdminCategories({ initialCategories }: { initialCategories: Admi
   const t = useDictionary();
   const [categories, setCategories] = useState(initialCategories);
   const [editing, setEditing] = useState<AdminCategory | null>(null);
-  const [isCreating, setIsCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<string | null>(null);
 
+  useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect -- sync refreshed server data
+    setCategories(initialCategories);
+  }, [initialCategories]);
+
   function savedCategory(saved: AdminCategory) {
-    setCategories((current) => {
-      const exists = current.some((item) => item.id === saved.id);
-      return exists
-        ? current.map((item) => (item.id === saved.id ? saved : item))
-        : [saved, ...current];
-    });
+    setCategories((current) => current.map((item) => (item.id === saved.id ? saved : item)));
     setEditing(null);
-    setIsCreating(false);
   }
 
   async function remove(category: AdminCategory) {
@@ -73,43 +71,27 @@ export function AdminCategories({ initialCategories }: { initialCategories: Admi
 
   return (
     <div className="grid gap-4">
-      <div className="flex justify-end">
-        <Button
-          onClick={() => {
-            setEditing(null);
-            setIsCreating(true);
-          }}
-        >
-          {t.adminCategories.addCategory}
-        </Button>
-      </div>
       <Dialog
-        open={isCreating || Boolean(editing)}
+        open={Boolean(editing)}
         onOpenChange={(open) => {
-          if (!open) {
-            setEditing(null);
-            setIsCreating(false);
-          }
+          if (!open) setEditing(null);
         }}
       >
         <DialogContent>
           <DialogHeader>
             <DialogTitle>
-              {editing
-                ? t.adminCategories.editCategory(editing.nameMy)
-                : t.adminCategories.addCategory}
+              {editing ? t.adminCategories.editCategory(editing.nameMy) : ""}
             </DialogTitle>
             <DialogDescription>{t.adminCategories.sheetDescription}</DialogDescription>
           </DialogHeader>
-          <AdminCategoryForm
-            key={editing?.id ?? "new"}
-            category={editing}
-            onSaved={savedCategory}
-            onCancel={() => {
-              setEditing(null);
-              setIsCreating(false);
-            }}
-          />
+          {editing ? (
+            <AdminCategoryForm
+              key={editing.id}
+              category={editing}
+              onSaved={savedCategory}
+              onCancel={() => setEditing(null)}
+            />
+          ) : null}
         </DialogContent>
       </Dialog>
       {error ? (
@@ -149,14 +131,7 @@ export function AdminCategories({ initialCategories }: { initialCategories: Admi
                 <Badge variant="outline" className="tabular-nums">
                   {category.placeCount} {t.adminCategories.countUnit(category.placeCount)}
                 </Badge>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => {
-                    setIsCreating(false);
-                    setEditing(category);
-                  }}
-                >
+                <Button size="sm" variant="outline" onClick={() => setEditing(category)}>
                   {t.adminCategories.edit}
                 </Button>
                 <Button

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -43,20 +43,20 @@ export function AdminAreas({ initialAreas }: { initialAreas: AdminArea[] }) {
   const t = useDictionary();
   const [areas, setAreas] = useState(initialAreas);
   const [editing, setEditing] = useState<AdminArea | null>(null);
-  const [isCreating, setIsCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<string | null>(null);
 
+  useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect -- sync refreshed server data
+    setAreas(initialAreas);
+  }, [initialAreas]);
+
   function savedArea(saved: AdminArea) {
-    setAreas((current) => {
-      const exists = current.some((item) => item.id === saved.id);
-      return exists
-        ? current.map((item) => (item.id === saved.id ? saved : item)).sort(byOrder)
-        : [saved, ...current].sort(byOrder);
-    });
+    setAreas((current) =>
+      current.map((item) => (item.id === saved.id ? saved : item)).sort(byOrder),
+    );
     setEditing(null);
-    setIsCreating(false);
   }
 
   async function move(area: AdminArea, direction: -1 | 1) {
@@ -115,41 +115,25 @@ export function AdminAreas({ initialAreas }: { initialAreas: AdminArea[] }) {
 
   return (
     <div className="grid gap-4">
-      <div className="flex justify-end">
-        <Button
-          onClick={() => {
-            setEditing(null);
-            setIsCreating(true);
-          }}
-        >
-          {t.adminAreas.addArea}
-        </Button>
-      </div>
       <Dialog
-        open={isCreating || Boolean(editing)}
+        open={Boolean(editing)}
         onOpenChange={(open) => {
-          if (!open) {
-            setEditing(null);
-            setIsCreating(false);
-          }
+          if (!open) setEditing(null);
         }}
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>
-              {editing ? t.adminAreas.editArea(editing.nameMy) : t.adminAreas.addArea}
-            </DialogTitle>
+            <DialogTitle>{editing ? t.adminAreas.editArea(editing.nameMy) : ""}</DialogTitle>
             <DialogDescription>{t.adminAreas.sheetDescription}</DialogDescription>
           </DialogHeader>
-          <AdminAreaForm
-            key={editing?.id ?? "new"}
-            area={editing}
-            onSaved={savedArea}
-            onCancel={() => {
-              setEditing(null);
-              setIsCreating(false);
-            }}
-          />
+          {editing ? (
+            <AdminAreaForm
+              key={editing.id}
+              area={editing}
+              onSaved={savedArea}
+              onCancel={() => setEditing(null)}
+            />
+          ) : null}
         </DialogContent>
       </Dialog>
       {error ? (
@@ -207,14 +191,7 @@ export function AdminAreas({ initialAreas }: { initialAreas: AdminArea[] }) {
                 >
                   <ArrowDownIcon />
                 </Button>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => {
-                    setIsCreating(false);
-                    setEditing(area);
-                  }}
-                >
+                <Button size="sm" variant="outline" onClick={() => setEditing(area)}>
                   {t.adminAreas.edit}
                 </Button>
                 <Button

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -61,7 +61,6 @@ export function AdminPlaces({
 }) {
   const [places, setPlaces] = useState(initialPlaces);
   const [editing, setEditing] = useState<Place | null>(null);
-  const [isCreating, setIsCreating] = useState(false);
   const [search, setSearch] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isUpdating, setIsUpdating] = useState<string | null>(null);
@@ -73,6 +72,11 @@ export function AdminPlaces({
   } | null>(null);
   const t = useDictionary();
   const locale = useLocale();
+
+  useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect -- sync refreshed server data
+    setPlaces(initialPlaces);
+  }, [initialPlaces]);
 
   const filteredPlaces = useMemo(() => {
     const query = search.trim().toLocaleLowerCase();
@@ -92,7 +96,6 @@ export function AdminPlaces({
         : [saved, ...current];
     });
     setEditing(null);
-    setIsCreating(false);
   }
 
   async function toggleActive(place: Place) {
@@ -124,23 +127,10 @@ export function AdminPlaces({
 
   return (
     <div className="grid gap-4">
-      <div className="flex justify-end">
-        <Button
-          onClick={() => {
-            setEditing(null);
-            setIsCreating(true);
-          }}
-        >
-          {t.adminPlaces.addPlace}
-        </Button>
-      </div>
       <Sheet
-        open={isCreating || Boolean(editing)}
+        open={Boolean(editing)}
         onOpenChange={(open) => {
-          if (!open) {
-            setEditing(null);
-            setIsCreating(false);
-          }
+          if (!open) setEditing(null);
         }}
       >
         <SheetContent side="right" className="sm:max-w-2xl">
@@ -148,25 +138,24 @@ export function AdminPlaces({
             <SheetTitle>
               {editing
                 ? t.adminPlaces.editPlace(displayName(editing.nameMy, editing.nameEn, locale))
-                : t.adminPlaces.addPlace}
+                : ""}
             </SheetTitle>
             <SheetDescription>{t.adminPlaces.sheetDescription}</SheetDescription>
           </SheetHeader>
           <ScrollArea className="min-h-0 flex-1 px-4 pb-6">
-            <AdminPlaceForm
-              key={editing?.id ?? "new"}
-              categories={categories}
-              areas={areas}
-              place={editing}
-              existingSlugs={places
-                .filter((item) => item.id !== editing?.id)
-                .map((item) => item.slug)}
-              onSaved={savedPlace}
-              onCancel={() => {
-                setEditing(null);
-                setIsCreating(false);
-              }}
-            />
+            {editing ? (
+              <AdminPlaceForm
+                key={editing.id}
+                categories={categories}
+                areas={areas}
+                place={editing}
+                existingSlugs={places
+                  .filter((item) => item.id !== editing.id)
+                  .map((item) => item.slug)}
+                onSaved={savedPlace}
+                onCancel={() => setEditing(null)}
+              />
+            ) : null}
             <ScrollBar />
           </ScrollArea>
         </SheetContent>
@@ -275,14 +264,7 @@ export function AdminPlaces({
                 <Badge variant={place.isActive ? "default" : "outline"}>
                   {place.isActive ? t.adminPlaces.published : t.adminPlaces.hidden}
                 </Badge>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => {
-                    setIsCreating(false);
-                    setEditing(place);
-                  }}
-                >
+                <Button size="sm" variant="outline" onClick={() => setEditing(place)}>
                   {t.adminPlaces.edit}
                 </Button>
                 <Button
