@@ -301,12 +301,15 @@ export async function PlaceDetail({
                   className="group flex min-w-0 items-center gap-4 rounded-2xl border border-border/70 bg-card p-3 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
                 >
                   {nearby.photos[0] ? (
-                    <img
-                      src={nearby.photos[0]}
-                      alt=""
-                      loading="lazy"
-                      className="size-20 shrink-0 rounded-xl object-cover"
-                    />
+                    <>
+                      {/* oxlint-disable-next-line nextjs/no-img-element -- external/storage URL */}
+                      <img
+                        src={nearby.photos[0]}
+                        alt=""
+                        loading="lazy"
+                        className="size-20 shrink-0 rounded-xl object-cover"
+                      />
+                    </>
                   ) : (
                     <span className="grid size-20 shrink-0 place-items-center rounded-xl bg-muted text-muted-foreground">
                       <MapPin className="size-5" aria-hidden />

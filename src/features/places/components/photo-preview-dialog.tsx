@@ -42,6 +42,7 @@ export function PhotoPreviewDialog({
         <DialogHeader>
           <DialogTitle className="sr-only">{t.photoDialog.title(placeName)}</DialogTitle>
         </DialogHeader>
+        {/* oxlint-disable-next-line nextjs/no-img-element -- external/storage URL */}
         <img
           src={photos[current]}
           alt={t.photoDialog.photoAlt(current + 1, total)}

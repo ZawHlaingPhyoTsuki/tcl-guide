@@ -17,7 +17,6 @@ export function PlaceGallery({ photos, name }: { photos: string[]; name: string 
     return (
       <div
         className="bg-muted text-muted-foreground flex aspect-4/3 w-full flex-col items-center justify-center gap-2 rounded-3xl sm:aspect-video"
-        role="img"
         aria-label={t.gallery.noPhotos}
       >
         <ImageOff className="size-6" aria-hidden />
@@ -47,6 +46,7 @@ export function PlaceGallery({ photos, name }: { photos: string[]; name: string 
     <div className="relative overflow-hidden rounded-3xl border border-border/70 bg-muted shadow-md">
       <ul
         ref={trackRef}
+        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scrollable region needs keyboard focus
         tabIndex={0}
         aria-label={t.gallery.photosOf(name)}
         onScroll={(e) => {

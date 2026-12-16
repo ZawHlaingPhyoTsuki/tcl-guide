@@ -53,12 +53,15 @@ export function PlaceListItem({
         className="flex min-w-0 flex-1 items-center gap-3 rounded-md text-left focus:outline-none"
       >
         {place.photos[0] ? (
-          <img
-            src={place.photos[0]}
-            alt=""
-            loading="lazy"
-            className="size-20 shrink-0 rounded-md object-cover"
-          />
+          <>
+            {/* oxlint-disable-next-line nextjs/no-img-element -- external/storage URL */}
+            <img
+              src={place.photos[0]}
+              alt=""
+              loading="lazy"
+              className="size-20 shrink-0 rounded-md object-cover"
+            />
+          </>
         ) : (
           <div
             aria-hidden

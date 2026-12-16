@@ -12,6 +12,7 @@ export function AppearanceCard() {
   const { theme, setTheme } = useTheme();
   const t = useDictionary();
   const [mounted, setMounted] = useState(false);
+  // oxlint-disable-next-line react/set-state-in-effect -- next-themes mount guard
   useEffect(() => setMounted(true), []);
   const themes = [
     { value: "light", label: t.settings.light, icon: Sun },
@@ -26,7 +27,8 @@ export function AppearanceCard() {
         <CardDescription>{t.settings.appearanceBody}</CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="flex gap-2" role="group" aria-label={t.settings.themeLabel}>
+        <fieldset className="m-0 flex gap-2 border-0 p-0">
+          <legend className="sr-only">{t.settings.themeLabel}</legend>
           {themes.map(({ value, label, icon: Icon }) => (
             <Button
               key={value}
@@ -41,7 +43,7 @@ export function AppearanceCard() {
               {label}
             </Button>
           ))}
-        </div>
+        </fieldset>
       </CardContent>
     </Card>
   );

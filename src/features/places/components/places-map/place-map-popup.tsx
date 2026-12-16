@@ -33,12 +33,15 @@ export function PlaceMapPopup({
     >
       <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-3">
         {place.photos[0] ? (
-          <img
-            src={place.photos[0]}
-            alt=""
-            loading="lazy"
-            className="h-28 w-full rounded-xl object-cover"
-          />
+          <>
+            {/* oxlint-disable-next-line nextjs/no-img-element -- external/storage URL */}
+            <img
+              src={place.photos[0]}
+              alt=""
+              loading="lazy"
+              className="h-28 w-full rounded-xl object-cover"
+            />
+          </>
         ) : null}
         <div className="grid min-w-0 gap-1">
           <span className="w-fit max-w-full truncate rounded-full bg-primary/10 px-2.5 py-0.5 text-xs leading-normal font-semibold text-primary">

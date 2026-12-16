@@ -95,10 +95,7 @@ export const placeInputSchema = z.object(placeInputFields).superRefine(checkPlac
 
 // Note: .partial() must run on the unrefined object first; zod v4 rejects
 // .partial() on schemas that already carry refinements.
-export const placeUpdateSchema = z
-  .object(placeInputFields)
-  .partial()
-  .superRefine(checkPlaceRules);
+export const placeUpdateSchema = z.object(placeInputFields).partial().superRefine(checkPlaceRules);
 
 export type PlaceInput = z.infer<typeof placeInputSchema>;
 

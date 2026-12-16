@@ -25,4 +25,3 @@ export function userError(error: unknown, fallback: string) {
   }
   return msg;
 }
-

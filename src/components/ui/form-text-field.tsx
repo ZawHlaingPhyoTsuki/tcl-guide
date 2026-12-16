@@ -19,7 +19,15 @@ type FormTextFieldProps = {
   };
 };
 
-export function FormTextField({ id, label, placeholder, hint, type, min, field }: FormTextFieldProps) {
+export function FormTextField({
+  id,
+  label,
+  placeholder,
+  hint,
+  type,
+  min,
+  field,
+}: FormTextFieldProps) {
   const messages = errorMessages(field.state.meta.errors);
   return (
     <Field data-invalid={messages.length > 0}>

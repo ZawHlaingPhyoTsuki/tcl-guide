@@ -33,14 +33,13 @@ export function PlaceFilterChips({
   }
 
   return (
-    <div
-      role="group"
-      aria-label={t.chips.filterLabel}
+    <fieldset
       className={cn(
-        "flex gap-2 overflow-x-auto pb-1 scrollbar-none [&::-webkit-scrollbar]:hidden",
+        "m-0 flex gap-2 overflow-x-auto border-0 p-0 pb-1 scrollbar-none [&::-webkit-scrollbar]:hidden",
         className,
       )}
     >
+      <legend className="sr-only">{t.chips.filterLabel}</legend>
       <Button
         size="sm"
         variant={active == null ? "secondary" : "outline"}
@@ -67,6 +66,6 @@ export function PlaceFilterChips({
           </Button>
         );
       })}
-    </div>
+    </fieldset>
   );
 }
