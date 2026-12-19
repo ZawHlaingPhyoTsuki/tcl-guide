@@ -6,12 +6,6 @@
       "source": "miqdadbadjuber/anti-slop",
       "sourceType": "github"
     },
-    "ask-matt": {
-      "computedHash": "7478d83b3abbc490b705a279d2f00c4831351474373fe0449f45bf3a1c205db1",
-      "skillPath": "skills/engineering/ask-matt/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
     "better-auth-best-practices": {
       "computedHash": "",
       "skillPath": "better-auth/best-practices/SKILL.md",
@@ -24,82 +18,10 @@
       "source": "better-auth/skills",
       "sourceType": "github"
     },
-    "code-review": {
-      "computedHash": "478e333e4026d3f96134b1a044d5b6645eb8fa649e8c798a134c0458972de8ed",
-      "skillPath": "skills/engineering/code-review/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
-    "codebase-design": {
-      "computedHash": "721a6a709001482b70d4ecd3a7880a84ec158170236b999b1f14a8a321e20059",
-      "skillPath": "skills/engineering/codebase-design/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
-    "diagnosing-bugs": {
-      "computedHash": "801a4ae3b063c0d675705633772faaa724ba2acdd72a965e8525a21dbc2b3ab9",
-      "skillPath": "skills/engineering/diagnosing-bugs/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
-    "domain-modeling": {
-      "computedHash": "b78689833404148c769077355e12dbe5ad996a158a1e21e58ddf169e439d9d8c",
-      "skillPath": "skills/engineering/domain-modeling/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
-    "email-and-password-best-practices": {
-      "computedHash": "",
-      "skillPath": "better-auth/emailAndPassword/SKILL.md",
-      "source": "better-auth/skills",
-      "sourceType": "github"
-    },
     "frontend-design": {
       "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
       "skillPath": "skills/frontend-design/SKILL.md",
       "source": "anthropics/skills",
-      "sourceType": "github"
-    },
-    "grill-me": {
-      "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9",
-      "skillPath": "skills/productivity/grill-me/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
-    "grill-with-docs": {
-      "computedHash": "02e258f41d210f9b2e7cce9faf62b3c59e8fcebe5d2736369c3cd07d471324f8",
-      "skillPath": "skills/engineering/grill-with-docs/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
-    "grilling": {
-      "computedHash": "7e2b96501235f1cbfb2a8dad79cb89d40272004822a0ec461923a5b3a6606f87",
-      "skillPath": "skills/productivity/grilling/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
-    "handoff": {
-      "computedHash": "8f843422dbcedef905ef2d694ec5422f48799514f80ab9335b89de08228ae72f",
-      "skillPath": "skills/productivity/handoff/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
-    "implement": {
-      "computedHash": "125de9503b6d2aec4eb4b5bbcdeadf7b68edd305a367dc5a14e08c543babd2ab",
-      "skillPath": "skills/engineering/implement/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
-    "implement-spec": {
-      "computedHash": "3aa684ea42bfe136e4c6c63f7349214b2bb974c2e949f3532a11df796e0f1146",
-      "skillPath": "skills/engineering/implement-spec/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
-    "improve-codebase-architecture": {
-      "computedHash": "5334eba3370c6124922f8819447b42fabd8df8d11008a242083b8527589a8686",
-      "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
-      "source": "mattpocock/skills",
       "sourceType": "github"
     },
     "neon": {
@@ -123,22 +45,10 @@
       "source": "neondatabase/agent-skills",
       "sourceType": "github"
     },
-    "nestjs-best-practices": {
-      "computedHash": "15dfabf74412bab8e6232cbe111b56048aac496d2f151a08995f305475d82fad",
-      "skillPath": "skills/nestjs-best-practices/SKILL.md",
-      "source": "kadajett/agent-nestjs-skills",
-      "sourceType": "github"
-    },
     "nextjs-app-architecture": {
       "computedHash": "",
       "skillPath": "SKILL.md",
       "source": "aurorascharff/nextjs-app-architecture-skill",
-      "sourceType": "github"
-    },
-    "pr": {
-      "computedHash": "a66195583d0f9323004cdd4da169f93449071f29023671f3e31a916e740f6861",
-      "skillPath": "skills/engineering/pr/SKILL.md",
-      "source": "mattpocock/skills",
       "sourceType": "github"
     },
     "prisma-cli": {
@@ -159,76 +69,10 @@
       "source": "prisma/skills",
       "sourceType": "github"
     },
-    "prototype": {
-      "computedHash": "1e3ba2202a5b77b8aa50bc4447432331d6e42590e53ec0935689662cfed199ca",
-      "skillPath": "skills/engineering/prototype/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
-    "research": {
-      "computedHash": "5bd6a6b833227dd87ee023c2d4734f4c349f290140514bb80bdc041ead1e837e",
-      "skillPath": "skills/engineering/research/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
-    "retro": {
-      "computedHash": "e260aefb7b75b3548a3ee9883afbf8808e521f2e86feec92399617894f83b7c2",
-      "skillPath": "skills/engineering/retro/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
-    "setup-matt-pocock-skills": {
-      "computedHash": "29198ea31f2a2341441fcffda9f31899dc630d51a849f2fd2ef759cc72b0181d",
-      "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
     "shadcn": {
       "computedHash": "",
       "skillPath": "skills/shadcn/SKILL.md",
       "source": "shadcn/ui",
-      "sourceType": "github"
-    },
-    "tdd": {
-      "computedHash": "87a9905ad75237faf9d320bd8ca4b2b238c71c62ef20b057f8a42c08baf7889e",
-      "skillPath": "skills/engineering/tdd/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
-    "teach": {
-      "computedHash": "c6c33df5c521cef1b9410e4cf37af3c165f672654c45f6fa58d4563ae0d31e5d",
-      "skillPath": "skills/productivity/teach/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
-    "to-questionnaire": {
-      "computedHash": "0bcb2b31a45a3d176daa07c16d6532ee7819b802de081090c3fa856702767b13",
-      "skillPath": "skills/productivity/to-questionnaire/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
-    "to-spec": {
-      "computedHash": "eb934b5eda9523c7853a2741544bd4721ee1bea471f5a04f8397827f67bdbdda",
-      "skillPath": "skills/engineering/to-spec/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
-    "to-tickets": {
-      "computedHash": "67fcce10b73648e720857e0035335523734755778f79ff0c66652e8a4046d887",
-      "skillPath": "skills/engineering/to-tickets/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
-    "triage": {
-      "computedHash": "4342a07c9ebe0696713ec93a883c46e56503a587a34d824fabab5ca61e3bdfbb",
-      "skillPath": "skills/engineering/triage/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
-    "turborepo": {
-      "computedHash": "",
-      "skillPath": "skills/turborepo/SKILL.md",
-      "source": "vercel/turborepo",
       "sourceType": "github"
     },
     "ui-ux-pro-max": {
@@ -249,34 +93,10 @@
       "source": "vercel-labs/agent-skills",
       "sourceType": "github"
     },
-    "wait-what": {
-      "computedHash": "70c9bf9f5a84b6849760f9492f569d5aa12307a0310323fde5f583144730c26c",
-      "skillPath": "skills/productivity/wait-what/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
-    "wayfinder": {
-      "computedHash": "c08f90c742637b3104c044e4889929664f64534af34b06c94134afdd248b3b64",
-      "skillPath": "skills/engineering/wayfinder/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
     "web-design-guidelines": {
       "computedHash": "",
       "skillPath": "skills/web-design-guidelines/SKILL.md",
       "source": "vercel-labs/agent-skills",
-      "sourceType": "github"
-    },
-    "wizard": {
-      "computedHash": "16a7ba9f22f573699cd1a6034ec52dfa776c2eddf68543342e77faabb071b8a1",
-      "skillPath": "skills/engineering/wizard/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
-    "writing-for-agents": {
-      "computedHash": "e79a2476b2417b228922453478d9505a6b9af19f3a412e560728ce62ed3555ca",
-      "skillPath": "skills/productivity/writing-for-agents/SKILL.md",
-      "source": "mattpocock/skills",
       "sourceType": "github"
     }
   },
