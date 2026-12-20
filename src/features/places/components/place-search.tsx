@@ -38,9 +38,9 @@ export function PlaceSearch({ className }: { className?: string }) {
         type="search"
         value={value}
         onChange={(e) => update(e.target.value)}
-        className="[&::-webkit-search-cancel-button]:hidden"
+        className="px-4 [&::-webkit-search-cancel-button]:hidden"
       />
-      <InputGroupAddon align="inline-end">
+      <InputGroupAddon align="inline-end" className="pr-3.5">
         {value ? (
           <InputGroupButton size="icon-xs" aria-label={t.search.clear} onClick={() => update("")}>
             <X className="size-4" aria-hidden />
