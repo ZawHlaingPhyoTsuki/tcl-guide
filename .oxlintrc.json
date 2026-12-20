@@ -1,34 +1,25 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "unicorn", "oxc"],
+  "plugins": ["typescript", "unicorn", "oxc", "react", "nextjs", "jsx-a11y"],
   "categories": {
     "correctness": "error"
   },
   "rules": {},
   "env": {
-    "builtin": true
+    "builtin": true,
+    "browser": true
   },
-  "ignorePatterns": [
-    ".agents/",
-    ".claude/",
-    "apps/*/.next/",
-    "apps/server/src/generated/",
-    "apps/*/src/env.ts"
-  ],
+  "ignorePatterns": [".next/"],
   "overrides": [
     {
-      "files": ["apps/web/**/*"],
-      "plugins": ["typescript", "unicorn", "oxc", "react", "nextjs", "jsx-a11y"],
-      "env": {
-        "builtin": true,
-        "browser": true
-      }
-    },
-    {
-      "files": ["apps/server/**/*"],
-      "env": {
-        "builtin": true,
-        "node": true
+      "files": ["src/components/ui/**"],
+      "rules": {
+        "react/refs": "off",
+        "react/set-state-in-effect": "off",
+        "jsx-a11y/prefer-tag-over-role": "off",
+        "jsx-a11y/click-events-have-key-events": "off",
+        "jsx-a11y/no-noninteractive-element-interactions": "off",
+        "jsx-a11y/label-has-associated-control": "off"
       }
     }
   ]

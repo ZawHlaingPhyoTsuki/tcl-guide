@@ -1,8 +1,8 @@
 # TCL Guide — Project Description
 
 Local discovery platform for Tachileik, Myanmar: one browsable directory of
-food-related businesses (restaurants, cafes, bakeries, street-food stalls, bars,
-hotels, shops), replacing scattered Telegram posts and social media threads.
+local businesses (restaurants, cafes, shops, services, hotels, and more),
+replacing scattered Telegram posts and social media threads.
 Content is bilingual (Burmese + English) throughout.
 
 ## Public features
@@ -41,20 +41,20 @@ Content is bilingual (Burmese + English) throughout.
 
 ## Access model
 
-Public browsing needs no account. All management is gated by Better Auth
-(admin plugin); the first admin is bootstrapped from the `ADMIN_EMAIL`
-environment variable, and the dashboard layout redirects non-admins away.
+Public browsing needs no account. Better Auth manages the single admin account,
+provisioned from the CLI using `ADMIN_EMAIL`; public registration is disabled.
+Dashboard reads and mutations verify the configured admin email on the server.
 
 ## Tech snapshot
 
-- **Monorepo**: Turborepo + pnpm workspaces.
-- **Web** (`apps/web`): Next.js + React + Tailwind CSS, shadcn/ui components
-  (Base UI primitives) owned directly by the app.
-- **API** (`apps/server`): NestJS modular monolith — business modules under
-  `src/modules/*` (areas, categories, places, uploads), Prisma + PostgreSQL,
-  Better Auth, REST with OpenAPI/Swagger.
-- **Deploy**: Docker Compose (web + server).
-- **Env**: each app owns a `.env.schema`; Varlock generates typed accessors.
+- **Repository**: one standalone pnpm project at the repository root.
+- **Application**: Next.js full-stack app with React, Tailwind CSS,
+  shadcn/ui components (Base UI primitives), Better Auth, and Drizzle.
+- **Database**: Neon PostgreSQL; server-side queries and authenticated mutations
+  run in the Next.js application.
+- **Uploads**: Neon S3-compatible object storage.
+- **Deploy**: Vercel.
+- **Env**: root `.env` is ignored; `.env.example` documents required values.
 
 See `README.md` for setup and scripts, `GLOSSARY.md` for domain language,
 `TODO.md` for the current task list, and `docs/adr/` for decisions.

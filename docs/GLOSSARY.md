@@ -1,19 +1,19 @@
 # TCL Guide
 
-Local discovery platform for Tachileik, Myanmar. Helps people discover restaurants and food-related businesses more easily than through Telegram posts or scattered social media.
+Local discovery platform for Tachileik, Myanmar. Helps people discover local businesses (food, cafes, shops, services, and more) more easily than through Telegram posts or scattered social media.
 
 ## Language
 
 **Place**:
-A discoverable food-related business: a restaurant, cafe, bakery, street-food stall, bar, hotel, or shop.
+A discoverable local business: a restaurant, cafe, bakery, shop, pharmacy, salon, hotel, or service.
 _Avoid_: Restaurant (too narrow), Listing, Venue, Spot
 
 **Category**:
-A grouping for Places (restaurant, cafe, bakery, street_food, bar, hotel, shop). A separate relation, not an enum, because categories evolve.
+A grouping for Places (restaurant, cafe, bakery, street_food, clothes, pharmacy, electronics, salon, hotel, shop). A separate relation, not an enum, because categories evolve.
 _Avoid_: Type, Tag, Cuisine (cuisine is a future refinement, not today's term)
 
 **Admin**:
-A user with the `admin` role (via the Better Auth admin plugin) who can create and manage Places. The first admin is bootstrapped from the `ADMIN_EMAIL` environment variable.
+A single Better Auth user whose email matches `ADMIN_EMAIL`. Provision the account through the Better Auth CLI; public registration is disabled.
 _Avoid_: Moderator, Owner, Staff
 
 **Area**:
@@ -25,5 +25,5 @@ A coarse price tier for a Place: LOW (Budget, $), MID (Moderate, $$), HIGH (Prem
 _Avoid_: PriceRange (the old free-text column name), PriceTier
 
 **Tag**:
-A fixed-vocabulary label on a Place (halal, vegetarian, delivery, dine-in, takeaway, parking, wifi, air-conditioned, kid-friendly, accepts-thb, accepts-mmk). A plain string list, not a DB enum, validated against the vocabulary in code.
+An optional fixed-vocabulary label on a Place (halal, vegetarian, delivery, dine-in, takeaway, parking, wifi, air-conditioned, kid-friendly, accepts-thb, accepts-mmk). A plain string list, not a DB enum, validated against the vocabulary in code.
 _Avoid_: Cuisine (a future refinement, not today's term)

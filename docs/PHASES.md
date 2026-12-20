@@ -31,7 +31,7 @@ time (7 categories, 6 areas born ordered, 10 places).
 - `tags String[]` validated against an 11-word vocabulary (not a DB enum).
 - Latitude/longitude both-set-or-both-null, enforced in validators.
 - Dashboard `areasCovered` counts Area rows with at least one published place.
-- vitest added to `apps/web` (`test`, `test:watch`).
+- vitest added to `web/` (`test`, `test:watch`).
 - Seed: areas upserted, places carry phone/facebook/telegram/descriptions;
   re-seeds fill nulls only, never overwrite curated edits.
 - Admin form: area is a select; price level select; new contact fields.
