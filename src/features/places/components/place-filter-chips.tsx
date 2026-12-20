@@ -1,6 +1,6 @@
 "use client";
 
-import { LayoutGrid, UtensilsCrossed } from "lucide-react";
+import { LayoutGrid, Store } from "lucide-react";
 
 import type { Category } from "@/features/categories/types/category";
 import { Button } from "@/components/ui/button";
@@ -53,7 +53,7 @@ export function PlaceFilterChips({
             className={cn("shrink-0 shadow-sm", isActive ? undefined : buttonClassName)}
           >
             {/* TODO: per-category icon */}
-            <UtensilsCrossed aria-hidden />
+            <Store aria-hidden />
             {displayName(category.nameMy, category.nameEn, locale)}
           </Button>
         );

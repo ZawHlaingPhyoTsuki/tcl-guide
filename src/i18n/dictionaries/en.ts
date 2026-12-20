@@ -17,13 +17,13 @@ export const en = {
     english: "EN",
   },
   landing: {
-    metaTitle: "TCL Guide — Find food in Tachileik",
+    metaTitle: "TCL Guide — Find places in Tachileik",
     metaDescription:
-      "A curated, bilingual directory of Tachileik's restaurants, cafes, bakeries, and street food. Browse the map.",
-    eyebrow: "Tachileik, Myanmar · food directory",
-    title: "Find somewhere good to eat in Tachileik",
+      "A curated, bilingual directory of Tachileik's restaurants, cafes, shops, and services. Browse the map.",
+    eyebrow: "Tachileik, Myanmar · local directory",
+    title: "Discover local businesses in Tachileik",
     subtitle:
-      "One browsable directory of restaurants, cafes, bakeries, and street food — no more scrolling through Telegram posts.",
+      "One browsable directory of restaurants, cafes, shops, services, and more — no more scrolling through Telegram posts.",
     browseMap: "Browse the full map",
     directoryTitle: "Places in Tachileik",
     placeCount: (count: number) => `${count} ${count === 1 ? "place" : "places"}`,
@@ -32,7 +32,7 @@ export const en = {
     metaTitle: "About · TCL Guide",
     metaDescription: "What TCL Guide is and how its directory is curated.",
     title: "About TCL Guide",
-    p1: "TCL Guide is a local discovery directory for Tachileik, Myanmar. It collects restaurants, cafes, bakeries, street-food stalls, and other food businesses into one browsable place, so finding somewhere to eat doesn't mean scrolling through scattered Telegram posts and social media threads.",
+    p1: "TCL Guide is a local discovery directory for Tachileik, Myanmar. It collects restaurants, cafes, shops, services, and other local businesses into one browsable place, so finding what you need doesn't mean scrolling through scattered Telegram posts and social media threads.",
     p2: "Every listing is curated by an admin: name, photos, category, area, hours, prices, and location are checked before a place becomes visible. Listings are bilingual in Burmese and English.",
     ctaPre: "Spotted something wrong, or know a place that should be listed?",
     ctaLink: "Tell us about it",
@@ -49,7 +49,7 @@ export const en = {
   },
   mapPage: {
     metaTitle: "Map · TCL Guide",
-    metaDescription: "Browse Tachileik's food places on the map.",
+    metaDescription: "Browse Tachileik's places on the map.",
   },
   detailBack: "All places",
   drawer: {
@@ -78,7 +78,6 @@ export const en = {
   },
   detail: {
     directions: "Directions",
-    call: "Call",
     address: "Address",
     hours: "Opening hours",
     phone: "Phone",

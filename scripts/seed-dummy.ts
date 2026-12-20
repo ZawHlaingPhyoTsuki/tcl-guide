@@ -13,6 +13,10 @@ const categoryData = [
   { slug: "cafe", nameMy: "ကော်ဖီဆိုင်", nameEn: "Cafe" },
   { slug: "bakery", nameMy: "မုန့်ဆိုင်", nameEn: "Bakery" },
   { slug: "street_food", nameMy: "လမ်းဘေးအစားအစာ", nameEn: "Street Food" },
+  { slug: "clothes", nameMy: "အထည်အလိပ်ဆိုင်", nameEn: "Clothes" },
+  { slug: "pharmacy", nameMy: "ဆေးဆိုင်", nameEn: "Pharmacy" },
+  { slug: "electronics", nameMy: "အီလက်ထရောနစ်ဆိုင်", nameEn: "Electronics" },
+  { slug: "salon", nameMy: "အလှပြင်ဆိုင်", nameEn: "Salon" },
 ];
 
 const areaData = [
@@ -93,6 +97,30 @@ const placeData = [
     priceMin: 60,
     priceMax: 120,
     tags: ["takeaway", "vegetarian"],
+  },
+  {
+    slug: "demo-town-center-clothes-shop",
+    nameMy: "စမ်းသပ် မြို့လယ် အထည်အလိပ်ဆိုင်",
+    nameEn: "Demo Town Center Clothes Shop",
+    category: "clothes",
+    area: "town-center",
+    latitude: 20.4463,
+    longitude: 99.8854,
+    priceMin: 5000,
+    priceMax: 30000,
+    tags: ["air-conditioned"],
+  },
+  {
+    slug: "demo-san-sai-pharmacy",
+    nameMy: "စမ်းသပ် ဆန်ဆိုင်း ဆေးဆိုင်",
+    nameEn: "Demo San Sai Pharmacy",
+    category: "pharmacy",
+    area: "san-sai",
+    latitude: 20.4439,
+    longitude: 99.8808,
+    priceMin: 1000,
+    priceMax: 10000,
+    tags: ["parking"],
   },
 ] as const;
 

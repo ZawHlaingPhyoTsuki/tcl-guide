@@ -1,8 +1,8 @@
 # TCL Guide — Project Description
 
 Local discovery platform for Tachileik, Myanmar: one browsable directory of
-food-related businesses (restaurants, cafes, bakeries, street-food stalls, bars,
-hotels, shops), replacing scattered Telegram posts and social media threads.
+local businesses (restaurants, cafes, shops, services, hotels, and more),
+replacing scattered Telegram posts and social media threads.
 Content is bilingual (Burmese + English) throughout.
 
 ## Public features

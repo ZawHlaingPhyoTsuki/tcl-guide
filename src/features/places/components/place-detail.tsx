@@ -46,34 +46,22 @@ function Actions({
   className?: string;
 }) {
   const directionsUrl = getDirectionsUrl(place);
-  const telHref = place.phone ? `tel:${place.phone.replace(/[^\d+]/g, "")}` : null;
-  if (!directionsUrl && !telHref) return null;
+  if (!directionsUrl) return null;
 
   const base =
     "inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold outline-offset-2 transition-all focus-visible:outline-2";
 
   return (
     <div className={`flex gap-2 ${className}`}>
-      {directionsUrl ? (
-        <a
-          href={directionsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${base} bg-primary text-primary-foreground shadow-md shadow-primary/25 hover:-translate-y-0.5 hover:bg-primary/90`}
-        >
-          <Navigation className="size-4" aria-hidden />
-          {t.detail.directions}
-        </a>
-      ) : null}
-      {telHref ? (
-        <a
-          href={telHref}
-          className={`${base} border border-border bg-card hover:border-primary/40 hover:bg-secondary`}
-        >
-          <Phone className="size-4" aria-hidden />
-          {t.detail.call}
-        </a>
-      ) : null}
+      <a
+        href={directionsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${base} bg-primary text-primary-foreground shadow-md shadow-primary/25 hover:-translate-y-0.5 hover:bg-primary/90`}
+      >
+        <Navigation className="size-4" aria-hidden />
+        {t.detail.directions}
+      </a>
     </div>
   );
 }
@@ -326,10 +314,12 @@ export async function PlaceDetail({
         </section>
       ) : null}
 
-      {/* Mobile: the two actions people come here for stay within thumb reach. */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border/70 bg-background/90 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden">
-        <Actions place={place} t={t} className="mx-auto max-w-3xl" />
-      </div>
+      {/* Mobile: directions stay within thumb reach. */}
+      {getDirectionsUrl(place) ? (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border/70 bg-background/90 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden">
+          <Actions place={place} t={t} className="mx-auto max-w-3xl" />
+        </div>
+      ) : null}
     </>
   );
 }

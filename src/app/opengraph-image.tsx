@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "TCL Guide — Find food in Tachileik";
+export const alt = "TCL Guide — Find places in Tachileik";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -39,10 +39,10 @@ export default function OpengraphImage() {
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
         <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: -2, lineHeight: 1.05 }}>
-          Find food in Tachileik
+          Find places in Tachileik
         </div>
         <div style={{ fontSize: 32, color: "#6a6f7d" }}>
-          Restaurants · Cafes · Bakeries · Street food
+          Restaurants · Cafes · Shops · Services
         </div>
       </div>
       <div
@@ -55,7 +55,7 @@ export default function OpengraphImage() {
           fontWeight: 600,
         }}
       >
-        Tachileik, Myanmar · Food directory
+        Tachileik, Myanmar · Local directory
       </div>
     </div>,
     size,

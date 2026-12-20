@@ -38,7 +38,7 @@ export default async function PlacePage({ params }: PageProps<"/places/[id]">) {
   const name = displayName(place.nameMy, place.nameEn, locale);
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Restaurant",
+    "@type": "LocalBusiness",
     name,
     url: `/places/${place.slug}`,
     image: place.photos,

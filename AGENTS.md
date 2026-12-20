@@ -22,9 +22,9 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 TCL Guide is a local discovery platform for Tachileik, Myanmar.
 
-The initial product focuses on helping people discover restaurants and
-food-related businesses more easily than through Telegram posts or
-scattered social media information.
+The product helps people discover all kinds of local businesses (food,
+cafes, shops, services, and more) more easily than through Telegram posts
+or scattered social media information.
 
 The project is also intended to be a serious full-stack learning project, so
 server-side architecture, validation, authentication, database design, testing,

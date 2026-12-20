@@ -1,6 +1,7 @@
 # TCL Guide
 
-Local discovery platform for Tachileik, Myanmar. The Next.js application owns
+Local discovery platform for Tachileik, Myanmar: a directory of local businesses
+(food, cafes, shops, services, and more). The Next.js application owns
 the public directory, admin dashboard, authentication, and server-side database
 access. PostgreSQL stores directory and Better Auth data; place photos use
 Neon S3-compatible object storage.

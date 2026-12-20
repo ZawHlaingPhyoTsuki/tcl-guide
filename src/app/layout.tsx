@@ -17,16 +17,16 @@ const outfitHeading = localFont({
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 const description =
-  "A curated, bilingual directory of Tachileik's restaurants, cafes, bakeries, and street food.";
+  "A curated, bilingual directory of Tachileik's restaurants, cafes, shops, and services.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
-  title: "TCL Guide — Find food in Tachileik",
+  title: "TCL Guide — Find places in Tachileik",
   description,
   openGraph: {
     type: "website",
     siteName: "TCL Guide",
-    title: "TCL Guide — Find food in Tachileik",
+    title: "TCL Guide — Find places in Tachileik",
     description,
     locale: "my_MM",
   },
