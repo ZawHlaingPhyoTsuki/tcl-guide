@@ -35,13 +35,25 @@ export function ReportPlaceDialog({
   const [details, setDetails] = useState("");
   const [contact, setContact] = useState("");
   const [website, setWebsite] = useState(""); // honeypot
-  const [status, setStatus] = useState<"idle" | "saving" | "done" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "saving" | "done" | "error" | "rate_limited">(
+    "idle",
+  );
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("saving");
     try {
-      await createPlaceReport({ placeId, reason, details, contact: contact || undefined, website });
+      const result = await createPlaceReport({
+        placeId,
+        reason,
+        details,
+        contact: contact || undefined,
+        website,
+      });
+      if (!result.ok) {
+        setStatus("rate_limited");
+        return;
+      }
       setStatus("done");
       setDetails("");
       setContact("");
@@ -79,7 +91,14 @@ export function ReportPlaceDialog({
           <div className="grid gap-3 py-2">
             <p className="font-medium">{t.report.successTitle}</p>
             <p className="text-sm text-muted-foreground">{t.report.successBody}</p>
-            <Button type="button" variant="secondary" onClick={() => setOpen(false)}>
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => {
+                setOpen(false);
+                setStatus("idle");
+              }}
+            >
               {t.report.close}
             </Button>
           </div>
@@ -140,6 +159,9 @@ export function ReportPlaceDialog({
 
             {status === "error" ? (
               <p className="text-sm text-destructive">{t.report.error}</p>
+            ) : null}
+            {status === "rate_limited" ? (
+              <p className="text-sm text-destructive">{t.report.rateLimited}</p>
             ) : null}
 
             <Button type="submit" disabled={status === "saving"}>

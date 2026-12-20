@@ -35,6 +35,7 @@ export function PlaceSearch({ className }: { className?: string }) {
     <InputGroup className={cn("h-10 rounded-full border-border/80 bg-card shadow-sm", className)}>
       <InputGroupInput
         placeholder={t.search.placeholder}
+        aria-label={t.search.placeholder}
         type="search"
         value={value}
         onChange={(e) => update(e.target.value)}

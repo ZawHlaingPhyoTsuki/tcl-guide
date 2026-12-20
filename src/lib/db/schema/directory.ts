@@ -89,11 +89,13 @@ export const placeReports = pgTable(
     details: text("details").notNull(),
     contact: text("contact"),
     status: text("status").$type<ReportStatus>().notNull().default("pending"),
+    ipHash: text("ipHash"),
     createdAt: timestampColumn("createdAt").notNull().defaultNow(),
     resolvedAt: timestampColumn("resolvedAt"),
   },
   (table) => [
     index("place_report_placeId_idx").on(table.placeId),
     index("place_report_status_idx").on(table.status),
+    index("place_report_ipHash_createdAt_idx").on(table.ipHash, table.createdAt),
   ],
 );

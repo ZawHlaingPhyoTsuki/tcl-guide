@@ -120,6 +120,15 @@ export const en = {
     successBody: "We'll review it soon.",
     close: "Close",
     error: "Couldn't send the report. Try again.",
+    rateLimited: "Too many reports from this device. Please try again in an hour.",
+  },
+  errors: {
+    title: "Something went wrong",
+    body: "This page could not load. Try again, or head back to the directory.",
+    retry: "Try again",
+    notFoundTitle: "Page not found",
+    notFoundBody: "That page does not exist or has moved.",
+    backHome: "Back to the directory",
   },
   gallery: {
     noPhotos: "No photos yet",
