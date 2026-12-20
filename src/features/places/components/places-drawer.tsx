@@ -1,36 +1,25 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { ChevronUp, PanelLeftOpen } from "lucide-react";
+import { Suspense } from "react";
+import { ChevronDown, ChevronUp, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerFooter,
-  DrawerTitle,
-  DrawerTrigger,
-} from "@/components/ui/drawer";
+import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer";
 import type { Category } from "@/features/categories/types/category";
 import { useDictionary } from "@/i18n/dictionary-provider";
 
 import type { Place } from "../types/place";
 import { PlaceFilterChips } from "./place-filter-chips";
 import { PlaceList } from "./place-list";
+import { PlaceSearch } from "./place-search";
 
 export type DrawerState = "peek" | "expanded";
 
-export { DRAWER_SNAP_POINTS };
-
-const DRAWER_SNAP_POINTS = { peek: 0.3, expanded: 0.85 } as const;
+export const DRAWER_SNAP_POINTS = { peek: 0.3, expanded: 0.85 } as const;
 
 const VARIANT_CLASSES = {
   bottom: {
-    trigger: "absolute top-2 left-2 z-20 size-10 rounded-full bg-card shadow-md",
-    triggerIcon: "size-4",
     content: "h-[85dvh] md:hidden",
-    chips: "shrink-0 px-3 pt-1 pb-2",
     list: "min-h-0 flex-1 overflow-y-auto px-3 pb-4",
   },
   side: {
@@ -52,7 +41,6 @@ export function PlacesDrawer({
   variant,
   snapPoint,
   onSnapPointChange,
-  header,
 }: {
   places: Place[];
   categories: Category[];
@@ -60,13 +48,66 @@ export function PlacesDrawer({
   onSelect: (id: string) => void;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** bottom = mobile sheet, side = desktop panel */
   variant: "bottom" | "side";
   snapPoint?: number | string | null;
   onSnapPointChange?: (snapPoint: number | string | null) => void;
-  header?: ReactNode;
 }) {
-  const classes = VARIANT_CLASSES[variant];
   const t = useDictionary();
+
+  // Mobile: bottom sheet with peek/expanded snap points.
+  if (variant === "bottom") {
+    const classes = VARIANT_CLASSES.bottom;
+    const expanded = snapPoint === DRAWER_SNAP_POINTS.expanded;
+
+    return (
+      <Drawer
+        open={open}
+        onOpenChange={onOpenChange}
+        modal={false}
+        disablePointerDismissal
+        showSwipeHandle
+        swipeDirection="down"
+        snapPoints={[DRAWER_SNAP_POINTS.peek, DRAWER_SNAP_POINTS.expanded]}
+        snapPoint={snapPoint}
+        onSnapPointChange={onSnapPointChange}
+      >
+        <DrawerContent initialFocus={false} className={classes.content}>
+          <DrawerTitle className="sr-only">{t.drawer.title}</DrawerTitle>
+          <div className="flex shrink-0 items-center justify-between gap-2 px-4 pb-2">
+            <p className="text-sm font-medium tabular-nums" aria-live="polite">
+              {t.drawer.count(places.length)}
+            </p>
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              className="gap-1 rounded-full text-xs"
+              aria-label={expanded ? t.drawer.collapse : t.drawer.expand}
+              onClick={() =>
+                onSnapPointChange?.(
+                  expanded ? DRAWER_SNAP_POINTS.peek : DRAWER_SNAP_POINTS.expanded,
+                )
+              }
+            >
+              {expanded ? (
+                <ChevronDown className="size-4" aria-hidden />
+              ) : (
+                <ChevronUp className="size-4" aria-hidden />
+              )}
+              {expanded ? t.drawer.collapse : t.drawer.expand}
+            </Button>
+          </div>
+          <div className={classes.list}>
+            <PlaceList places={places} selectedPlaceId={selectedPlaceId} onSelect={onSelect} />
+          </div>
+        </DrawerContent>
+      </Drawer>
+    );
+  }
+
+  // Desktop: left side panel.
+  const classes = VARIANT_CLASSES.side;
 
   return (
     <Drawer
@@ -74,13 +115,7 @@ export function PlacesDrawer({
       onOpenChange={onOpenChange}
       modal={false}
       disablePointerDismissal
-      showSwipeHandle={variant === "bottom"}
-      swipeDirection={variant === "bottom" ? "down" : "left"}
-      snapPoints={
-        variant === "bottom" ? [DRAWER_SNAP_POINTS.peek, DRAWER_SNAP_POINTS.expanded] : undefined
-      }
-      snapPoint={snapPoint}
-      onSnapPointChange={onSnapPointChange}
+      swipeDirection="left"
     >
       <DrawerTrigger
         render={
@@ -93,24 +128,41 @@ export function PlacesDrawer({
           />
         }
       >
-        {variant === "bottom" ? (
-          <ChevronUp className={classes.triggerIcon} aria-hidden />
-        ) : (
-          <PanelLeftOpen className={classes.triggerIcon} aria-hidden />
-        )}
+        <PanelLeftOpen className={classes.triggerIcon} aria-hidden />
       </DrawerTrigger>
-      <DrawerContent aria-label={t.drawer.title} initialFocus={false} className={classes.content}>
-        <DrawerTitle className="sr-only">{t.drawer.title}</DrawerTitle>
-        {header}
+      <DrawerContent initialFocus={false} className={classes.content}>
+        <div className="grid gap-3 border-b p-4">
+          <div className="flex items-center justify-between gap-2">
+            <DrawerTitle className="font-heading text-lg leading-none font-semibold">
+              {t.drawer.title}
+            </DrawerTitle>
+            <div className="flex items-center gap-2">
+              <span className="text-xs text-muted-foreground tabular-nums">
+                {t.drawer.count(places.length)}
+              </span>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                aria-label={t.drawer.close}
+                onClick={() => onOpenChange(false)}
+              >
+                <PanelLeftClose className="size-4" aria-hidden />
+              </Button>
+            </div>
+          </div>
+          <Suspense
+            fallback={<div className="h-10 rounded-full border border-border/80 bg-card" />}
+          >
+            <PlaceSearch />
+          </Suspense>
+        </div>
         <div className={classes.chips}>
           <PlaceFilterChips categories={categories} />
         </div>
         <div className={classes.list}>
           <PlaceList places={places} selectedPlaceId={selectedPlaceId} onSelect={onSelect} />
         </div>
-        <DrawerFooter>
-          <DrawerClose render={<Button>{t.drawer.close}</Button>} />
-        </DrawerFooter>
       </DrawerContent>
     </Drawer>
   );

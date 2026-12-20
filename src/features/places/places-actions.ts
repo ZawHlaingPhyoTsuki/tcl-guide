@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import { DeleteObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { and, eq, ne } from "drizzle-orm";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { z } from "zod";
 
 import { requireAdmin } from "@/features/auth/admin-session";
@@ -95,6 +95,7 @@ export async function removeUpload(url: string) {
   if (!key) throw new Error("URL is not a managed upload");
   const config = storageConfig();
   await config.client.send(new DeleteObjectCommand({ Bucket: config.bucket, Key: key }));
+  revalidateTag("places", { expire: 0 });
   return { deleted: true as const };
 }
 
@@ -181,6 +182,7 @@ async function deleteMany(urls: string[]) {
 }
 
 function revalidatePlacePages() {
+  revalidateTag("places", { expire: 0 });
   revalidatePath("/");
   revalidatePath("/map");
   revalidatePath("/dashboard");

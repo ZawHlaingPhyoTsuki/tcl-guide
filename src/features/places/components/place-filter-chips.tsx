@@ -1,7 +1,5 @@
 "use client";
 
-import type { Route } from "next";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { LayoutGrid, UtensilsCrossed } from "lucide-react";
 
 import type { Category } from "@/features/categories/types/category";
@@ -10,27 +8,20 @@ import { cn } from "cn";
 import { useDictionary, useLocale } from "@/i18n/dictionary-provider";
 import { displayName } from "@/i18n/display-name";
 
+import { useUrlParam } from "../hooks/use-url-param";
+
 export function PlaceFilterChips({
   categories,
   className,
+  buttonClassName,
 }: {
   categories: Category[];
   className?: string;
+  buttonClassName?: string;
 }) {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const active = searchParams.get("category");
+  const [active, setActive] = useUrlParam("category");
   const t = useDictionary();
   const locale = useLocale();
-
-  function select(slug: string | null) {
-    const params = new URLSearchParams(searchParams.toString());
-    if (slug) params.set("category", slug);
-    else params.delete("category");
-    const query = params.toString();
-    router.push((query ? `${pathname}?${query}` : pathname) as Route);
-  }
 
   return (
     <fieldset
@@ -42,10 +33,10 @@ export function PlaceFilterChips({
       <legend className="sr-only">{t.chips.filterLabel}</legend>
       <Button
         size="sm"
-        variant={active == null ? "secondary" : "outline"}
+        variant={active == null ? "default" : "outline"}
         aria-pressed={active == null}
-        onClick={() => select(null)}
-        className="shrink-0"
+        onClick={() => setActive(null, "push")}
+        className={cn("shrink-0 shadow-sm", active == null ? undefined : buttonClassName)}
       >
         <LayoutGrid aria-hidden />
         {t.chips.all}
@@ -56,11 +47,12 @@ export function PlaceFilterChips({
           <Button
             key={category.id}
             size="sm"
-            variant={isActive ? "secondary" : "outline"}
+            variant={isActive ? "default" : "outline"}
             aria-pressed={isActive}
-            onClick={() => select(isActive ? null : category.slug)}
-            className="shrink-0"
+            onClick={() => setActive(isActive ? null : category.slug, "push")}
+            className={cn("shrink-0 shadow-sm", isActive ? undefined : buttonClassName)}
           >
+            {/* TODO: per-category icon */}
             <UtensilsCrossed aria-hidden />
             {displayName(category.nameMy, category.nameEn, locale)}
           </Button>

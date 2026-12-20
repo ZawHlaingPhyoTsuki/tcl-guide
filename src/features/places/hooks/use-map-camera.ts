@@ -7,6 +7,7 @@ import type { Place } from "../types/place";
 
 const SIDEBAR_PX = 400; // desktop side drawer width
 const POPUP_ROOM_PX = 290; // space reserved above a selected marker for its popup (mobile)
+const MOBILE_TOP_CHROME_PX = 112; // search + filter chips overlay (mobile)
 const FIT_MARGIN_PX = 80; // breathing room around fitted results
 
 // Tells the map how much of the screen the drawers cover.
@@ -28,7 +29,7 @@ function computePadding(
     return { top: 0, right: 0, bottom: 0, left: viewport.sidebarOpen ? SIDEBAR_PX : 0 };
   return {
     right: 0,
-    top: reservePopupRoom ? POPUP_ROOM_PX : 0,
+    top: reservePopupRoom ? POPUP_ROOM_PX : MOBILE_TOP_CHROME_PX,
     bottom: Math.round(window.innerHeight * viewport.drawerRatio),
     left: 0,
   };

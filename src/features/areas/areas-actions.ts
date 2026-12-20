@@ -1,7 +1,7 @@
 "use server";
 
 import { count, eq, max } from "drizzle-orm";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 
 import { requireAdmin } from "@/features/auth/admin-session";
 import { db } from "@/lib/db";
@@ -63,6 +63,7 @@ export async function deleteArea(id: string) {
 }
 
 function revalidateAreaPages() {
+  revalidateTag("places", { expire: 0 });
   revalidatePath("/");
   revalidatePath("/map");
   revalidatePath("/dashboard/areas");

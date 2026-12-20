@@ -27,6 +27,10 @@ import {
 export type { PlacesMapViewport };
 
 const TACHILEIK: [number, number] = [99.882, 20.447];
+const TACHILEIK_BOUNDS: [[number, number], [number, number]] = [
+  [99.82, 20.39],
+  [99.96, 20.52],
+];
 
 export type PlacesMapEditable = {
   latitude?: number;
@@ -101,6 +105,8 @@ export function PlacesMap({
       className="absolute inset-0"
       center={center}
       zoom={draft ? 15 : 13}
+      minZoom={12}
+      maxBounds={TACHILEIK_BOUNDS}
       styles={{
         light: "https://tiles.openfreemap.org/styles/bright",
         // dark: "https://tiles.openfreemap.org/styles/dark", // intentionally not used, as it is too dark for our map pins to be visible

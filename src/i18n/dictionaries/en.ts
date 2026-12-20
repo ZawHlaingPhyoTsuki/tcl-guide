@@ -24,24 +24,9 @@ export const en = {
     title: "Find somewhere good to eat in Tachileik",
     subtitle:
       "One browsable directory of restaurants, cafes, bakeries, and street food — no more scrolling through Telegram posts.",
-    searchPlaceholder: "Search noodles, cafes, bakeries…",
-    searchLabel: "Search places",
-    searchButton: "Search",
     browseMap: "Browse the full map",
-    highlights: [
-      {
-        title: "Curated by admins",
-        body: "Every listing is checked — name, photos, hours, prices, and location — before it becomes visible.",
-      },
-      {
-        title: "Burmese + English",
-        body: "Names and details in both languages, so visitors and locals read the same directory.",
-      },
-      {
-        title: "Map-first",
-        body: "See where everything is at a glance, then tap through to photos, hours, and directions.",
-      },
-    ],
+    directoryTitle: "Places in Tachileik",
+    placeCount: (count: number) => `${count} ${count === 1 ? "place" : "places"}`,
   },
   about: {
     metaTitle: "About · TCL Guide",
@@ -71,6 +56,9 @@ export const en = {
     toggle: "Toggle places list",
     title: "Places list",
     close: "Close",
+    count: (count: number) => `${count} ${count === 1 ? "place" : "places"}`,
+    expand: "Show full list",
+    collapse: "Collapse list",
   },
   list: {
     empty: "No places found. Try different filters.",
@@ -82,6 +70,7 @@ export const en = {
   },
   search: {
     placeholder: "Search name, category, area…",
+    clear: "Clear search",
   },
   chips: {
     filterLabel: "Filter by category",

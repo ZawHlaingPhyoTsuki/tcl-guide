@@ -15,16 +15,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.mapPage.metaTitle, description: t.mapPage.metaDescription };
 }
 
-export default async function MapPage({ searchParams }: PageProps<"/map">) {
-  const sp = await searchParams;
-  const category = typeof sp.category === "string" ? sp.category : undefined;
-  const search = typeof sp.search === "string" ? sp.search : undefined;
-
-  // Single fetch: map, list, popup, and sheet all derive from this Place[].
-  const [places, categories] = await Promise.all([
-    getPlaces({ category, search }),
-    getCategories(),
-  ]);
+export default async function MapPage() {
+  // Single fetch: search/filter happens client-side; map, list, popup, and sheet share this Place[].
+  const [places, categories] = await Promise.all([getPlaces(), getCategories()]);
 
   return (
     <Suspense
