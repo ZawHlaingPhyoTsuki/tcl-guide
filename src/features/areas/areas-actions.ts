@@ -63,6 +63,7 @@ export async function deleteArea(id: string) {
 }
 
 function revalidateAreaPages() {
+  revalidateTag("areas", { expire: 0 });
   revalidateTag("places", { expire: 0 });
   revalidatePath("/");
   revalidatePath("/map");
