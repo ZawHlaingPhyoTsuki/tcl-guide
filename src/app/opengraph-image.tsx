@@ -41,9 +41,7 @@ export default function OpengraphImage() {
         <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: -2, lineHeight: 1.05 }}>
           Find places in Tachileik
         </div>
-        <div style={{ fontSize: 32, color: "#6a6f7d" }}>
-          Restaurants · Cafes · Shops · Services
-        </div>
+        <div style={{ fontSize: 32, color: "#6a6f7d" }}>Restaurants · Cafes · Shops · Services</div>
       </div>
       <div
         style={{
