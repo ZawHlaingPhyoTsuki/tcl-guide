@@ -16,7 +16,7 @@ export function PlaceGallery({ photos, name }: { photos: string[]; name: string 
   if (photos.length === 0) {
     return (
       <div
-        className="bg-muted text-muted-foreground flex aspect-4/3 w-full flex-col items-center justify-center gap-2 rounded-3xl sm:aspect-video"
+        className="bg-muted text-muted-foreground flex aspect-4/3 w-full flex-col items-center justify-center gap-2 rounded-2xl sm:aspect-video"
         aria-label={t.gallery.noPhotos}
       >
         <ImageOff className="size-6" aria-hidden />
@@ -40,10 +40,10 @@ export function PlaceGallery({ photos, name }: { photos: string[]; name: string 
   }
 
   const arrow =
-    "bg-background/90 text-foreground hover:bg-background absolute top-1/2 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full shadow-md outline-offset-2 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-0 md:flex";
+    "bg-background/90 text-foreground hover:bg-background absolute top-1/2 hidden size-9 -translate-y-1/2 items-center justify-center rounded-xl border shadow-sm outline-offset-2 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-0 md:flex";
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-border/70 bg-muted shadow-md">
+    <div className="relative overflow-hidden rounded-2xl border bg-muted shadow-sm">
       <ul
         ref={trackRef}
         // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scrollable region needs keyboard focus
@@ -65,7 +65,7 @@ export function PlaceGallery({ photos, name }: { photos: string[]; name: string 
               alt={i === 0 ? name : `${name} photo ${i + 1}`}
               fill
               className="object-cover"
-              priority={i === 0}
+              preload={i === 0}
               sizes="(max-width: 1024px) 100vw, 640px"
             />
             <button
@@ -99,7 +99,7 @@ export function PlaceGallery({ photos, name }: { photos: string[]; name: string 
             <ChevronRight className="size-5" aria-hidden />
           </button>
           <span
-            className="absolute right-3 bottom-3 rounded-full bg-black/65 px-2.5 py-1 text-xs text-white tabular-nums"
+            className="absolute right-3 bottom-3 rounded-lg bg-black/70 px-2 py-1 text-xs text-white tabular-nums"
             aria-live="polite"
           >
             {index + 1} / {photos.length}

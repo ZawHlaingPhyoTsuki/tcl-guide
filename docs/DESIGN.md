@@ -1,110 +1,61 @@
-# TCL Guide - Design Direction
+# TCL Guide — Design Direction
 
-## Product personality
+## Product
 
-TCL Guide should feel:
+TCL Guide is a bilingual local discovery directory for Tachileik, Myanmar. It
+should feel local, trustworthy, practical, and lightweight — a useful guide,
+not a generic SaaS dashboard.
 
-- local
-- trustworthy
-- welcoming
-- practical
-- modern
-- lightweight
+## Theme
 
-It should feel like a useful local guide, not a generic SaaS dashboard.
+Use the shadcn default neutral tokens and components already in the project.
+No custom palette, gradients, glass, or decorative color. Inter is the only
+typeface.
 
-## Visual direction
+## Layout
 
-Prefer:
+- Strong hierarchy comes from size, weight, spacing, rules, and muted surfaces.
+- Public pages use one content column with a max width of `max-w-6xl`; prose
+  uses narrower widths so lines stay readable.
+- The landing hero pairs the headline with a single map CTA. Search stays in
+  the directory, grouped with the category filters.
+- The directory has a ruled header, a search and horizontally scrollable
+  category row in one control group, then a responsive card grid.
+- Place detail leads with the photo, then name, description, location, and a
+  sticky visit card. Nearby places stay a compact list.
+- About and contact use editorial prose with one clear next action, not a row
+  of identical feature cards.
 
-- clean layouts
-- strong typography
-- generous whitespace
-- real place photography
-- subtle borders
-- restrained shadows
-- clear information hierarchy
+## Type scale
 
-Avoid:
+- `text-5xl` / `text-3xl`: page and place titles
+- `text-2xl` / `text-xl`: section titles
+- `text-base`: body and descriptions
+- `text-sm` / `text-xs`: metadata, labels, chips
 
-- excessive gradients
-- glassmorphism everywhere
-- excessive animations
-- oversized decorative elements
-- generic AI-generated SaaS aesthetics
+Use `font-semibold` for headings, `font-medium` for labels, and regular weight
+for body copy. Avoid all-caps eyebrows and decorative punctuation.
 
-## Colors
+## Components
 
-The exact palette is still to be defined.
-
-- Primary: TBD
-- Background: TBD
-- Accent: TBD
-
-Until the palette is defined, use the existing neutral design tokens and do not introduce new colors.
-
-## Typography
-
-The exact typeface and scale are still to be defined.
-
-- Typeface: TBD
-- Heading scale: TBD
-- Body scale: TBD
-
-Typography should prioritize readability and clear information hierarchy over decorative treatment.
+Use shadcn primitives first: `Button`, `Badge`, `Card`, `InputGroup`, `Empty`,
+`Skeleton`, `Drawer`, and `Dialog`. Use semantic tokens (`bg-muted`,
+`text-muted-foreground`, `bg-primary`) rather than raw colors. Prefer
+`rounded-2xl` on public surfaces to match buttons and inputs.
 
 ## Place cards
 
-A place card should prioritize:
+Prioritize, in order: photo, name, category, area, then hours/price. Do not
+invent photos, ratings, or open status. Use honest text or omit missing data.
 
-1. photo
-2. name
-3. category
-4. area
-5. rating or open status when available
+## Responsive
 
-Do not fabricate photos, ratings, or open status. Use an honest placeholder or omit unavailable information.
+- Mobile is a first-class layout, not a shrunken desktop layout.
+- Category chips scroll inside the viewport; no horizontal page overflow.
+- Keep tap targets comfortable and let place information wrap.
+- Use one column until multiple columns make scanning harder.
 
-## Place detail
+## Motion
 
-Place detail should prioritize:
-
-1. place name
-2. primary photo
-3. category and area
-4. address and contact information
-5. opening hours when available
-6. description
-7. map or directions when coordinates are available
-
-The page should make the next practical action obvious without adding decorative sections that do not help someone visit or contact the place.
-
-## Responsive behavior
-
-- Mobile is a first-class layout, not a reduced desktop layout.
-- Avoid horizontal overflow.
-- Keep controls comfortable to tap.
-- Let place information wrap naturally without clipping.
-- Preserve the order of the place-card priorities at every breakpoint.
-- Use a single-column layout when multiple columns would make place information difficult to scan.
-
-## Admin UI
-
-The admin interface can be more utilitarian than the public site.
-
-It should prioritize:
-
-- fast data entry
-- clear validation
-- visible save and error states
-- reliable filtering
-- safe publish or hide actions
-- keyboard accessibility
-
-The admin UI does not need to share every visual treatment of the public discovery experience, but it should use the same typography, color tokens, spacing, and interaction standards.
-
-## Design dials
-
-- ENERGY: 1
-- RHYTHM: 1
-- MOTION: 1
+Minimal. Use hover transitions only where they confirm an action, and respect
+`prefers-reduced-motion`.

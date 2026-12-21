@@ -22,7 +22,7 @@ export function MobilePublicMenu() {
           <Button
             variant="ghost"
             size="icon"
-            className="size-10 rounded-full sm:hidden"
+            className="sm:hidden"
             aria-label={t.mobileMenu.open}
           />
         }

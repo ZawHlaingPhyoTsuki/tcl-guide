@@ -91,31 +91,24 @@ export function PlacesExplorer({
             <Link
               href="/"
               aria-label={t.brand}
-              className="grid size-11 shrink-0 place-items-center rounded-full border border-border/70 bg-card/95 text-primary shadow-md backdrop-blur"
+              className="grid size-9 shrink-0 place-items-center rounded-xl border bg-background/95 text-foreground shadow-sm backdrop-blur"
             >
-              <MapPin className="size-5" aria-hidden />
+              <MapPin className="size-4" aria-hidden />
             </Link>
             <div className="min-w-0 flex-1">
-              <Suspense
-                fallback={
-                  <div className="h-11 rounded-full border border-border/80 bg-card/95 shadow-md backdrop-blur" />
-                }
-              >
+              <Suspense fallback={<div className="h-9 rounded-2xl bg-background/95 shadow-sm" />}>
                 {/* Mobile: search in the floating top bar. */}
-                <PlaceSearch className="h-11 bg-card/95 shadow-md backdrop-blur" />
+                <PlaceSearch className="h-9 bg-background/95 shadow-sm" />
               </Suspense>
             </div>
-            <div className="flex h-11 shrink-0 items-center rounded-full border border-border/70 bg-card/95 px-1 shadow-md backdrop-blur">
-              <LocaleToggle locale={locale} className="border-none" />
-            </div>
+            <LocaleToggle
+              locale={locale}
+              className="h-9 shrink-0 rounded-xl bg-background/95 shadow-sm"
+            />
           </div>
           <Suspense fallback={<div className="h-9" />}>
             {/* Mobile: filter chips overlay below the search bar. */}
-            <PlaceFilterChips
-              categories={categories}
-              className="pointer-events-auto w-full"
-              buttonClassName="bg-card/95 shadow-md backdrop-blur dark:bg-card/95"
-            />
+            <PlaceFilterChips categories={categories} className="pointer-events-auto w-full" />
           </Suspense>
         </div>
 
@@ -139,7 +132,7 @@ export function PlacesExplorer({
             type="button"
             size="lg"
             onClick={() => setDrawerOpen(true)}
-            className="absolute bottom-4 left-1/2 z-20 h-11 -translate-x-1/2 gap-2 rounded-full px-5 shadow-lg shadow-primary/25"
+            className="absolute bottom-4 left-1/2 z-20 -translate-x-1/2 shadow-sm"
           >
             <ListIcon className="size-4" aria-hidden />
             {t.drawer.count(filteredPlaces.length)}

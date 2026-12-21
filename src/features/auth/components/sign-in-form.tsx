@@ -60,7 +60,6 @@ export default function SignInForm() {
                 name={field.name}
                 type="email"
                 autoComplete="email"
-                className="h-11"
                 value={field.state.value}
                 onBlur={field.handleBlur}
                 onChange={(e) => field.handleChange(e.target.value)}
@@ -79,7 +78,6 @@ export default function SignInForm() {
                 name={field.name}
                 type="password"
                 autoComplete="current-password"
-                className="h-11"
                 value={field.state.value}
                 onBlur={field.handleBlur}
                 onChange={(e) => field.handleChange(e.target.value)}
@@ -96,7 +94,7 @@ export default function SignInForm() {
             <Button
               type="submit"
               size="lg"
-              className="h-12 w-full rounded-full text-base font-semibold shadow-md shadow-primary/25"
+              className="w-full"
               disabled={!canSubmit || isSubmitting}
             >
               {isSubmitting ? t.auth.submitting : t.auth.signIn}

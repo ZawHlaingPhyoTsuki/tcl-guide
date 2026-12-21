@@ -17,7 +17,7 @@ export function LocaleToggle({ locale, className }: { locale: Locale; className?
   return (
     <fieldset
       className={cn(
-        "m-0 inline-flex h-8 items-center rounded-full border p-0.5 text-xs",
+        "m-0 inline-flex h-8 items-center rounded-xl bg-muted p-0.5 text-xs",
         className,
       )}
     >
@@ -40,9 +40,9 @@ export function LocaleToggle({ locale, className }: { locale: Locale; className?
             })
           }
           className={cn(
-            "rounded-full px-2.5 py-1 font-medium transition-colors disabled:opacity-50",
+            "h-7 rounded-lg px-2.5 font-medium transition-colors disabled:opacity-50",
             locale === option.value
-              ? "bg-primary text-primary-foreground"
+              ? "bg-background text-foreground shadow-sm"
               : "text-muted-foreground hover:text-foreground",
           )}
         >

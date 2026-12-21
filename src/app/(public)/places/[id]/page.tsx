@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
+import { buttonVariants } from "@/components/ui/button";
+
 import { PlaceDetail } from "@/features/places/components/place-detail";
 import { getPlace, getPlaces } from "@/features/places/places-queries";
 import { PublicFooter } from "@/components/public-footer";
@@ -67,19 +69,14 @@ export default async function PlacePage({ params }: PageProps<"/places/[id]">) {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <div className="bg-linear-to-b from-primary/10 to-transparent">
-        {/* pb-28 on mobile leaves room for the fixed action bar. */}
-        <div className="mx-auto max-w-6xl px-4 pt-4 pb-28 sm:pt-6 lg:pb-14">
-          <Link
-            href="/map"
-            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-card px-4 text-sm font-medium text-muted-foreground shadow-sm transition-colors hover:border-primary/40 hover:text-foreground"
-          >
-            <ArrowLeft className="size-4" aria-hidden />
-            {t.detailBack}
-          </Link>
-          <div className="mt-4">
-            <PlaceDetail place={place} nearbyPlaces={nearbyPlaces} />
-          </div>
+      {/* pb-28 on mobile leaves room for the fixed action bar. */}
+      <div className="mx-auto max-w-6xl px-4 pt-4 pb-28 sm:pt-6 lg:pb-14">
+        <Link href="/map" className={buttonVariants({ variant: "outline", size: "sm" })}>
+          <ArrowLeft aria-hidden />
+          {t.detailBack}
+        </Link>
+        <div className="mt-4">
+          <PlaceDetail place={place} nearbyPlaces={nearbyPlaces} />
         </div>
       </div>
       <div className="pb-24 lg:pb-0">

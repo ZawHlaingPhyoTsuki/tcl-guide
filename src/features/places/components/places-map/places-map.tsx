@@ -147,7 +147,7 @@ export function PlacesMap({
 export function PlacesMapSkeleton() {
   return (
     <div
-      className="h-[min(62vh,30rem)] min-h-72 animate-pulse border bg-muted/30 md:h-full"
+      className="h-[min(62vh,30rem)] min-h-72 animate-pulse border bg-muted md:h-full"
       aria-busy="true"
     />
   );
