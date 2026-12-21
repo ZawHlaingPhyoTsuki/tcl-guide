@@ -92,7 +92,7 @@ export const my: Dictionary = {
     telegram: "Telegram",
     share: "မျှဝေရန်",
     copied: "လင့်ခ် ကူးပြီးပါပြီ",
-    updated: (relative: string) => `${relative} မှာ ပြင်ဆင်ထားသည်`,
+    updated: (relative: string) => `${relative} မှာ အပ်ဒိတ်လုပ်ထားသည်`,
     correction: "အမှားတွေ့ပါသလား။ ပြင်ဆင်ရန် အကြံပြုပါ",
     reportIssue: "ပြဿနာ တိုင်ကြားရန်",
     nearby: "အနီးအနားရှိ ဆိုင်များ",
