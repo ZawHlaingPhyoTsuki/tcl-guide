@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { distanceMeters, parseMapsCoords } from "./maps-url";
+import { distanceMeters, isAllowedGoogleMapsUrl, parseMapsCoords } from "./maps-url";
 
 describe("parseMapsCoords", () => {
   it("uses the place pin, not the @ view center", () => {
@@ -53,6 +53,18 @@ describe("parseMapsCoords", () => {
     expect(parseMapsCoords("https://www.google.com/maps?q=91,99.884606")).toBeNull();
     expect(parseMapsCoords("https://www.google.com/maps?q=20.44,181")).toBeNull();
     expect(parseMapsCoords("https://www.google.com/maps/place/X/@20.44,99.88,17z")).toBeNull();
+  });
+});
+
+describe("isAllowedGoogleMapsUrl", () => {
+  it("accepts allowed Google Maps https hosts", () => {
+    expect(isAllowedGoogleMapsUrl("https://www.google.com/maps/place/X")).toBe(true);
+    expect(isAllowedGoogleMapsUrl("https://maps.app.goo.gl/abc123")).toBe(true);
+  });
+
+  it("rejects non-https or non-Google hosts", () => {
+    expect(isAllowedGoogleMapsUrl("http://www.google.com/maps/place/X")).toBe(false);
+    expect(isAllowedGoogleMapsUrl("https://evil.com/maps/place/X")).toBe(false);
   });
 });
 

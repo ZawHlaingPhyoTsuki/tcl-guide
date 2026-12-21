@@ -62,7 +62,19 @@ describe("placeFormSchema coordinates", () => {
     expect(
       placeInputSchema.safeParse({
         ...base,
+        googleMapsUrl: "https://maps.app.goo.gl/abc123",
+      }).success,
+    ).toBe(true);
+    expect(
+      placeInputSchema.safeParse({
+        ...base,
         googleMapsUrl: "http://www.google.com/maps/place/The+White+Cafe",
+      }).success,
+    ).toBe(false);
+    expect(
+      placeInputSchema.safeParse({
+        ...base,
+        googleMapsUrl: "https://evil.com/maps/place/The+White+Cafe",
       }).success,
     ).toBe(false);
   });

@@ -531,8 +531,8 @@ export function AdminPlaceForm({
                         size="sm"
                         variant="outline"
                         onClick={() => {
-                          form.setFieldValue("latitude", parsedCoords.latitude.toString());
-                          form.setFieldValue("longitude", parsedCoords.longitude.toString());
+                          form.setFieldValue("latitude", parsedCoords.latitude.toFixed(6));
+                          form.setFieldValue("longitude", parsedCoords.longitude.toFixed(6));
                         }}
                       >
                         {t.adminForm.useThisLocation}
@@ -547,8 +547,8 @@ export function AdminPlaceForm({
                         size="sm"
                         variant="outline"
                         onClick={() => {
-                          form.setFieldValue("latitude", parsedCoords.latitude.toString());
-                          form.setFieldValue("longitude", parsedCoords.longitude.toString());
+                          form.setFieldValue("latitude", parsedCoords.latitude.toFixed(6));
+                          form.setFieldValue("longitude", parsedCoords.longitude.toFixed(6));
                         }}
                       >
                         {t.adminForm.useLinkLocation}
