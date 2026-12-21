@@ -99,29 +99,65 @@ export const placeUpdateSchema = z.object(placeInputFields).partial().superRefin
 
 export type PlaceInput = z.infer<typeof placeInputSchema>;
 
-export const placeFormSchema = z.object({
-  nameMy: z.string().trim().min(1, "Enter a name in Myanmar"),
-  nameEn: z.string(),
-  slug: z
-    .string()
-    .refine(
-      (value) => value.trim() === "" || placeSlugSchema.safeParse(value).success,
-      "Lowercase letters, numbers and hyphens only",
-    ),
-  descriptionMy: z.string(),
-  categoryId: z.string().min(1, "Select a category"),
-  areaId: z.string(),
-  addressText: z.string(),
-  phone: z.string(),
-  phoneSecondary: z.string(),
-  facebookUrl: z.string(),
-  tiktokUrl: z.string(),
-  telegramHandle: z.string(),
-  hoursText: z.string(),
-  priceMin: z.string(),
-  priceMax: z.string(),
-  tags: z.array(z.enum(PLACE_TAGS)),
-  isActive: z.boolean(),
-});
+export const placeFormSchema = z
+  .object({
+    nameMy: z.string().trim().min(1, "Enter a name in Myanmar"),
+    nameEn: z.string(),
+    slug: z
+      .string()
+      .refine(
+        (value) => value.trim() === "" || placeSlugSchema.safeParse(value).success,
+        "Lowercase letters, numbers and hyphens only",
+      ),
+    descriptionMy: z.string(),
+    categoryId: z.string().min(1, "Select a category"),
+    areaId: z.string(),
+    addressText: z.string(),
+    phone: z.string(),
+    phoneSecondary: z.string(),
+    facebookUrl: z.string(),
+    tiktokUrl: z.string(),
+    telegramHandle: z.string(),
+    hoursText: z.string(),
+    priceMin: z.string(),
+    priceMax: z.string(),
+    latitude: z.string(),
+    longitude: z.string(),
+    tags: z.array(z.enum(PLACE_TAGS)),
+    isActive: z.boolean(),
+  })
+  .superRefine((value, ctx) => {
+    const latitudeText = value.latitude.trim();
+    const longitudeText = value.longitude.trim();
+    const hasLat = latitudeText !== "";
+    const hasLng = longitudeText !== "";
+    if (hasLat !== hasLng) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Set both latitude and longitude, or neither",
+        path: hasLat ? ["longitude"] : ["latitude"],
+      });
+    }
+    if (hasLat) {
+      const latitude = Number(latitudeText);
+      if (!Number.isFinite(latitude) || latitude < -90 || latitude > 90) {
+        ctx.addIssue({
+          code: "custom",
+          message: "Latitude must be a number between -90 and 90",
+          path: ["latitude"],
+        });
+      }
+    }
+    if (hasLng) {
+      const longitude = Number(longitudeText);
+      if (!Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
+        ctx.addIssue({
+          code: "custom",
+          message: "Longitude must be a number between -180 and 180",
+          path: ["longitude"],
+        });
+      }
+    }
+  });
 
 export type PlaceFormValues = z.infer<typeof placeFormSchema>;

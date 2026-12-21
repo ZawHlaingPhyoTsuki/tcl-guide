@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   Clock,
+  ExternalLink,
   MapPin,
   Music2,
   Navigation,
@@ -225,9 +226,10 @@ export async function PlaceDetail({
                     href={place.tiktokUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={linkClass}
+                    className="inline-flex max-w-full items-start gap-1 text-primary underline underline-offset-4 hover:text-primary/80"
                   >
-                    {t.detail.tiktok}
+                    <span className="break-all">{place.tiktokUrl}</span>
+                    <ExternalLink className="mt-1 size-3.5 shrink-0" aria-hidden />
                   </a>
                 </InfoRow>
               ) : null}

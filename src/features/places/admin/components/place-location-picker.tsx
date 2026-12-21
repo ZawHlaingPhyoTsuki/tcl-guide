@@ -1,20 +1,39 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useDictionary } from "@/i18n/dictionary-provider";
 
 import { PlacesMap } from "../../components/places-map/places-map";
 
+function parseCoordinate(value: string, min: number, max: number): number | undefined {
+  const trimmed = value.trim();
+  if (!trimmed) return undefined;
+  const parsed = Number(trimmed);
+  return Number.isFinite(parsed) && parsed >= min && parsed <= max ? parsed : undefined;
+}
+
 export function PlaceLocationPicker({
   latitude,
   longitude,
-  onChange,
+  latitudeError,
+  longitudeError,
+  onLatitudeChange,
+  onLongitudeChange,
+  onPick,
 }: {
-  latitude?: number;
-  longitude?: number;
-  onChange: (latitude?: number, longitude?: number) => void;
+  latitude: string;
+  longitude: string;
+  latitudeError?: string;
+  longitudeError?: string;
+  onLatitudeChange: (value: string) => void;
+  onLongitudeChange: (value: string) => void;
+  onPick: (latitude: number, longitude: number) => void;
 }) {
-  const hasLocation = latitude !== undefined && longitude !== undefined;
+  const parsedLatitude = parseCoordinate(latitude, -90, 90);
+  const parsedLongitude = parseCoordinate(longitude, -180, 180);
+  const hasLocation = parsedLatitude !== undefined && parsedLongitude !== undefined;
+  const hasAnyInput = latitude.trim() !== "" || longitude.trim() !== "";
   const t = useDictionary();
 
   return (
@@ -23,24 +42,63 @@ export function PlaceLocationPicker({
         <PlacesMap
           places={[]}
           editable={{
-            latitude,
-            longitude,
-            onPick: (lat, lng) => onChange(lat, lng),
+            latitude: hasLocation ? parsedLatitude : undefined,
+            longitude: hasLocation ? parsedLongitude : undefined,
+            onPick: (nextLatitude, nextLongitude) => onPick(nextLatitude, nextLongitude),
           }}
         />
       </div>
       <div className="grid gap-2 text-sm sm:grid-cols-2">
-        <p>
-          {t.locationPicker.latitude}
-          {hasLocation ? latitude.toFixed(6) : t.locationPicker.notSet}
-        </p>
-        <p>
-          {t.locationPicker.longitude}
-          {hasLocation ? longitude.toFixed(6) : t.locationPicker.notSet}
-        </p>
+        <div className="grid gap-1">
+          <label htmlFor="place-latitude" className="text-xs text-muted-foreground">
+            {t.locationPicker.latitude}
+          </label>
+          <Input
+            id="place-latitude"
+            name="latitude"
+            inputMode="decimal"
+            autoComplete="off"
+            placeholder={t.locationPicker.latitudePlaceholder}
+            value={latitude}
+            aria-invalid={Boolean(latitudeError)}
+            onChange={(event) => onLatitudeChange(event.target.value)}
+          />
+          {latitudeError ? (
+            <p role="alert" className="text-xs text-destructive">
+              {latitudeError}
+            </p>
+          ) : null}
+        </div>
+        <div className="grid gap-1">
+          <label htmlFor="place-longitude" className="text-xs text-muted-foreground">
+            {t.locationPicker.longitude}
+          </label>
+          <Input
+            id="place-longitude"
+            name="longitude"
+            inputMode="decimal"
+            autoComplete="off"
+            placeholder={t.locationPicker.longitudePlaceholder}
+            value={longitude}
+            aria-invalid={Boolean(longitudeError)}
+            onChange={(event) => onLongitudeChange(event.target.value)}
+          />
+          {longitudeError ? (
+            <p role="alert" className="text-xs text-destructive">
+              {longitudeError}
+            </p>
+          ) : null}
+        </div>
       </div>
-      {hasLocation ? (
-        <Button type="button" variant="outline" onClick={() => onChange(undefined, undefined)}>
+      {hasAnyInput ? (
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => {
+            onLatitudeChange("");
+            onLongitudeChange("");
+          }}
+        >
           {t.locationPicker.clear}
         </Button>
       ) : null}
