@@ -1,13 +1,19 @@
 "use server";
 
-import { count, eq, max } from "drizzle-orm";
+import { count, eq, inArray, max } from "drizzle-orm";
 import { revalidatePath, revalidateTag } from "next/cache";
 
 import { requireAdmin } from "@/features/auth/admin-session";
 import { db } from "@/lib/db";
 import { areas, places } from "@/lib/db/schema";
 
-import { areaInputSchema, areaUpdateSchema, type AreaInput, type AreaUpdate } from "./areas-schema";
+import {
+  areaIdsSchema,
+  areaInputSchema,
+  areaUpdateSchema,
+  type AreaInput,
+  type AreaUpdate,
+} from "./areas-schema";
 
 export async function createArea(input: AreaInput) {
   await requireAdmin();
@@ -60,6 +66,36 @@ export async function deleteArea(id: string) {
   await db.delete(areas).where(eq(areas.id, id));
   revalidateAreaPages();
   return { deleted: true as const };
+}
+
+export async function deleteAreas(ids: string[]) {
+  await requireAdmin();
+  const data = areaIdsSchema.parse(ids);
+
+  const found = await db
+    .select({ id: areas.id, slug: areas.slug })
+    .from(areas)
+    .where(inArray(areas.id, data));
+  if (found.length !== data.length) {
+    throw new Error("One or more selected areas were not found");
+  }
+
+  const withPlaces = await db
+    .select({ slug: areas.slug, placeCount: count(places.id) })
+    .from(areas)
+    .innerJoin(places, eq(places.areaId, areas.id))
+    .where(inArray(areas.id, data))
+    .groupBy(areas.id, areas.slug);
+  if (withPlaces.length > 0) {
+    const names = withPlaces
+      .map(({ slug, placeCount }) => `${slug} (${placeCount} places)`)
+      .join(", ");
+    throw new Error(`Cannot delete areas with places: ${names}; move them to another area first`);
+  }
+
+  const deleted = await db.delete(areas).where(inArray(areas.id, data)).returning({ id: areas.id });
+  revalidateAreaPages();
+  return { deletedIds: deleted.map(({ id }) => id) };
 }
 
 function revalidateAreaPages() {

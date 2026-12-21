@@ -380,6 +380,14 @@ export const en = {
     deleteBody: "This permanently removes the area. It only applies to areas with no places.",
     keepArea: "Keep area",
     deleteConfirm: "Delete area",
+    selectArea: (name: string) => `Select ${name}`,
+    selectAll: "Select all",
+    clearSelection: "Clear selection",
+    deleteSelected: (count: number) => `Delete selected (${count})`,
+    deleteSelectedTitle: (count: number) => `Delete ${count} ${count === 1 ? "area" : "areas"}?`,
+    deleteSelectedBody:
+      "This permanently removes the selected areas. It only applies to areas with no places.",
+    deleteSelectedConfirm: (count: number) => `Delete ${count} ${count === 1 ? "area" : "areas"}`,
     loading: "Loading areas",
   },
   adminAreaForm: {

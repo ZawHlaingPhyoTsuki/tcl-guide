@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
   DialogContent,
@@ -31,7 +32,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ArrowDownIcon, ArrowUpIcon, MapPinIcon } from "lucide-react";
 import { useDictionary } from "@/i18n/dictionary-provider";
 
-import { deleteArea, updateArea } from "../../areas-actions";
+import { deleteAreas, updateArea } from "../../areas-actions";
 import { AdminAreaForm } from "./admin-area-form";
 import type { AdminArea } from "../../types/area";
 
@@ -45,7 +46,9 @@ export function AdminAreas({ initialAreas }: { initialAreas: AdminArea[] }) {
   const [editing, setEditing] = useState<AdminArea | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
-  const [deleting, setDeleting] = useState<string | null>(null);
+  const [bulkBusy, setBulkBusy] = useState(false);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [deleting, setDeleting] = useState<string[] | null>(null);
 
   useEffect(() => {
     // oxlint-disable-next-line react/set-state-in-effect -- sync refreshed server data
@@ -97,21 +100,54 @@ export function AdminAreas({ initialAreas }: { initialAreas: AdminArea[] }) {
     }
   }
 
-  async function remove(area: AdminArea) {
+  async function remove(targets: AdminArea[]) {
+    if (targets.length === 0) return;
+    const ids = targets.map(({ id }) => id);
     setError(null);
-    setBusy(area.id);
+    if (ids.length === 1) setBusy(ids[0]);
+    else setBulkBusy(true);
     try {
-      await deleteArea(area.id);
-      setAreas((current) => current.filter((item) => item.id !== area.id));
+      const { deletedIds } = await deleteAreas(ids);
+      const deleted = new Set(deletedIds);
+      setAreas((current) => current.filter((item) => !deleted.has(item.id)));
+      setSelected((current) => new Set([...current].filter((id) => !deleted.has(id))));
       setDeleting(null);
     } catch (requestError) {
       setError(requestError instanceof Error ? requestError.message : t.adminAreas.errorDelete);
     } finally {
       setBusy(null);
+      setBulkBusy(false);
     }
   }
 
+  function toggleSelected(id: string) {
+    setSelected((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
   const ordered = [...areas].sort(byOrder);
+  const deletableAreas = ordered.filter((area) => area.placeCount === 0);
+  const selectedAreas = deletableAreas.filter((area) => selected.has(area.id));
+  const allSelected =
+    deletableAreas.length > 0 && deletableAreas.every((area) => selected.has(area.id));
+  const deletingAreas = deleting ? areas.filter((area) => deleting.includes(area.id)) : [];
+  const deletingSingle = deletingAreas.length === 1 ? deletingAreas[0] : null;
+  const deleteInProgress = bulkBusy || (deletingSingle ? busy === deletingSingle.id : false);
+
+  function toggleAll() {
+    setSelected((current) => {
+      const next = new Set(current);
+      for (const area of deletableAreas) {
+        if (allSelected) next.delete(area.id);
+        else next.add(area.id);
+      }
+      return next;
+    });
+  }
 
   return (
     <div className="grid gap-4">
@@ -152,61 +188,95 @@ export function AdminAreas({ initialAreas }: { initialAreas: AdminArea[] }) {
           </EmptyHeader>
         </Empty>
       ) : (
-        <ItemGroup>
-          {ordered.map((area, index) => (
-            <Item
-              key={area.id}
-              size="sm"
-              variant="outline"
-              className="bg-card sm:flex-nowrap hover:bg-muted/30"
-            >
-              <ItemContent className="min-w-0">
-                <ItemTitle>
-                  {area.nameMy}
-                  {area.nameEn ? (
-                    <span className="text-muted-foreground">{area.nameEn}</span>
-                  ) : null}
-                </ItemTitle>
-                <ItemDescription>?area={area.slug}</ItemDescription>
-              </ItemContent>
-              <ItemActions className="max-sm:basis-full max-sm:justify-end">
-                <Badge variant="outline" className="tabular-nums">
-                  {area.placeCount} {t.adminAreas.countUnit(area.placeCount)}
-                </Badge>
-                <Button
-                  size="icon-sm"
-                  variant="outline"
-                  disabled={index === 0 || busy === area.id}
-                  aria-label={t.adminAreas.moveUp(area.nameMy)}
-                  onClick={() => void move(area, -1)}
-                >
-                  <ArrowUpIcon />
-                </Button>
-                <Button
-                  size="icon-sm"
-                  variant="outline"
-                  disabled={index === ordered.length - 1 || busy === area.id}
-                  aria-label={t.adminAreas.moveDown(area.nameMy)}
-                  onClick={() => void move(area, 1)}
-                >
-                  <ArrowDownIcon />
-                </Button>
-                <Button size="sm" variant="outline" onClick={() => setEditing(area)}>
-                  {t.adminAreas.edit}
-                </Button>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  disabled={area.placeCount > 0 || busy === area.id}
-                  title={area.placeCount > 0 ? t.adminAreas.moveBlocked : undefined}
-                  onClick={() => setDeleting(area.id)}
-                >
-                  {busy === area.id ? t.adminAreas.deleting : t.adminAreas.delete}
-                </Button>
-              </ItemActions>
-            </Item>
-          ))}
-        </ItemGroup>
+        <>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <label className="inline-flex cursor-pointer items-center gap-2 text-sm">
+              <Checkbox
+                checked={allSelected}
+                disabled={deletableAreas.length === 0 || bulkBusy}
+                onCheckedChange={toggleAll}
+                aria-label={t.adminAreas.selectAll}
+              />
+              {allSelected ? t.adminAreas.clearSelection : t.adminAreas.selectAll}
+            </label>
+            {selectedAreas.length > 0 ? (
+              <Button
+                size="sm"
+                variant="destructive"
+                disabled={bulkBusy}
+                onClick={() => setDeleting(selectedAreas.map(({ id }) => id))}
+              >
+                {t.adminAreas.deleteSelected(selectedAreas.length)}
+              </Button>
+            ) : null}
+          </div>
+          <ItemGroup>
+            {ordered.map((area, index) => (
+              <Item
+                key={area.id}
+                size="sm"
+                variant="outline"
+                className="bg-card sm:flex-nowrap hover:bg-muted/30"
+              >
+                <Checkbox
+                  checked={selected.has(area.id) && area.placeCount === 0}
+                  disabled={area.placeCount > 0 || busy === area.id || bulkBusy}
+                  onCheckedChange={() => toggleSelected(area.id)}
+                  aria-label={t.adminAreas.selectArea(area.nameMy)}
+                />
+                <ItemContent className="min-w-0">
+                  <ItemTitle>
+                    {area.nameMy}
+                    {area.nameEn ? (
+                      <span className="text-muted-foreground">{area.nameEn}</span>
+                    ) : null}
+                  </ItemTitle>
+                  <ItemDescription>?area={area.slug}</ItemDescription>
+                </ItemContent>
+                <ItemActions className="max-sm:basis-full max-sm:justify-end">
+                  <Badge variant="outline" className="tabular-nums">
+                    {area.placeCount} {t.adminAreas.countUnit(area.placeCount)}
+                  </Badge>
+                  <Button
+                    size="icon-sm"
+                    variant="outline"
+                    disabled={index === 0 || busy === area.id || bulkBusy}
+                    aria-label={t.adminAreas.moveUp(area.nameMy)}
+                    onClick={() => void move(area, -1)}
+                  >
+                    <ArrowUpIcon />
+                  </Button>
+                  <Button
+                    size="icon-sm"
+                    variant="outline"
+                    disabled={index === ordered.length - 1 || busy === area.id || bulkBusy}
+                    aria-label={t.adminAreas.moveDown(area.nameMy)}
+                    onClick={() => void move(area, 1)}
+                  >
+                    <ArrowDownIcon />
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={bulkBusy}
+                    onClick={() => setEditing(area)}
+                  >
+                    {t.adminAreas.edit}
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    disabled={area.placeCount > 0 || busy === area.id || bulkBusy}
+                    title={area.placeCount > 0 ? t.adminAreas.moveBlocked : undefined}
+                    onClick={() => setDeleting([area.id])}
+                  >
+                    {busy === area.id ? t.adminAreas.deleting : t.adminAreas.delete}
+                  </Button>
+                </ItemActions>
+              </Item>
+            ))}
+          </ItemGroup>
+        </>
       )}
       <Dialog
         open={Boolean(deleting)}
@@ -216,24 +286,29 @@ export function AdminAreas({ initialAreas }: { initialAreas: AdminArea[] }) {
       >
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Delete this area?</DialogTitle>
+            <DialogTitle>
+              {deletingSingle
+                ? t.adminAreas.deleteTitle
+                : t.adminAreas.deleteSelectedTitle(deletingAreas.length)}
+            </DialogTitle>
             <DialogDescription>
-              This permanently removes the area. It only applies to areas with no places.
+              {deletingSingle ? t.adminAreas.deleteBody : t.adminAreas.deleteSelectedBody}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setDeleting(null)}>
-              Keep area
+              {t.adminAreas.keepArea}
             </Button>
             <Button
               variant="destructive"
-              disabled={!deleting || busy === deleting}
-              onClick={() => {
-                const area = areas.find((item) => item.id === deleting);
-                if (area) void remove(area);
-              }}
+              disabled={deletingAreas.length === 0 || deleteInProgress}
+              onClick={() => void remove(deletingAreas)}
             >
-              {deleting && busy === deleting ? t.adminAreas.deleting : t.adminAreas.deleteConfirm}
+              {deleteInProgress
+                ? t.adminAreas.deleting
+                : deletingSingle
+                  ? t.adminAreas.deleteConfirm
+                  : t.adminAreas.deleteSelectedConfirm(deletingAreas.length)}
             </Button>
           </DialogFooter>
         </DialogContent>

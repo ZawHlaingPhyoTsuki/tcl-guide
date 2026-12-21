@@ -377,6 +377,13 @@ export const my: Dictionary = {
     deleteBody: "ဒီဧရိယာကို အပြီးတိုင် ဖယ်ရှားမည်။ ဆိုင်မရှိတဲ့ ဧရိယာတွေကိုသာ သက်ရောက်သည်။",
     keepArea: "ဧရိယာ ထားရန်",
     deleteConfirm: "ဧရိယာ ဖျက်ရန်",
+    selectArea: (name: string) => `${name} ကို ရွေးရန်`,
+    selectAll: "အားလုံးရွေးရန်",
+    clearSelection: "ရွေးချယ်မှု ပယ်ဖျက်ရန်",
+    deleteSelected: (count: number) => `ရွေးထားသည့် ${count} ခု ဖျက်ရန်`,
+    deleteSelectedTitle: (count: number) => `ရွေးထားသည့် ဧရိယာ ${count} ခု ဖျက်မှာလား။`,
+    deleteSelectedBody: "ရွေးထားတဲ့ ဧရိယာတွေကို အပြီးတိုင် ဖယ်ရှားမည်။ ဆိုင်မရှိတဲ့ ဧရိယာတွေကိုသာ သက်ရောက်သည်။",
+    deleteSelectedConfirm: (count: number) => `ဧရိယာ ${count} ခု ဖျက်ရန်`,
     loading: "ဧရိယာများ တင်နေသည်",
   },
   adminAreaForm: {

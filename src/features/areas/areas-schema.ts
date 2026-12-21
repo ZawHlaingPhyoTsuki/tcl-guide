@@ -12,6 +12,11 @@ export const areaInputSchema = z.object({
 // Slug is the public filter URL (?area=san-sai), so it never changes.
 export const areaUpdateSchema = areaInputSchema.omit({ slug: true });
 
+export const areaIdsSchema = z
+  .array(z.string().trim().min(1))
+  .min(1)
+  .transform((ids) => [...new Set(ids)]);
+
 export type AreaInput = z.infer<typeof areaInputSchema>;
 export type AreaUpdate = z.infer<typeof areaUpdateSchema>;
 
