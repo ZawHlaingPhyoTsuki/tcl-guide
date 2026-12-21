@@ -10,6 +10,7 @@ import { filterPlaces } from "../filter-places";
 import type { Place } from "../types/place";
 import { PlaceFilterChips } from "./place-filter-chips";
 import { PlaceGrid } from "./place-grid";
+import { PlaceSearch } from "./place-search";
 
 export function PlaceDirectory({
   places,
@@ -29,10 +30,10 @@ export function PlaceDirectory({
 
   return (
     <>
-      <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b pb-3">
         <h2
           id="places-heading"
-          className="font-heading text-2xl leading-tight font-semibold tracking-tight sm:text-3xl"
+          className="text-2xl leading-tight font-semibold tracking-tight sm:text-3xl"
         >
           {t.landing.directoryTitle}
         </h2>
@@ -41,12 +42,13 @@ export function PlaceDirectory({
         </p>
       </div>
 
-      {/* Responsive: home directory filters (all breakpoints). */}
-      <div className="mt-4">
+      {/* Search and category filters stay together so neither can push past the viewport. */}
+      <div className="mt-4 grid min-w-0 gap-3 rounded-2xl border bg-card p-3">
+        <PlaceSearch className="h-10" />
         <PlaceFilterChips categories={categories} />
       </div>
 
-      <div className="mt-4 sm:mt-5">
+      <div className="mt-5">
         <PlaceGrid places={filteredPlaces} />
       </div>
     </>

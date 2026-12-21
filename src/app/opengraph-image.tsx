@@ -14,8 +14,8 @@ export default function OpengraphImage() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: 80,
-        background: "#faf7f2",
-        color: "#272b38",
+        background: "#ffffff",
+        color: "#0a0a0a",
         fontFamily: "sans-serif",
       }}
     >
@@ -27,9 +27,9 @@ export default function OpengraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            borderRadius: 18,
-            background: "#d96b27",
-            color: "#fffaf4",
+            borderRadius: 16,
+            background: "#171717",
+            color: "#fafafa",
             fontSize: 36,
           }}
         >
@@ -41,7 +41,7 @@ export default function OpengraphImage() {
         <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: -2, lineHeight: 1.05 }}>
           Find places in Tachileik
         </div>
-        <div style={{ fontSize: 32, color: "#6a6f7d" }}>Restaurants · Cafes · Shops · Services</div>
+        <div style={{ fontSize: 32, color: "#737373" }}>Restaurants · Cafes · Shops · Services</div>
       </div>
       <div
         style={{
@@ -49,7 +49,7 @@ export default function OpengraphImage() {
           alignItems: "center",
           gap: 14,
           fontSize: 26,
-          color: "#d96b27",
+          color: "#171717",
           fontWeight: 600,
         }}
       >

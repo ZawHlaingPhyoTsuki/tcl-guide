@@ -3,37 +3,51 @@ import "dotenv/config";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { inArray, max } from "drizzle-orm";
-import { drizzle } from "drizzle-orm/neon-http";
-import { neon } from "@neondatabase/serverless";
+import { drizzle } from "drizzle-orm/neon-serverless";
+import { Pool } from "@neondatabase/serverless";
 
-import { schema } from "../src/lib/db/schema/index.ts";
+import { areas, categories, places } from "../src/lib/db/schema/directory.ts";
+import type { PlaceTag } from "../src/features/places/places-constants.ts";
 
 const categoryData = [
   { slug: "restaurant", nameMy: "စားသောက်ဆိုင်", nameEn: "Restaurant" },
   { slug: "cafe", nameMy: "ကော်ဖီဆိုင်", nameEn: "Cafe" },
-  { slug: "bakery", nameMy: "မုန့်ဆိုင်", nameEn: "Bakery" },
-  { slug: "street_food", nameMy: "လမ်းဘေးအစားအစာ", nameEn: "Street Food" },
-  { slug: "clothes", nameMy: "အထည်အလိပ်ဆိုင်", nameEn: "Clothes" },
+  { slug: "street-food", nameMy: "လမ်းဘေးအစားအစာ", nameEn: "Street Food" },
+  { slug: "clothes-shop", nameMy: "အဝတ်အထည်ဆိုင်", nameEn: "Clothes Shop" },
   { slug: "pharmacy", nameMy: "ဆေးဆိုင်", nameEn: "Pharmacy" },
-  { slug: "electronics", nameMy: "အီလက်ထရောနစ်ဆိုင်", nameEn: "Electronics" },
-  { slug: "salon", nameMy: "အလှပြင်ဆိုင်", nameEn: "Salon" },
 ];
 
 const areaData = [
-  { slug: "san-sai", nameMy: "ဆန်ဆိုင်း", nameEn: "San Sai" },
-  { slug: "night-market", nameMy: "ညဈေး", nameEn: "Night Market" },
-  { slug: "town-center", nameMy: "မြို့လယ်", nameEn: "Town Center" },
+  { slug: "tar-lawt", nameMy: "တာလော့", nameEn: "Tar Lawt", sortOrder: 2 },
+  { slug: "san-sai-a", nameMy: "ဆန်ဆိုင်း (က)", nameEn: "San Sai A", sortOrder: 5 },
+  { slug: "san-sai-b", nameMy: "ဆန်ဆိုင်း (ခ)", nameEn: "San Sai B", sortOrder: 6 },
+  { slug: "mekhong", nameMy: "မယ်ခေါင်", nameEn: "Mekhong", sortOrder: 7 },
 ];
 
-const placeData = [
+type DemoPlace = {
+  slug: string;
+  nameMy: string;
+  nameEn: string;
+  category: string;
+  area: string;
+  latitude: number;
+  longitude: number;
+  googleMapsUrl?: string;
+  priceMin: number;
+  priceMax: number;
+  tags: PlaceTag[];
+};
+
+const placeData: DemoPlace[] = [
   {
     slug: "demo-shan-noodle-shop",
     nameMy: "စမ်းသပ် ရှမ်းခေါက်ဆွဲဆိုင်",
     nameEn: "Demo Shan Noodle Shop",
     category: "restaurant",
-    area: "san-sai",
+    area: "san-sai-a",
     latitude: 20.4448,
     longitude: 99.8796,
+    googleMapsUrl: "https://maps.google.com/?q=20.4448,99.8796",
     priceMin: 100,
     priceMax: 200,
     tags: ["dine-in", "takeaway"],
@@ -43,31 +57,20 @@ const placeData = [
     nameMy: "စမ်းသပ် မြစ်ကမ်းကော်ဖီဆိုင်",
     nameEn: "Demo Riverside Cafe",
     category: "cafe",
-    area: "town-center",
+    area: "tar-lawt",
     latitude: 20.4417,
     longitude: 99.8759,
+    googleMapsUrl: "https://maps.google.com/?q=20.4417,99.8759",
     priceMin: 150,
     priceMax: 350,
     tags: ["dine-in", "wifi"],
   },
   {
-    slug: "demo-market-bakery",
-    nameMy: "စမ်းသပ် ဈေးမုန့်ဆိုင်",
-    nameEn: "Demo Market Bakery",
-    category: "bakery",
-    area: "night-market",
-    latitude: 20.4504,
-    longitude: 99.8787,
-    priceMin: 50,
-    priceMax: 150,
-    tags: ["takeaway"],
-  },
-  {
     slug: "demo-night-market-noodles",
     nameMy: "စမ်းသပ် ညဈေးခေါက်ဆွဲဆိုင်",
     nameEn: "Demo Night Market Noodles",
-    category: "street_food",
-    area: "night-market",
+    category: "street-food",
+    area: "mekhong",
     latitude: 20.4482,
     longitude: 99.8831,
     priceMin: 100,
@@ -79,7 +82,7 @@ const placeData = [
     nameMy: "စမ်းသပ် မြို့လယ်ကော်ဖီဆိုင်",
     nameEn: "Demo Town Center Cafe",
     category: "cafe",
-    area: "town-center",
+    area: "tar-lawt",
     latitude: 20.4459,
     longitude: 99.8862,
     priceMin: 120,
@@ -90,8 +93,8 @@ const placeData = [
     slug: "demo-san-sai-snack-stall",
     nameMy: "စမ်းသပ် ဆန်ဆိုင်းမုန့်ဆိုင်",
     nameEn: "Demo San Sai Snack Stall",
-    category: "street_food",
-    area: "san-sai",
+    category: "street-food",
+    area: "san-sai-b",
     latitude: 20.4436,
     longitude: 99.8814,
     priceMin: 60,
@@ -102,8 +105,8 @@ const placeData = [
     slug: "demo-town-center-clothes-shop",
     nameMy: "စမ်းသပ် မြို့လယ် အထည်အလိပ်ဆိုင်",
     nameEn: "Demo Town Center Clothes Shop",
-    category: "clothes",
-    area: "town-center",
+    category: "clothes-shop",
+    area: "tar-lawt",
     latitude: 20.4463,
     longitude: 99.8854,
     priceMin: 5000,
@@ -115,7 +118,7 @@ const placeData = [
     nameMy: "စမ်းသပ် ဆန်ဆိုင်း ဆေးဆိုင်",
     nameEn: "Demo San Sai Pharmacy",
     category: "pharmacy",
-    area: "san-sai",
+    area: "san-sai-a",
     latitude: 20.4439,
     longitude: 99.8808,
     priceMin: 1000,
@@ -151,99 +154,113 @@ async function main() {
     throw new Error("Missing required environment variable: DATABASE_URL");
   }
 
-  const client = neon(connectionString);
-  const db = drizzle(client, { schema });
-  const [{ placeExists }] =
-    await client`SELECT to_regclass(${"public.place"}) IS NOT NULL AS "placeExists"`;
-  if (!placeExists) {
-    throw new Error('Database schema is missing "public.place". Run `pnpm run db:migrate` first.');
-  }
+  const pool = new Pool({ connectionString });
+  const db = drizzle(pool);
 
-  const { categories, areas, places } = schema;
-  await db.insert(categories).values(categoryData).onConflictDoNothing({ target: categories.slug });
-  const categoryRows = await db
-    .select({ id: categories.id, slug: categories.slug })
-    .from(categories)
-    .where(
-      inArray(
-        categories.slug,
-        categoryData.map(({ slug }) => slug),
-      ),
+  try {
+    const {
+      rows: [row],
+    } = await pool.query<{ placeExists: boolean }>(
+      `SELECT to_regclass('public.place') IS NOT NULL AS "placeExists"`,
     );
-  const categoryIds = new Map(categoryRows.map(({ id, slug }) => [slug, id]));
-
-  const existingAreas = await db
-    .select({ slug: areas.slug })
-    .from(areas)
-    .where(
-      inArray(
-        areas.slug,
-        areaData.map(({ slug }) => slug),
-      ),
-    );
-  const existingAreaSlugs = new Set(existingAreas.map(({ slug }) => slug));
-  const [{ highestSortOrder }] = await db
-    .select({ highestSortOrder: max(areas.sortOrder) })
-    .from(areas);
-  let nextSortOrder = highestSortOrder ?? -1;
-
-  for (const area of areaData) {
-    if (existingAreaSlugs.has(area.slug)) continue;
-    nextSortOrder += 1;
-    await db
-      .insert(areas)
-      .values({ ...area, sortOrder: nextSortOrder })
-      .onConflictDoNothing({ target: areas.slug });
-  }
-
-  const areaRows = await db
-    .select({ id: areas.id, slug: areas.slug })
-    .from(areas)
-    .where(
-      inArray(
-        areas.slug,
-        areaData.map(({ slug }) => slug),
-      ),
-    );
-  const areaIds = new Map(areaRows.map(({ id, slug }) => [slug, id]));
-
-  let created = 0;
-  let skipped = 0;
-  for (const place of placeData) {
-    const categoryId = categoryIds.get(place.category);
-    const areaId = areaIds.get(place.area);
-    if (!categoryId || !areaId) {
-      throw new Error(`Missing category or area for demo place: ${place.slug}`);
+    const placeExists = row?.placeExists ?? false;
+    if (!placeExists) {
+      throw new Error(
+        'Database schema is missing "public.place". Run `pnpm run db:migrate` first.',
+      );
     }
 
-    const [inserted] = await db
-      .insert(places)
-      .values({
-        slug: place.slug,
-        nameMy: place.nameMy,
-        nameEn: place.nameEn,
-        descriptionMy: "Demo data only. Replace before publishing.",
-        categoryId,
-        areaId,
-        addressText: `Demo location, ${place.area}`,
-        hoursText: "Demo hours",
-        priceMin: place.priceMin,
-        priceMax: place.priceMax,
-        tags: [...place.tags],
-        latitude: place.latitude,
-        longitude: place.longitude,
-        photos: [],
-        isActive: true,
-      })
-      .onConflictDoNothing({ target: places.slug })
-      .returning({ id: places.id });
+    await db
+      .insert(categories)
+      .values(categoryData)
+      .onConflictDoNothing({ target: categories.slug });
+    const categoryRows = await db
+      .select({ id: categories.id, slug: categories.slug })
+      .from(categories)
+      .where(
+        inArray(
+          categories.slug,
+          categoryData.map(({ slug }) => slug),
+        ),
+      );
+    const categoryIds = new Map(categoryRows.map(({ id, slug }) => [slug, id]));
 
-    if (inserted) created += 1;
-    else skipped += 1;
+    const existingAreas = await db
+      .select({ slug: areas.slug })
+      .from(areas)
+      .where(
+        inArray(
+          areas.slug,
+          areaData.map(({ slug }) => slug),
+        ),
+      );
+    const existingAreaSlugs = new Set(existingAreas.map(({ slug }) => slug));
+    const [{ highestSortOrder }] = await db
+      .select({ highestSortOrder: max(areas.sortOrder) })
+      .from(areas);
+    let nextSortOrder = highestSortOrder ?? -1;
+
+    for (const area of areaData) {
+      if (existingAreaSlugs.has(area.slug)) continue;
+      nextSortOrder = Math.max(nextSortOrder + 1, area.sortOrder);
+      await db
+        .insert(areas)
+        .values({ ...area, sortOrder: nextSortOrder })
+        .onConflictDoNothing({ target: areas.slug });
+    }
+
+    const areaRows = await db
+      .select({ id: areas.id, slug: areas.slug })
+      .from(areas)
+      .where(
+        inArray(
+          areas.slug,
+          areaData.map(({ slug }) => slug),
+        ),
+      );
+    const areaIds = new Map(areaRows.map(({ id, slug }) => [slug, id]));
+
+    let created = 0;
+    let skipped = 0;
+    for (const place of placeData) {
+      const categoryId = categoryIds.get(place.category);
+      const areaId = areaIds.get(place.area);
+      if (!categoryId || !areaId) {
+        throw new Error(`Missing category or area for demo place: ${place.slug}`);
+      }
+
+      const [inserted] = await db
+        .insert(places)
+        .values({
+          slug: place.slug,
+          nameMy: place.nameMy,
+          nameEn: place.nameEn,
+          descriptionMy: "Demo data only. Replace before publishing.",
+          categoryId,
+          areaId,
+          addressText: `Demo location, ${place.area}`,
+          hoursText: "09:00 - 18:00",
+          googleMapsUrl: "googleMapsUrl" in place ? place.googleMapsUrl : undefined,
+          priceMin: place.priceMin,
+          priceMax: place.priceMax,
+          tags: [...place.tags],
+          latitude: place.latitude,
+          longitude: place.longitude,
+          photos: [],
+          isActive: true,
+        })
+        .onConflictDoNothing({ target: places.slug })
+        .returning({ id: places.id });
+
+      if (inserted) created += 1;
+      else skipped += 1;
+    }
+
+    console.log(`Ensured ${categoryRows.length} categories and ${areaRows.length} areas.`);
+    console.log(`Demo places: ${created} created, ${skipped} already present.`);
+  } finally {
+    await pool.end();
   }
-
-  console.log(`Ensured ${categoryRows.length} categories and ${areaRows.length} areas.`);
-  console.log(`Demo places: ${created} created, ${skipped} already present.`);
 }
 
 await main();

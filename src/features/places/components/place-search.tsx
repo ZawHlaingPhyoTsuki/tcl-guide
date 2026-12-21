@@ -32,24 +32,25 @@ export function PlaceSearch({ className }: { className?: string }) {
   }
 
   return (
-    <InputGroup className={cn("h-10 rounded-full border-border/80 bg-card shadow-sm", className)}>
+    <InputGroup className={cn("bg-background", className)}>
+      <InputGroupAddon align="inline-start">
+        <Search aria-hidden />
+      </InputGroupAddon>
       <InputGroupInput
         placeholder={t.search.placeholder}
         aria-label={t.search.placeholder}
         type="search"
         value={value}
         onChange={(e) => update(e.target.value)}
-        className="px-4 [&::-webkit-search-cancel-button]:hidden"
+        className="[&::-webkit-search-cancel-button]:hidden"
       />
-      <InputGroupAddon align="inline-end" className="pr-3.5">
-        {value ? (
+      {value ? (
+        <InputGroupAddon align="inline-end">
           <InputGroupButton size="icon-xs" aria-label={t.search.clear} onClick={() => update("")}>
             <X className="size-4" aria-hidden />
           </InputGroupButton>
-        ) : (
-          <Search className="size-4 text-muted-foreground" aria-hidden />
-        )}
-      </InputGroupAddon>
+        </InputGroupAddon>
+      ) : null}
     </InputGroup>
   );
 }

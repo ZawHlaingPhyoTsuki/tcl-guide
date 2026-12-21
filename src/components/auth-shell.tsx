@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { MapPin } from "lucide-react";
 
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useDictionary } from "@/i18n/dictionary-provider";
 
 export function AuthShell({
@@ -17,24 +18,24 @@ export function AuthShell({
 }) {
   const t = useDictionary();
   return (
-    <div className="bg-linear-to-b from-primary/10 to-transparent px-4 py-12 sm:py-20">
-      <div className="mx-auto w-full max-w-md">
+    <div className="grid min-h-svh place-items-center px-4 py-12">
+      <div className="w-full max-w-sm">
         <Link
           href="/"
-          className="mb-6 flex items-center justify-center gap-2 font-heading text-lg font-semibold tracking-tight"
+          className="mb-6 flex items-center justify-center gap-2 text-base font-semibold tracking-tight"
         >
-          <span className="grid size-9 place-items-center rounded-lg bg-primary text-primary-foreground shadow-sm">
+          <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground">
             <MapPin className="size-4" aria-hidden />
           </span>
           {t.brand}
         </Link>
 
-        <div className="rounded-3xl border border-border/70 bg-card p-6 shadow-lg sm:p-8">
-          <h1 className="mb-6 text-center font-heading text-2xl leading-[1.4] font-semibold sm:text-3xl">
-            {title}
-          </h1>
-          {children}
-        </div>
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-center text-xl">{title}</CardTitle>
+          </CardHeader>
+          <CardContent>{children}</CardContent>
+        </Card>
 
         <div className="mt-4 text-center">{footer}</div>
       </div>

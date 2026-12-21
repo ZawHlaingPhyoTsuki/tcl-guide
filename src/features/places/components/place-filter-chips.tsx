@@ -13,11 +13,9 @@ import { useUrlParam } from "../hooks/use-url-param";
 export function PlaceFilterChips({
   categories,
   className,
-  buttonClassName,
 }: {
   categories: Category[];
   className?: string;
-  buttonClassName?: string;
 }) {
   const [active, setActive] = useUrlParam("category");
   const t = useDictionary();
@@ -26,7 +24,7 @@ export function PlaceFilterChips({
   return (
     <fieldset
       className={cn(
-        "m-0 flex gap-2 overflow-x-auto border-0 p-0 pb-1 scrollbar-none [&::-webkit-scrollbar]:hidden",
+        "m-0 flex w-full min-w-0 max-w-full gap-2 overflow-x-auto border-0 p-0 pb-1 [min-inline-size:0] scrollbar-none [&::-webkit-scrollbar]:hidden",
         className,
       )}
     >
@@ -36,7 +34,7 @@ export function PlaceFilterChips({
         variant={active == null ? "default" : "outline"}
         aria-pressed={active == null}
         onClick={() => setActive(null, "push")}
-        className={cn("shrink-0 shadow-sm", active == null ? undefined : buttonClassName)}
+        className="shrink-0"
       >
         <LayoutGrid aria-hidden />
         {t.chips.all}
@@ -50,7 +48,7 @@ export function PlaceFilterChips({
             variant={isActive ? "default" : "outline"}
             aria-pressed={isActive}
             onClick={() => setActive(isActive ? null : category.slug, "push")}
-            className={cn("shrink-0 shadow-sm", isActive ? undefined : buttonClassName)}
+            className="shrink-0"
           >
             {/* TODO: per-category icon */}
             <Store aria-hidden />

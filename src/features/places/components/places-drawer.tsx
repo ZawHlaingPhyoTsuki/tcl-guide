@@ -23,7 +23,7 @@ const VARIANT_CLASSES = {
     list: "min-h-0 flex-1 overflow-y-auto px-3 pb-4",
   },
   side: {
-    trigger: "absolute top-4 left-4 z-20 hidden size-10 rounded-full bg-card shadow-md md:flex",
+    trigger: "absolute top-4 left-4 z-20 hidden shadow-sm md:flex",
     triggerIcon: "size-5",
     content: "max-md:hidden",
     chips: "shrink-0 px-4 pt-3",
@@ -82,7 +82,7 @@ export function PlacesDrawer({
               type="button"
               size="sm"
               variant="ghost"
-              className="gap-1 rounded-full text-xs"
+              className="gap-1"
               aria-label={expanded ? t.drawer.collapse : t.drawer.expand}
               onClick={() =>
                 onSnapPointChange?.(
@@ -133,7 +133,7 @@ export function PlacesDrawer({
       <DrawerContent initialFocus={false} className={classes.content}>
         <div className="grid gap-3 border-b p-4">
           <div className="flex items-center justify-between gap-2">
-            <DrawerTitle className="font-heading text-lg leading-none font-semibold">
+            <DrawerTitle className="text-base leading-none font-semibold">
               {t.drawer.title}
             </DrawerTitle>
             <div className="flex items-center gap-2">
@@ -151,9 +151,7 @@ export function PlacesDrawer({
               </Button>
             </div>
           </div>
-          <Suspense
-            fallback={<div className="h-10 rounded-full border border-border/80 bg-card" />}
-          >
+          <Suspense fallback={<div className="h-8 rounded-2xl bg-input/50" />}>
             <PlaceSearch />
           </Suspense>
         </div>

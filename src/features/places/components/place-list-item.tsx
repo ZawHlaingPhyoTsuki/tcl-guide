@@ -40,9 +40,9 @@ export function PlaceListItem({
   return (
     <div
       className={cn(
-        "flex w-full items-center gap-3 rounded-2xl border border-border/70 bg-card p-3 shadow-sm transition-all",
-        "hover:border-primary/40 hover:shadow-md focus-within:ring-2 focus-within:ring-ring focus-within:outline-none",
-        active && "border-primary bg-primary/5 ring-1 ring-primary",
+        "flex w-full items-center gap-3 rounded-2xl border bg-card p-3 text-sm transition-colors",
+        "hover:bg-muted/50 focus-within:ring-3 focus-within:ring-ring/30 focus-within:outline-none",
+        active && "border-ring bg-muted ring-1 ring-ring/30",
       )}
     >
       <button
@@ -50,7 +50,7 @@ export function PlaceListItem({
         type="button"
         onClick={() => onSelect(place.id)}
         aria-pressed={active}
-        className="flex min-w-0 flex-1 items-center gap-3 rounded-md text-left focus:outline-none"
+        className="flex min-w-0 flex-1 items-center gap-3 rounded-lg text-left focus:outline-none"
       >
         {place.photos[0] ? (
           <>
@@ -59,13 +59,13 @@ export function PlaceListItem({
               src={place.photos[0]}
               alt=""
               loading="lazy"
-              className="size-20 shrink-0 rounded-md object-cover"
+              className="size-16 shrink-0 rounded-xl object-cover"
             />
           </>
         ) : (
           <div
             aria-hidden
-            className="bg-muted text-muted-foreground flex size-20 shrink-0 items-center justify-center rounded-md text-xs"
+            className="flex size-16 shrink-0 items-center justify-center rounded-xl bg-muted text-xs text-muted-foreground"
           >
             {t.listItem.noPhoto}
           </div>
@@ -73,11 +73,17 @@ export function PlaceListItem({
         <span className="grid min-w-0 flex-1 gap-0.5">
           <span className="truncate font-medium">{name}</span>
           {secondary && secondary !== name ? (
-            <span className="text-muted-foreground truncate text-sm">{secondary}</span>
+            <span className="truncate text-xs text-muted-foreground">{secondary}</span>
           ) : null}
-          <span className="text-muted-foreground truncate text-xs">
-            {displayName(place.category.nameMy, place.category.nameEn, locale)}
-            {place.area ? ` · ${displayName(place.area.nameMy, place.area.nameEn, locale)}` : ""}
+          <span className="flex flex-wrap gap-x-2 text-xs text-muted-foreground">
+            <span className="truncate">
+              {displayName(place.category.nameMy, place.category.nameEn, locale)}
+            </span>
+            {place.area ? (
+              <span className="truncate">
+                {displayName(place.area.nameMy, place.area.nameEn, locale)}
+              </span>
+            ) : null}
           </span>
           {status ? <span className="truncate text-xs">{status}</span> : null}
         </span>
@@ -85,7 +91,7 @@ export function PlaceListItem({
       <Link
         href={`/places/${place.id}` as Route}
         aria-label={t.listItem.viewDetails(name)}
-        className="text-muted-foreground hover:text-foreground focus-visible:ring-ring flex size-9 shrink-0 items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:outline-none"
+        className="flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
       >
         <ArrowUpRight className="size-4" aria-hidden />
       </Link>

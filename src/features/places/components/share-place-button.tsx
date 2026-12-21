@@ -31,13 +31,9 @@ export function SharePlaceButton({
     <button
       type="button"
       onClick={() => void share()}
-      className={buttonVariants({
-        variant: "outline",
-        size: "sm",
-        className: "h-9 gap-1.5 rounded-full bg-card px-4",
-      })}
+      className={buttonVariants({ variant: "outline", size: "sm" })}
     >
-      <Share2 className="size-4" aria-hidden />
+      <Share2 aria-hidden />
       {copied ? copiedLabel : label}
     </button>
   );

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { Route } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Inbox, MapPin, Mail } from "lucide-react";
+import { ArrowUpRight, Inbox, Mail, MapPin } from "lucide-react";
 import { FacebookIcon } from "@/components/icons/facebook-icon";
 
 import { PageHeader } from "@/components/page-header";
@@ -21,8 +21,8 @@ const CONTACT = {
   facebook: "",
 };
 
-const cardClass =
-  "group flex items-center gap-4 rounded-2xl border border-border/70 bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md";
+const channelClass =
+  "group flex items-center gap-4 rounded-2xl border bg-card p-5 text-sm transition-colors hover:bg-muted/50";
 
 export default async function ContactPage() {
   const t = await getDictionary();
@@ -33,16 +33,16 @@ export default async function ContactPage() {
     <>
       <PageHeader title={t.contact.title}>{t.contact.intro}</PageHeader>
 
-      <div className="mx-auto grid max-w-3xl gap-4 px-4 py-10 sm:py-14">
+      <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
         {hasChannel ? (
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2">
             {CONTACT.email ? (
-              <a href={`mailto:${CONTACT.email}`} className={cardClass}>
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-secondary text-primary">
+              <a href={`mailto:${CONTACT.email}`} className={channelClass}>
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted text-foreground">
                   <Mail className="size-5" aria-hidden />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm text-muted-foreground">
+                  <span className="block text-muted-foreground">
                     {stripColon(t.contact.emailLabel)}
                   </span>
                   <span className="block truncate font-medium">{CONTACT.email}</span>
@@ -55,13 +55,13 @@ export default async function ContactPage() {
                 href={CONTACT.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cardClass}
+                className={channelClass}
               >
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-secondary text-primary">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted text-foreground">
                   <FacebookIcon className="size-5" aria-hidden />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm text-muted-foreground">
+                  <span className="block text-muted-foreground">
                     {stripColon(t.contact.facebookLabel)}
                   </span>
                   <span className="block truncate font-medium">{t.brand}</span>
@@ -71,23 +71,28 @@ export default async function ContactPage() {
             ) : null}
           </div>
         ) : (
-          <div className="flex items-center gap-4 rounded-2xl border border-dashed border-border bg-card/50 p-6">
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-muted text-muted-foreground">
+          <div className="flex items-start gap-4 rounded-2xl border border-dashed p-6">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted text-muted-foreground">
               <Inbox className="size-5" aria-hidden />
             </span>
-            <p className="leading-loose text-muted-foreground">{t.contact.inboxMissing}</p>
+            <div className="min-w-0">
+              <p className="font-medium">{t.contact.title}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                {t.contact.inboxMissing}
+              </p>
+            </div>
           </div>
         )}
 
-        <div className="flex justify-center pt-4">
+        <div className="mt-10 flex flex-col gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            {t.landing.metaDescription}
+          </p>
           <Link
             href={"/map" as Route}
-            className={buttonVariants({
-              size: "lg",
-              className: "h-12 gap-2 rounded-full px-7 font-semibold shadow-md shadow-primary/25",
-            })}
+            className={buttonVariants({ variant: "outline", className: "sm:w-auto" })}
           >
-            <MapPin className="size-5" aria-hidden />
+            <MapPin aria-hidden />
             {t.landing.browseMap}
           </Link>
         </div>

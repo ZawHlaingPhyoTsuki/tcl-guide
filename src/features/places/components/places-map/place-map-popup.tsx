@@ -44,10 +44,10 @@ export function PlaceMapPopup({
           </>
         ) : null}
         <div className="grid min-w-0 gap-1">
-          <span className="w-fit max-w-full truncate rounded-full bg-primary/10 px-2.5 py-0.5 text-xs leading-normal font-semibold text-primary">
+          <span className="w-fit max-w-full truncate rounded-xl bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground">
             {displayName(place.category.nameMy, place.category.nameEn, locale)}
           </span>
-          <p className="font-heading leading-snug font-semibold wrap-break-word">{name}</p>
+          <p className="leading-snug font-medium wrap-break-word">{name}</p>
           {place.hoursText || place.priceMin != null || place.priceMax != null ? (
             <p className="text-xs leading-relaxed wrap-break-word text-muted-foreground">
               {[place.hoursText, formatPriceRange(place.priceMin, place.priceMax)]
@@ -58,10 +58,7 @@ export function PlaceMapPopup({
         </div>
         <Link
           href={`/places/${place.id}` as Route}
-          className={buttonVariants({
-            size: "sm",
-            className: "h-10 w-full gap-1.5 rounded-full font-semibold",
-          })}
+          className={buttonVariants({ size: "sm", className: "w-full" })}
         >
           {t.popup.viewPlace}
           <ArrowRight className="size-4" aria-hidden />

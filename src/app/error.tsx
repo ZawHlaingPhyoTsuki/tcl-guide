@@ -17,7 +17,7 @@ export default function Error({ error, retry }: { error: unknown; retry: () => v
   return (
     <main className="grid min-h-svh place-items-center px-4">
       <div className="grid max-w-md justify-items-center gap-3 text-center">
-        <Link href="/" className="font-heading text-2xl font-semibold tracking-tight">
+        <Link href="/" className="text-2xl font-semibold tracking-tight">
           {t.brand}
         </Link>
         <h1 className="text-2xl font-semibold tracking-tight">{t.errors.title}</h1>
@@ -28,7 +28,7 @@ export default function Error({ error, retry }: { error: unknown; retry: () => v
           </Button>
           <Link
             href="/"
-            className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex h-8 items-center gap-1.5 px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             <MapPin className="size-4" aria-hidden />
             {t.errors.backHome}
