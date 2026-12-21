@@ -112,8 +112,6 @@ export function AdminPlaceForm({
   onSaved: (place: Place) => void;
   onCancel: () => void;
 }) {
-  const [latitude, setLatitude] = useState(place?.latitude?.toString() ?? "");
-  const [longitude, setLongitude] = useState(place?.longitude?.toString() ?? "");
   const [photos, setPhotos] = useState<string[]>([...(place?.photos ?? [])]);
   const [removedPhotos, setRemovedPhotos] = useState<string[]>([]);
   // Selected but not yet uploaded. Nothing reaches storage until submit,
@@ -160,6 +158,8 @@ export function AdminPlaceForm({
       hoursText: place?.hoursText ?? "",
       priceMin: place?.priceMin?.toString() ?? "",
       priceMax: place?.priceMax?.toString() ?? "",
+      latitude: place?.latitude?.toString() ?? "",
+      longitude: place?.longitude?.toString() ?? "",
       tags: place?.tags ?? [],
       isActive: place?.isActive ?? true,
     } satisfies PlaceFormValues,
@@ -179,6 +179,8 @@ export function AdminPlaceForm({
         value.priceMin.trim() === "" ? (place ? null : undefined) : Number(value.priceMin);
       const priceMax =
         value.priceMax.trim() === "" ? (place ? null : undefined) : Number(value.priceMax);
+      const latitudeText = value.latitude.trim();
+      const longitudeText = value.longitude.trim();
       const input: PlaceInput = {
         nameMy: value.nameMy.trim(),
         nameEn: toOptional(value.nameEn),
@@ -196,8 +198,8 @@ export function AdminPlaceForm({
         priceMin,
         priceMax,
         tags: value.tags,
-        latitude: latitude ? Number(latitude) : place ? null : undefined,
-        longitude: longitude ? Number(longitude) : place ? null : undefined,
+        latitude: latitudeText ? Number(latitudeText) : place ? null : undefined,
+        longitude: longitudeText ? Number(longitudeText) : place ? null : undefined,
         photos,
         isActive: value.isActive,
       };
@@ -525,14 +527,26 @@ export function AdminPlaceForm({
             <p className="text-sm font-medium">{t.adminForm.location}</p>
             <p className="text-xs text-muted-foreground">{t.adminForm.locationHint}</p>
           </div>
-          <PlaceLocationPicker
-            latitude={latitude ? Number(latitude) : undefined}
-            longitude={longitude ? Number(longitude) : undefined}
-            onChange={(nextLatitude, nextLongitude) => {
-              setLatitude(nextLatitude?.toFixed(6) ?? "");
-              setLongitude(nextLongitude?.toFixed(6) ?? "");
-            }}
-          />
+          <form.Field name="latitude">
+            {(latitudeField) => (
+              <form.Field name="longitude">
+                {(longitudeField) => (
+                  <PlaceLocationPicker
+                    latitude={latitudeField.state.value}
+                    longitude={longitudeField.state.value}
+                    latitudeError={errorMessages(latitudeField.state.meta.errors).join(" ")}
+                    longitudeError={errorMessages(longitudeField.state.meta.errors).join(" ")}
+                    onLatitudeChange={(value) => latitudeField.handleChange(value)}
+                    onLongitudeChange={(value) => longitudeField.handleChange(value)}
+                    onPick={(nextLatitude, nextLongitude) => {
+                      latitudeField.handleChange(nextLatitude.toFixed(6));
+                      longitudeField.handleChange(nextLongitude.toFixed(6));
+                    }}
+                  />
+                )}
+              </form.Field>
+            )}
+          </form.Field>
         </div>
         <form.Field name="isActive">
           {(field) => (

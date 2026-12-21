@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   Clock,
+  ExternalLink,
   MapPin,
   Music2,
   Navigation,
@@ -103,6 +104,8 @@ function Chip({ children, tone = "muted" }: { children: ReactNode; tone?: "prima
 }
 
 const linkClass = "underline-offset-4 hover:text-primary hover:underline";
+const externalLinkClass =
+  "inline-flex max-w-full items-start gap-1 text-primary underline underline-offset-4 hover:text-primary/80";
 
 export async function PlaceDetail({
   place,
@@ -213,9 +216,10 @@ export async function PlaceDetail({
                     href={place.facebookUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={linkClass}
+                    className={externalLinkClass}
                   >
-                    {t.detail.facebook}
+                    <span className="break-all">{place.facebookUrl}</span>
+                    <ExternalLink className="mt-1 size-3.5 shrink-0" aria-hidden />
                   </a>
                 </InfoRow>
               ) : null}
@@ -225,9 +229,10 @@ export async function PlaceDetail({
                     href={place.tiktokUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={linkClass}
+                    className={externalLinkClass}
                   >
-                    {t.detail.tiktok}
+                    <span className="break-all">{place.tiktokUrl}</span>
+                    <ExternalLink className="mt-1 size-3.5 shrink-0" aria-hidden />
                   </a>
                 </InfoRow>
               ) : null}
