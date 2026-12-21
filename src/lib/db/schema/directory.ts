@@ -58,6 +58,7 @@ export const places = pgTable(
     phoneSecondary: text("phoneSecondary"),
     facebookUrl: text("facebookUrl"),
     tiktokUrl: text("tiktokUrl"),
+    googleMapsUrl: text("googleMapsUrl"),
     telegramHandle: text("telegramHandle"),
     hoursText: text("hoursText"),
     priceMin: integer("priceMin"),

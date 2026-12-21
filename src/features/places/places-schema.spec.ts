@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { placeFormSchema } from "./places-schema";
+import { placeFormSchema, placeInputSchema } from "./places-schema";
 
 const validForm = {
   nameMy: "စမ်းသပ်",
@@ -14,6 +14,7 @@ const validForm = {
   phoneSecondary: "",
   facebookUrl: "",
   tiktokUrl: "",
+  googleMapsUrl: "",
   telegramHandle: "",
   hoursText: "",
   priceMin: "",
@@ -47,6 +48,34 @@ describe("placeFormSchema coordinates", () => {
     ).toBe(false);
     expect(
       placeFormSchema.safeParse({ ...validForm, latitude: "20.4448", longitude: "181" }).success,
+    ).toBe(false);
+  });
+
+  it("accepts https Google Maps URLs and rejects non-https ones", () => {
+    const base = { nameMy: "စမ်းသပ်", categoryId: "category-1" };
+    expect(
+      placeInputSchema.safeParse({
+        ...base,
+        googleMapsUrl: "https://www.google.com/maps/place/The+White+Cafe/@20.4477122,99.8836385",
+      }).success,
+    ).toBe(true);
+    expect(
+      placeInputSchema.safeParse({
+        ...base,
+        googleMapsUrl: "https://maps.app.goo.gl/abc123",
+      }).success,
+    ).toBe(true);
+    expect(
+      placeInputSchema.safeParse({
+        ...base,
+        googleMapsUrl: "http://www.google.com/maps/place/The+White+Cafe",
+      }).success,
+    ).toBe(false);
+    expect(
+      placeInputSchema.safeParse({
+        ...base,
+        googleMapsUrl: "https://evil.com/maps/place/The+White+Cafe",
+      }).success,
     ).toBe(false);
   });
 });

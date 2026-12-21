@@ -28,6 +28,7 @@ import { ReportPlaceDialog } from "@/features/reports/components/report-place-di
 type IconType = LucideIcon | typeof FacebookIcon;
 
 function getDirectionsUrl(place: Place): string | null {
+  if (place.googleMapsUrl) return place.googleMapsUrl;
   if (place.latitude !== null && place.longitude !== null) {
     return `https://www.google.com/maps/dir/?api=1&destination=${place.latitude},${place.longitude}`;
   }

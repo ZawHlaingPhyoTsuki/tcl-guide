@@ -30,6 +30,7 @@ import { createPlace, removeUpload, requestUpload, updatePlace } from "../../pla
 import { errorMessages, toOptional, userError } from "@/lib/form";
 import { cn } from "cn";
 import { formatPhotoShrinkHint, PLACE_TAGS } from "../../places-constants";
+import { distanceMeters, parseMapsCoords } from "../../maps-url";
 import { prepareImageForUpload } from "../../places-image";
 import { slugifyPlaceName } from "../../places-slug";
 
@@ -154,6 +155,7 @@ export function AdminPlaceForm({
       phoneSecondary: place?.phoneSecondary ?? "",
       facebookUrl: place?.facebookUrl ?? "",
       tiktokUrl: place?.tiktokUrl ?? "",
+      googleMapsUrl: place?.googleMapsUrl ?? "",
       telegramHandle: place?.telegramHandle ?? "",
       hoursText: place?.hoursText ?? "",
       priceMin: place?.priceMin?.toString() ?? "",
@@ -193,6 +195,7 @@ export function AdminPlaceForm({
         phoneSecondary: toOptional(value.phoneSecondary),
         facebookUrl: toOptional(value.facebookUrl),
         tiktokUrl: toOptional(value.tiktokUrl),
+        googleMapsUrl: toOptional(value.googleMapsUrl) ?? (place ? null : undefined),
         telegramHandle: toOptional(value.telegramHandle),
         hoursText: toOptional(value.hoursText),
         priceMin,
@@ -248,6 +251,8 @@ export function AdminPlaceForm({
   });
 
   const nameEnValue = useSelector(form.store, (state) => state.values.nameEn);
+  const latitudeValue = useSelector(form.store, (state) => state.values.latitude);
+  const longitudeValue = useSelector(form.store, (state) => state.values.longitude);
   useEffect(() => {
     if (!slugTouched && nameEnValue.trim()) {
       form.setFieldValue("slug", slugifyPlaceName(nameEnValue) ?? "");
@@ -483,6 +488,100 @@ export function AdminPlaceForm({
               {(field) => <FormTextField id={key} label={label} field={field} />}
             </form.Field>
           ))}
+          <form.Field name="googleMapsUrl">
+            {(field) => {
+              const url = field.state.value.trim();
+              const parsedCoords = url ? parseMapsCoords(url) : null;
+              let openableUrl: string | null = null;
+              try {
+                const parsed = new URL(url);
+                if (parsed.protocol === "https:" || parsed.protocol === "http:")
+                  openableUrl = parsed.toString();
+              } catch {
+                openableUrl = null;
+              }
+              const lat = Number(latitudeValue);
+              const lng = Number(longitudeValue);
+              const hasCoords =
+                latitudeValue.trim() !== "" &&
+                longitudeValue.trim() !== "" &&
+                Number.isFinite(lat) &&
+                Number.isFinite(lng) &&
+                lat >= -90 &&
+                lat <= 90 &&
+                lng >= -180 &&
+                lng <= 180;
+              const distance =
+                parsedCoords && hasCoords
+                  ? distanceMeters({ latitude: lat, longitude: lng }, parsedCoords)
+                  : null;
+              return (
+                <div className="grid gap-2">
+                  <FormTextField
+                    id="googleMapsUrl"
+                    label={t.adminForm.googleMapsUrl}
+                    field={field}
+                  />
+                  <p className="text-xs text-muted-foreground">{t.adminForm.googleMapsHint}</p>
+                  {url && parsedCoords && !hasCoords ? (
+                    <div className="flex flex-wrap items-center gap-2 rounded-md border border-amber-500/30 bg-amber-500/5 p-2 text-xs">
+                      <span>{t.adminForm.googleMapsCoordsFound}</span>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={() => {
+                          form.setFieldValue("latitude", parsedCoords.latitude.toFixed(6));
+                          form.setFieldValue("longitude", parsedCoords.longitude.toFixed(6));
+                        }}
+                      >
+                        {t.adminForm.useThisLocation}
+                      </Button>
+                    </div>
+                  ) : null}
+                  {url && parsedCoords && distance !== null && distance > 25 ? (
+                    <div className="flex flex-wrap items-center gap-2 rounded-md border border-amber-500/30 bg-amber-500/5 p-2 text-xs">
+                      <span>{t.adminForm.googleMapsDistanceWarning(Math.round(distance))}</span>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={() => {
+                          form.setFieldValue("latitude", parsedCoords.latitude.toFixed(6));
+                          form.setFieldValue("longitude", parsedCoords.longitude.toFixed(6));
+                        }}
+                      >
+                        {t.adminForm.useLinkLocation}
+                      </Button>
+                    </div>
+                  ) : null}
+                  {url && !parsedCoords ? (
+                    <div className="flex flex-wrap items-center gap-2 rounded-md border border-amber-500/30 bg-amber-500/5 p-2 text-xs">
+                      <span>{t.adminForm.googleMapsUncheckable}</span>
+                      {openableUrl ? (
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          nativeButton={false}
+                          render={
+                            <a
+                              href={openableUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={t.adminForm.openLink}
+                            />
+                          }
+                        >
+                          {t.adminForm.openLink}
+                        </Button>
+                      ) : null}
+                    </div>
+                  ) : null}
+                </div>
+              );
+            }}
+          </form.Field>
         </div>
         <form.Field name="tags">
           {(field) => (

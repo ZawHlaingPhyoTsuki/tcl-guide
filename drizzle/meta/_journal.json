@@ -5,36 +5,8 @@
     {
       "idx": 0,
       "version": "7",
-      "when": 1797277773484,
-      "tag": "0000_graceful_arclight",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1797277989428,
-      "tag": "0001_melted_wallop",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1797395657460,
-      "tag": "0002_vengeful_ezekiel_stane",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "7",
-      "when": 1797400793917,
-      "tag": "0003_heavy_meltdown",
-      "breakpoints": true
-    },
-    {
-      "idx": 4,
-      "version": "7",
-      "when": 1797745426053,
-      "tag": "0004_report_ip_hash",
+      "when": 1797845069415,
+      "tag": "0000_tearful_shooting_star",
       "breakpoints": true
     }
   ]
