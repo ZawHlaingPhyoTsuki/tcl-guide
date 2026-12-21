@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { PLACE_TAGS } from "./places-constants";
+import { isAllowedGoogleMapsUrl } from "./maps-url";
 
 export const placeSlugSchema = z
   .string()
@@ -54,10 +55,11 @@ const placeInputFields = {
   googleMapsUrl: z
     .string()
     .trim()
+    .nullable()
     .optional()
     .refine(
-      (value) => value === undefined || isHttpsUrl(value),
-      "Enter a valid Google Maps URL starting with https://",
+      (value) => value === undefined || value === null || isAllowedGoogleMapsUrl(value),
+      "Enter a valid Google Maps URL (https://...)",
     ),
   telegramHandle,
   hoursText: z.string().trim().optional(),
@@ -125,7 +127,12 @@ export const placeFormSchema = z
     phoneSecondary: z.string(),
     facebookUrl: z.string(),
     tiktokUrl: z.string(),
-    googleMapsUrl: z.string(),
+    googleMapsUrl: z
+      .string()
+      .refine(
+        (value) => value.trim() === "" || isAllowedGoogleMapsUrl(value.trim()),
+        "Enter a valid Google Maps URL (https://...)",
+      ),
     telegramHandle: z.string(),
     hoursText: z.string(),
     priceMin: z.string(),

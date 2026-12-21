@@ -70,7 +70,10 @@ export function PlaceLocationMap({ place }: { place: Place }) {
 
           {/* Tap target covers the map but stops above the attribution strip. */}
           <a
-            href={`https://www.google.com/maps/search/?api=1&query=${place.latitude},${place.longitude}`}
+            href={
+              place.googleMapsUrl ??
+              `https://www.google.com/maps/search/?api=1&query=${place.latitude},${place.longitude}`
+            }
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t.locationMap.openInMaps}

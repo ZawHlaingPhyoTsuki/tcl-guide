@@ -87,7 +87,6 @@ export const en = {
     phoneSecondary: "Second phone",
     facebook: "Facebook",
     tiktok: "TikTok",
-    googleMaps: "Google Maps",
     telegram: "Telegram",
     share: "Share",
     copied: "Link copied",
@@ -294,6 +293,16 @@ export const en = {
     facebookUrl: "Facebook URL",
     tiktokUrl: "TikTok URL",
     googleMapsUrl: "Google Maps URL",
+    googleMapsHint:
+      "Optional. Used by the Google Maps button. The map marker uses latitude and longitude.",
+    googleMapsCoordsFound: "This link includes a location.",
+    useThisLocation: "Use this location",
+    googleMapsDistanceWarning: (distance: number) =>
+      `The link's location is ${distance} m from the map marker. Check which is correct.`,
+    useLinkLocation: "Use link location",
+    googleMapsUncheckable:
+      "We can't check this link's location. Open it and compare it with the marker.",
+    openLink: "Open link",
     telegramHandle: "Telegram username",
     hours: "Hours",
     tags: "Tags",
