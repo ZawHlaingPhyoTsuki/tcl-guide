@@ -292,7 +292,7 @@ export const en = {
     phoneSecondary: "Second phone",
     facebookUrl: "Facebook URL",
     tiktokUrl: "TikTok URL",
-    telegramHandle: "Telegram handle",
+    telegramHandle: "Telegram username",
     hours: "Hours",
     tags: "Tags",
     location: "Location",

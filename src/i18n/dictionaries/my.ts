@@ -290,7 +290,7 @@ export const my: Dictionary = {
     phoneSecondary: "ဒုတိယ ဖုန်း",
     facebookUrl: "Facebook လင့်",
     tiktokUrl: "TikTok လင့်",
-    telegramHandle: "Telegram အမည်",
+    telegramHandle: "Telegram အသုံးပြုသူအမည်",
     hours: "ဆိုင်ဖွင့်ချိန်",
     tags: "Tag များ",
     location: "တည်နေရာ",
