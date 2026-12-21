@@ -25,6 +25,7 @@ const base = {
   phoneSecondary: null,
   facebookUrl: null,
   tiktokUrl: null,
+  googleMapsUrl: null,
   telegramHandle: null,
   hoursText: null,
   priceMin: null,

@@ -28,6 +28,7 @@ import { ReportPlaceDialog } from "@/features/reports/components/report-place-di
 type IconType = LucideIcon | typeof FacebookIcon;
 
 function getDirectionsUrl(place: Place): string | null {
+  if (place.googleMapsUrl) return place.googleMapsUrl;
   if (place.latitude !== null && place.longitude !== null) {
     return `https://www.google.com/maps/dir/?api=1&destination=${place.latitude},${place.longitude}`;
   }
@@ -124,6 +125,7 @@ export async function PlaceDetail({
     place.phoneSecondary ||
     place.facebookUrl ||
     place.tiktokUrl ||
+    place.googleMapsUrl ||
     place.telegramHandle ||
     price;
   const name = displayName(place.nameMy, place.nameEn, locale);
@@ -181,6 +183,19 @@ export async function PlaceDetail({
               {place.addressText ? (
                 <InfoRow icon={MapPin} label={t.detail.address}>
                   {place.addressText}
+                </InfoRow>
+              ) : null}
+              {place.googleMapsUrl ? (
+                <InfoRow icon={MapPin} label={t.detail.googleMaps}>
+                  <a
+                    href={place.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={externalLinkClass}
+                  >
+                    <span className="break-all">{place.googleMapsUrl}</span>
+                    <ExternalLink className="mt-1 size-3.5 shrink-0" aria-hidden />
+                  </a>
                 </InfoRow>
               ) : null}
               {place.hoursText ? (

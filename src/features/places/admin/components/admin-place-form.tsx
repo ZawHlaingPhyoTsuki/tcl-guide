@@ -154,6 +154,7 @@ export function AdminPlaceForm({
       phoneSecondary: place?.phoneSecondary ?? "",
       facebookUrl: place?.facebookUrl ?? "",
       tiktokUrl: place?.tiktokUrl ?? "",
+      googleMapsUrl: place?.googleMapsUrl ?? "",
       telegramHandle: place?.telegramHandle ?? "",
       hoursText: place?.hoursText ?? "",
       priceMin: place?.priceMin?.toString() ?? "",
@@ -193,6 +194,7 @@ export function AdminPlaceForm({
         phoneSecondary: toOptional(value.phoneSecondary),
         facebookUrl: toOptional(value.facebookUrl),
         tiktokUrl: toOptional(value.tiktokUrl),
+        googleMapsUrl: toOptional(value.googleMapsUrl),
         telegramHandle: toOptional(value.telegramHandle),
         hoursText: toOptional(value.hoursText),
         priceMin,
@@ -475,6 +477,7 @@ export function AdminPlaceForm({
               ["phoneSecondary", t.adminForm.phoneSecondary],
               ["facebookUrl", t.adminForm.facebookUrl],
               ["tiktokUrl", t.adminForm.tiktokUrl],
+              ["googleMapsUrl", t.adminForm.googleMapsUrl],
               ["telegramHandle", t.adminForm.telegramHandle],
               ["hoursText", t.adminForm.hours],
             ] as const

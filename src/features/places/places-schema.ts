@@ -51,6 +51,14 @@ const placeInputFields = {
       (value) => value === undefined || isHttpsUrl(value),
       "Enter a valid TikTok URL starting with https://",
     ),
+  googleMapsUrl: z
+    .string()
+    .trim()
+    .optional()
+    .refine(
+      (value) => value === undefined || isHttpsUrl(value),
+      "Enter a valid Google Maps URL starting with https://",
+    ),
   telegramHandle,
   hoursText: z.string().trim().optional(),
   priceMin: z.number().int().min(0).nullable().optional(),
@@ -117,6 +125,7 @@ export const placeFormSchema = z
     phoneSecondary: z.string(),
     facebookUrl: z.string(),
     tiktokUrl: z.string(),
+    googleMapsUrl: z.string(),
     telegramHandle: z.string(),
     hoursText: z.string(),
     priceMin: z.string(),

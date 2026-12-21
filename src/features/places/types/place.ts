@@ -21,6 +21,7 @@ export type PlaceMutation = {
   phoneSecondary?: string;
   facebookUrl?: string;
   tiktokUrl?: string;
+  googleMapsUrl?: string;
   telegramHandle?: string;
   hoursText?: string;
   priceMin?: number | null;
@@ -52,6 +53,7 @@ export type Place = {
   phoneSecondary: string | null;
   facebookUrl: string | null;
   tiktokUrl: string | null;
+  googleMapsUrl: string | null;
   telegramHandle: string | null;
   hoursText: string | null;
   priceMin: number | null;
