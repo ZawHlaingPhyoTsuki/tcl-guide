@@ -80,6 +80,8 @@ export const my: Dictionary = {
   },
   detail: {
     directions: "လမ်းညွှန်",
+    openNow: "ယခုဖွင့်နေသည်",
+    closedNow: "ယခုပိတ်ထားသည်",
     address: "လိပ်စာ",
     hours: "ဆိုင်ဖွင့်ချိန်",
     phone: "ဖုန်း",

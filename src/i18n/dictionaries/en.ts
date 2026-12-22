@@ -78,6 +78,8 @@ export const en = {
   },
   detail: {
     directions: "Directions",
+    openNow: "Open now",
+    closedNow: "Closed now",
     address: "Address",
     hours: "Opening hours",
     phone: "Phone",
