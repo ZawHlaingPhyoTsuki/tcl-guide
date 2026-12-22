@@ -14,7 +14,7 @@ import { formatPriceRange } from "../places-constants";
 import type { Place } from "../types/place";
 
 const linkClass =
-  "group block h-full rounded-2xl text-sm text-card-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none";
+  "group block rounded-2xl text-sm text-card-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none";
 
 function PlaceCard({ place }: { place: Place }) {
   const t = useDictionary();
@@ -31,7 +31,7 @@ function PlaceCard({ place }: { place: Place }) {
     <Link href={`/places/${place.id}` as Route} className={linkClass}>
       <Card
         size="sm"
-        className="h-full gap-0 rounded-2xl py-0 transition-colors group-hover:bg-muted/30"
+        className="gap-0 rounded-2xl py-0 transition-colors group-hover:bg-muted/30"
       >
         {place.photos[0] ? (
           <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
@@ -99,9 +99,9 @@ export function PlaceGrid({ places }: { places: Place[] }) {
   }
 
   return (
-    <ul className="grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid list-none grid-cols-1 gap-4 p-0 sm:block sm:columns-2 sm:gap-4 lg:columns-3">
       {places.map((place) => (
-        <li key={place.id} className="min-w-0 list-none">
+        <li key={place.id} className="min-w-0 list-none break-inside-avoid sm:mb-4 sm:w-full">
           <PlaceCard place={place} />
         </li>
       ))}
