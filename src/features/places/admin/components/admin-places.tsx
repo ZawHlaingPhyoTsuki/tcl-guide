@@ -30,6 +30,13 @@ import {
 } from "@/components/ui/empty";
 import { Input } from "@/components/ui/input";
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
   Sheet,
   SheetContent,
   SheetDescription,
@@ -62,6 +69,9 @@ export function AdminPlaces({
   const [places, setPlaces] = useState(initialPlaces);
   const [editing, setEditing] = useState<Place | null>(null);
   const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [categoryFilter, setCategoryFilter] = useState("all");
+  const [areaFilter, setAreaFilter] = useState("all");
   const [error, setError] = useState<string | null>(null);
   const [isUpdating, setIsUpdating] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<string | null>(null);
@@ -80,13 +90,19 @@ export function AdminPlaces({
 
   const filteredPlaces = useMemo(() => {
     const query = search.trim().toLocaleLowerCase();
-    if (!query) return places;
-    return places.filter((place) =>
-      [place.nameMy, place.nameEn, place.area?.nameMy, place.addressText].some((value) =>
-        value?.toLocaleLowerCase().includes(query),
-      ),
-    );
-  }, [places, search]);
+    return places.filter((place) => {
+      const matchesQuery =
+        !query ||
+        [place.nameMy, place.nameEn, place.area?.nameMy, place.addressText].some((value) =>
+          value?.toLocaleLowerCase().includes(query),
+        );
+      const matchesStatus =
+        statusFilter === "all" || (statusFilter === "published" ? place.isActive : !place.isActive);
+      const matchesCategory = categoryFilter === "all" || place.categoryId === categoryFilter;
+      const matchesArea = areaFilter === "all" || place.area?.id === areaFilter;
+      return matchesQuery && matchesStatus && matchesCategory && matchesArea;
+    });
+  }, [places, search, statusFilter, categoryFilter, areaFilter]);
 
   function savedPlace(saved: Place) {
     setPlaces((current) => {
@@ -125,6 +141,28 @@ export function AdminPlaces({
     }
   }
 
+  const statusOptions = [
+    { value: "all", label: t.adminPlaces.allStatuses },
+    { value: "published", label: t.adminPlaces.published },
+    { value: "hidden", label: t.adminPlaces.hidden },
+  ];
+  const categoryOptions = [
+    { value: "all", label: t.adminPlaces.allCategories },
+    ...categories.map((category) => ({
+      value: category.id,
+      label: displayName(category.nameMy, category.nameEn, locale),
+    })),
+  ];
+  const areaOptions = [
+    { value: "all", label: t.adminPlaces.allAreas },
+    ...areas.map((area) => ({
+      value: area.id,
+      label: displayName(area.nameMy, area.nameEn, locale),
+    })),
+  ];
+  const hasFilters =
+    search.trim() || statusFilter !== "all" || categoryFilter !== "all" || areaFilter !== "all";
+
   return (
     <div className="grid gap-4">
       <Sheet
@@ -160,24 +198,74 @@ export function AdminPlaces({
           </ScrollArea>
         </SheetContent>
       </Sheet>
-      <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
+      <div className="grid gap-3">
         <div className="grid gap-1">
           <label htmlFor="place-search" className="text-sm font-medium">
             {t.adminPlaces.findLabel}
           </label>
           <p className="text-xs text-muted-foreground">{t.adminPlaces.findHint}</p>
           <p className="text-xs text-muted-foreground tabular-nums">
-            {search.trim()
+            {hasFilters
               ? t.adminPlaces.countFiltered(filteredPlaces.length, places.length)
               : t.adminPlaces.countAll(places.length)}
           </p>
         </div>
-        <Input
-          id="place-search"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          placeholder={t.adminPlaces.searchPlaceholder}
-        />
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <Input
+            id="place-search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder={t.adminPlaces.searchPlaceholder}
+          />
+          <Select
+            items={statusOptions}
+            value={statusFilter}
+            onValueChange={(value) => setStatusFilter(value ?? "all")}
+          >
+            <SelectTrigger className="w-full" aria-label={t.adminPlaces.allStatuses}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent alignItemWithTrigger={false}>
+              {statusOptions.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Select
+            items={categoryOptions}
+            value={categoryFilter}
+            onValueChange={(value) => setCategoryFilter(value ?? "all")}
+          >
+            <SelectTrigger className="w-full" aria-label={t.adminPlaces.allCategories}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent alignItemWithTrigger={false}>
+              {categoryOptions.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Select
+            items={areaOptions}
+            value={areaFilter}
+            onValueChange={(value) => setAreaFilter(value ?? "all")}
+          >
+            <SelectTrigger className="w-full" aria-label={t.adminPlaces.allAreas}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent alignItemWithTrigger={false}>
+              {areaOptions.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
       </div>
       {error ? (
         <p role="alert" className="text-xs text-destructive">

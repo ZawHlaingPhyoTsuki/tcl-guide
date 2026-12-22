@@ -29,10 +29,7 @@ function PlaceCard({ place }: { place: Place }) {
 
   return (
     <Link href={`/places/${place.id}` as Route} className={linkClass}>
-      <Card
-        size="sm"
-        className="gap-0 rounded-2xl py-0 transition-colors group-hover:bg-muted/30"
-      >
+      <Card size="sm" className="gap-0 rounded-2xl py-0 transition-colors group-hover:bg-muted/30">
         {place.photos[0] ? (
           <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
             {/* oxlint-disable-next-line nextjs/no-img-element -- external/storage URL */}
