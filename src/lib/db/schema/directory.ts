@@ -9,7 +9,7 @@ import {
   timestamp,
 } from "drizzle-orm/pg-core";
 
-import type { ReportReason, ReportStatus } from "@/features/reports/reports-schema";
+import type { ReportKind, ReportReason, ReportStatus } from "@/features/reports/reports-schema";
 
 import type { PlaceTag } from "@/features/places/places-constants";
 
@@ -83,10 +83,13 @@ export const placeReports = pgTable(
   "place_report",
   {
     id: generatedId(),
-    placeId: text("placeId")
-      .notNull()
-      .references(() => places.id, { onDelete: "cascade", onUpdate: "cascade" }),
-    reason: text("reason").$type<ReportReason>().notNull(),
+    kind: text("kind").$type<ReportKind>().notNull().default("place_issue"),
+    placeId: text("placeId").references(() => places.id, {
+      onDelete: "cascade",
+      onUpdate: "cascade",
+    }),
+    placeName: text("placeName"),
+    reason: text("reason").$type<ReportReason>(),
     details: text("details").notNull(),
     contact: text("contact"),
     status: text("status").$type<ReportStatus>().notNull().default("pending"),

@@ -9,6 +9,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { getCategories } from "@/features/categories/categories-queries";
 import { PlaceDirectory } from "@/features/places/components/place-directory";
 import { getPlaces } from "@/features/places/places-queries";
+import { PublicSubmissionDialog } from "@/features/reports/components/public-submission-dialog";
 import { getDictionary } from "@/i18n/get-dictionary";
 
 export const dynamic = "force-dynamic";
@@ -52,6 +53,18 @@ export default async function LandingPage() {
         <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl bg-muted" />}>
           <PlaceDirectory places={places} categories={categories} />
         </Suspense>
+      </section>
+
+      <section className="border-t bg-muted/20">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-xl">
+            <h2 className="text-xl font-semibold tracking-tight">{t.submission.ctaTitle}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              {t.submission.ctaBody}
+            </p>
+          </div>
+          <PublicSubmissionDialog />
+        </div>
       </section>
 
       <PublicFooter />

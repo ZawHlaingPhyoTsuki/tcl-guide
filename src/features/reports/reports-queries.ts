@@ -6,10 +6,12 @@ import { placeReports, places } from "@/lib/db/schema";
 
 export type PlaceReportRow = {
   id: string;
-  placeId: string;
-  placeNameMy: string;
+  kind: "place_issue" | "new_place" | "other";
+  placeId: string | null;
+  placeName: string | null;
+  placeNameMy: string | null;
   placeNameEn: string | null;
-  reason: string;
+  reason: string | null;
   details: string;
   contact: string | null;
   status: string;
@@ -22,7 +24,9 @@ export async function listPlaceReports(): Promise<PlaceReportRow[]> {
   return db
     .select({
       id: placeReports.id,
+      kind: placeReports.kind,
       placeId: placeReports.placeId,
+      placeName: placeReports.placeName,
       placeNameMy: places.nameMy,
       placeNameEn: places.nameEn,
       reason: placeReports.reason,
@@ -33,6 +37,6 @@ export async function listPlaceReports(): Promise<PlaceReportRow[]> {
       resolvedAt: placeReports.resolvedAt,
     })
     .from(placeReports)
-    .innerJoin(places, eq(placeReports.placeId, places.id))
+    .leftJoin(places, eq(placeReports.placeId, places.id))
     .orderBy(desc(placeReports.createdAt));
 }

@@ -1,11 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useTransition } from "react";
+import { useMemo, useState, useTransition } from "react";
 import { CheckIcon, ExternalLinkIcon, XIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useDictionary, useLocale } from "@/i18n/dictionary-provider";
 import { displayName } from "@/i18n/display-name";
@@ -23,16 +30,84 @@ export function AdminReports({ reports }: { reports: PlaceReportRow[] }) {
   const t = useDictionary();
   const locale = useLocale();
   const [isPending, startTransition] = useTransition();
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [kindFilter, setKindFilter] = useState("all");
+
+  const statusOptions = [
+    { value: "all", label: t.adminReports.allStatuses },
+    { value: "pending", label: t.adminReports.pending },
+    { value: "resolved", label: t.adminReports.resolved },
+    { value: "dismissed", label: t.adminReports.dismissed },
+  ];
+  const kindOptions = [
+    { value: "all", label: t.adminReports.allKinds },
+    { value: "place_issue", label: t.adminReports.kinds.place_issue },
+    { value: "new_place", label: t.adminReports.kinds.new_place },
+    { value: "other", label: t.adminReports.kinds.other },
+  ];
+
+  const filtered = useMemo(
+    () =>
+      reports.filter(
+        (report) =>
+          (statusFilter === "all" || report.status === statusFilter) &&
+          (kindFilter === "all" || report.kind === kindFilter),
+      ),
+    [reports, statusFilter, kindFilter],
+  );
 
   return (
     <div className="grid gap-3">
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Select
+          items={statusOptions}
+          value={statusFilter}
+          onValueChange={(value) => setStatusFilter(value ?? "all")}
+        >
+          <SelectTrigger className="w-full" aria-label={t.adminReports.status}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent alignItemWithTrigger={false}>
+            {statusOptions.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Select
+          items={kindOptions}
+          value={kindFilter}
+          onValueChange={(value) => setKindFilter(value ?? "all")}
+        >
+          <SelectTrigger className="w-full" aria-label={t.adminReports.allKinds}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent alignItemWithTrigger={false}>
+            {kindOptions.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+
       {reports.length === 0 ? (
         <p className="text-sm text-muted-foreground">{t.adminReports.empty}</p>
+      ) : filtered.length === 0 ? (
+        <p className="text-sm text-muted-foreground">{t.adminReports.noMatch}</p>
       ) : (
-        reports.map((report) => {
-          const name = displayName(report.placeNameMy, report.placeNameEn, locale);
-          const reasonLabel =
-            t.report.reasons[report.reason as keyof typeof t.report.reasons] ?? report.reason;
+        filtered.map((report) => {
+          const name =
+            report.kind === "place_issue"
+              ? displayName(report.placeNameMy, report.placeNameEn, locale)
+              : report.placeName || t.adminReports.publicSubmission;
+          const kindLabel =
+            t.adminReports.kinds[report.kind as keyof typeof t.adminReports.kinds] ?? report.kind;
+          const reasonLabel = report.reason
+            ? (t.report.reasons[report.reason as keyof typeof t.report.reasons] ?? report.reason)
+            : null;
           const statusLabel =
             report.status === "resolved"
               ? t.adminReports.resolved
@@ -46,12 +121,16 @@ export function AdminReports({ reports }: { reports: PlaceReportRow[] }) {
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="font-medium">{name}</p>
                     <Badge variant={statusVariant(report.status)}>{statusLabel}</Badge>
-                    <span className="text-xs text-muted-foreground">{reasonLabel}</span>
+                    <span className="text-xs text-muted-foreground">{kindLabel}</span>
+                    {reasonLabel ? (
+                      <span className="text-xs text-muted-foreground">{reasonLabel}</span>
+                    ) : null}
                   </div>
                   <p className="text-sm whitespace-pre-line">{report.details}</p>
                   {report.contact ? (
                     <p className="text-xs text-muted-foreground">
-                      {t.adminReports.contact}: {report.contact}
+                      {t.adminReports.contact}:{" "}
+                      <span className="whitespace-pre-line">{report.contact}</span>
                     </p>
                   ) : null}
                   <p className="text-xs text-muted-foreground">
@@ -59,15 +138,17 @@ export function AdminReports({ reports }: { reports: PlaceReportRow[] }) {
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    nativeButton={false}
-                    render={<Link href={`/places/${report.placeId}`} target="_blank" />}
-                  >
-                    <ExternalLinkIcon className="size-3.5" aria-hidden />
-                    {t.adminReports.viewPlace}
-                  </Button>
+                  {report.placeId ? (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      nativeButton={false}
+                      render={<Link href={`/places/${report.placeId}`} target="_blank" />}
+                    >
+                      <ExternalLinkIcon className="size-3.5" aria-hidden />
+                      {t.adminReports.viewPlace}
+                    </Button>
+                  ) : null}
                   {report.status === "pending" ? (
                     <>
                       <Button

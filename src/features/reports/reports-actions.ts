@@ -9,7 +9,12 @@ import { requireAdmin } from "@/features/auth/admin-session";
 import { db } from "@/lib/db";
 import { placeReports, places } from "@/lib/db/schema";
 
-import { createReportSchema, type CreateReportInput } from "./reports-schema";
+import {
+  createPublicSubmissionSchema,
+  createReportSchema,
+  type CreatePublicSubmissionInput,
+  type CreateReportInput,
+} from "./reports-schema";
 
 const REPORT_LIMIT = 5;
 const REPORT_WINDOW_MS = 60 * 60 * 1000;
@@ -26,12 +31,7 @@ async function clientIpHash() {
     .digest("hex");
 }
 
-export async function createPlaceReport(input: CreateReportInput) {
-  // Honeypot filled => silently accept.
-  if (input.website) return { ok: true as const };
-  const data = createReportSchema.parse(input);
-
-  const ipHash = await clientIpHash();
+async function assertWithinRateLimit(ipHash: string) {
   const [recent] = await db
     .select({ count: sql<number>`count(*)::int` })
     .from(placeReports)
@@ -42,7 +42,18 @@ export async function createPlaceReport(input: CreateReportInput) {
       ),
     );
   // shortcut: fixed window per IP; move to a shared limiter (Upstash) if spam grows.
-  if (recent.count >= REPORT_LIMIT) return { ok: false as const, error: "rate_limited" as const };
+  return recent.count < REPORT_LIMIT;
+}
+
+export async function createPlaceReport(input: CreateReportInput) {
+  // Honeypot filled => silently accept.
+  if (input.website) return { ok: true as const };
+  const data = createReportSchema.parse(input);
+
+  const ipHash = await clientIpHash();
+  if (!(await assertWithinRateLimit(ipHash))) {
+    return { ok: false as const, error: "rate_limited" as const };
+  }
 
   const [place] = await db
     .select({ id: places.id })
@@ -51,8 +62,35 @@ export async function createPlaceReport(input: CreateReportInput) {
   if (!place) throw new Error("Place not found");
 
   await db.insert(placeReports).values({
+    kind: "place_issue",
     placeId: data.placeId,
+    placeName: data.placeName || null,
     reason: data.reason,
+    details: data.details,
+    contact: data.contact || null,
+    status: "pending",
+    ipHash,
+  });
+
+  revalidatePath("/dashboard/reports");
+  return { ok: true as const };
+}
+
+export async function createPublicSubmission(input: CreatePublicSubmissionInput) {
+  // Honeypot filled => silently accept.
+  if (input.website) return { ok: true as const };
+  const data = createPublicSubmissionSchema.parse(input);
+
+  const ipHash = await clientIpHash();
+  if (!(await assertWithinRateLimit(ipHash))) {
+    return { ok: false as const, error: "rate_limited" as const };
+  }
+
+  await db.insert(placeReports).values({
+    kind: data.kind,
+    placeId: null,
+    placeName: data.placeName || null,
+    reason: null,
     details: data.details,
     contact: data.contact || null,
     status: "pending",
