@@ -2,6 +2,7 @@
 
 import type { Route } from "next";
 import Link from "next/link";
+import { ArrowRight, Navigation } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { MapPopup } from "@/components/ui/map";
@@ -10,7 +11,36 @@ import { displayName } from "@/i18n/display-name";
 
 import { formatPriceRange } from "../../places-constants";
 import type { Place } from "../../types/place";
-import { ArrowRight } from "lucide-react";
+
+function getDirectionsUrl(place: Place & { latitude: number; longitude: number }): string {
+  if (place.googleMapsUrl) return place.googleMapsUrl;
+  return `https://www.google.com/maps/dir/?api=1&destination=${place.latitude},${place.longitude}`;
+}
+
+function parseDailyHours(value: string): { open: number; close: number } | null {
+  const match = value.match(/^(\d{1,2}):(\d{2})\s*[-–]\s*(\d{1,2}):(\d{2})$/);
+  if (!match) return null;
+  const [openHour, openMin, closeHour, closeMin] = match.slice(1).map(Number);
+  if ([openHour, openMin, closeHour, closeMin].some((n) => Number.isNaN(n))) return null;
+  if (openHour > 23 || closeHour > 23 || openMin > 59 || closeMin > 59) return null;
+  return { open: openHour * 60 + openMin, close: closeHour * 60 + closeMin };
+}
+
+function hoursLabel(
+  hoursText: string | null,
+  t: { openNow: string; closedNow: string },
+): string | null {
+  if (!hoursText) return null;
+  const range = parseDailyHours(hoursText.trim());
+  if (!range) return hoursText;
+  const now = new Date();
+  const mins = now.getHours() * 60 + now.getMinutes();
+  const isOpen =
+    range.close > range.open
+      ? mins >= range.open && mins < range.close
+      : mins >= range.open || mins < range.close;
+  return isOpen ? t.openNow : t.closedNow;
+}
 
 export function PlaceMapPopup({
   place,
@@ -22,6 +52,14 @@ export function PlaceMapPopup({
   const t = useDictionary();
   const locale = useLocale();
   const name = displayName(place.nameMy, place.nameEn, locale);
+  const meta = [
+    hoursLabel(place.hoursText, t.detail),
+    formatPriceRange(place.priceMin, place.priceMax),
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  const directionsUrl = getDirectionsUrl(place);
+
   return (
     <MapPopup
       longitude={place.longitude}
@@ -32,37 +70,35 @@ export function PlaceMapPopup({
       className="w-64 max-w-[calc(100vw-3rem)] overflow-hidden rounded-2xl"
     >
       <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-3">
-        {place.photos[0] ? (
-          <>
-            {/* oxlint-disable-next-line nextjs/no-img-element -- external/storage URL */}
-            <img
-              src={place.photos[0]}
-              alt=""
-              loading="lazy"
-              className="h-28 w-full rounded-xl object-cover"
-            />
-          </>
-        ) : null}
         <div className="grid min-w-0 gap-1">
           <span className="w-fit max-w-full truncate rounded-xl bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground">
             {displayName(place.category.nameMy, place.category.nameEn, locale)}
           </span>
           <p className="leading-snug font-medium wrap-break-word">{name}</p>
-          {place.hoursText || place.priceMin != null || place.priceMax != null ? (
-            <p className="text-xs leading-relaxed wrap-break-word text-muted-foreground">
-              {[place.hoursText, formatPriceRange(place.priceMin, place.priceMax)]
-                .filter(Boolean)
-                .join(" · ")}
+          {meta ? (
+            <p className="text-xs leading-relaxed wrap-break-word text-muted-foreground">{meta}</p>
+          ) : null}
+          {place.descriptionMy ? (
+            <p className="line-clamp-1 text-xs leading-relaxed wrap-break-word text-muted-foreground">
+              {place.descriptionMy}
             </p>
           ) : null}
         </div>
-        <Link
-          href={`/places/${place.id}` as Route}
-          className={buttonVariants({ size: "sm", className: "w-full" })}
-        >
-          {t.popup.viewPlace}
-          <ArrowRight className="size-4" aria-hidden />
-        </Link>
+        <div className="grid grid-cols-2 gap-2">
+          <Link href={`/places/${place.id}` as Route} className={buttonVariants({ size: "sm" })}>
+            {t.popup.viewPlace}
+            <ArrowRight className="size-4" aria-hidden />
+          </Link>
+          <a
+            href={directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonVariants({ variant: "outline", size: "sm" })}
+          >
+            <Navigation className="size-4" aria-hidden />
+            {t.detail.directions}
+          </a>
+        </div>
       </div>
     </MapPopup>
   );

@@ -1,4 +1,4 @@
-# PR checks run in parallel; the production build is gated on all four.
+# PR checks; fast checks share one runner to avoid repeated setup/install.
 name: ci
 
 on:
@@ -13,8 +13,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  lint:
-    name: lint
+  checks:
+    name: checks
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -28,37 +28,7 @@ jobs:
       - run: cp .env.example .env
       - run: pnpm install --frozen-lockfile
       - run: pnpm run lint
-
-  format:
-    name: format
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - run: cp .env.example .env
-      - run: pnpm install --frozen-lockfile
       - run: pnpm run format
-
-  types:
-    name: types
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - run: cp .env.example .env
-      - run: pnpm install --frozen-lockfile
       - run: pnpm exec next typegen
       - run: pnpm run check-types
 
@@ -82,7 +52,7 @@ jobs:
     name: build
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    needs: [lint, format, types, test]
+    needs: [checks, test]
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
