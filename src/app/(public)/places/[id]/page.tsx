@@ -71,7 +71,10 @@ export default async function PlacePage({ params }: PageProps<"/places/[id]">) {
       />
       {/* pb-28 on mobile leaves room for the fixed action bar. */}
       <div className="mx-auto max-w-6xl px-4 pt-4 pb-28 sm:pt-6 lg:pb-14">
-        <Link href="/map" className={buttonVariants({ variant: "outline", size: "sm" })}>
+        <Link
+          href="/map"
+          className={buttonVariants({ variant: "outline", size: "sm", className: "h-9" })}
+        >
           <ArrowLeft aria-hidden />
           {t.detailBack}
         </Link>

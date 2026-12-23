@@ -22,7 +22,7 @@ const CONTACT = {
 };
 
 const channelClass =
-  "group flex items-center gap-4 rounded-2xl border bg-card p-5 text-sm transition-colors hover:bg-muted/50";
+  "group flex items-center gap-4 rounded-2xl border bg-card p-5 text-sm transition-colors hover:border-primary/40 hover:bg-muted/50";
 
 export default async function ContactPage() {
   const t = await getDictionary();
@@ -33,12 +33,12 @@ export default async function ContactPage() {
     <>
       <PageHeader title={t.contact.title}>{t.contact.intro}</PageHeader>
 
-      <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
+      <div className="mx-auto max-w-4xl px-4 py-12 sm:py-16">
         {hasChannel ? (
           <div className="grid gap-3 sm:grid-cols-2">
             {CONTACT.email ? (
               <a href={`mailto:${CONTACT.email}`} className={channelClass}>
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted text-foreground">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-secondary text-primary">
                   <Mail className="size-5" aria-hidden />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -57,7 +57,7 @@ export default async function ContactPage() {
                 rel="noopener noreferrer"
                 className={channelClass}
               >
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted text-foreground">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-secondary text-primary">
                   <FacebookIcon className="size-5" aria-hidden />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -71,12 +71,12 @@ export default async function ContactPage() {
             ) : null}
           </div>
         ) : (
-          <div className="flex items-start gap-4 rounded-2xl border border-dashed p-6">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted text-muted-foreground">
+          <div className="flex items-start gap-4 rounded-2xl border border-dashed bg-card p-6">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-secondary text-primary">
               <Inbox className="size-5" aria-hidden />
             </span>
             <div className="min-w-0">
-              <p className="font-medium">{t.contact.title}</p>
+              <p className="font-semibold">{t.contact.title}</p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 {t.contact.inboxMissing}
               </p>
@@ -84,13 +84,13 @@ export default async function ContactPage() {
           </div>
         )}
 
-        <div className="mt-10 flex flex-col gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm leading-relaxed text-muted-foreground">
+        <div className="mt-12 flex flex-col gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
             {t.landing.metaDescription}
           </p>
           <Link
             href={"/map" as Route}
-            className={buttonVariants({ variant: "outline", className: "sm:w-auto" })}
+            className={buttonVariants({ variant: "outline", className: "h-9 sm:w-auto" })}
           >
             <MapPin aria-hidden />
             {t.landing.browseMap}

@@ -8,7 +8,7 @@ export default async function MapLayout({ children }: { children: React.ReactNod
   return (
     <div className="relative h-svh">
       {children}
-      <div className="absolute z-30 hidden items-center gap-1 rounded-2xl border bg-background/95 p-1 shadow-sm backdrop-blur md:top-4 md:right-16 md:flex">
+      <div className="absolute z-30 hidden items-center gap-1 rounded-xl border bg-background p-1 shadow-sm md:top-4 md:right-16 md:flex">
         <PublicBrandLink compact label={t.brand} />
         <LocaleToggle locale={locale} />
       </div>

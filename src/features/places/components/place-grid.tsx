@@ -29,23 +29,33 @@ function PlaceCard({ place }: { place: Place }) {
 
   return (
     <Link href={`/places/${place.id}` as Route} className={linkClass}>
-      <Card size="sm" className="gap-0 rounded-2xl py-0 transition-colors group-hover:bg-muted/30">
-        {place.photos[0] ? (
-          <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
-            {/* oxlint-disable-next-line nextjs/no-img-element -- external/storage URL */}
-            <img src={place.photos[0]} alt="" loading="lazy" className="size-full object-cover" />
-            <Badge variant="secondary" className="absolute top-3 left-3">
-              {categoryLabel}
-            </Badge>
-          </div>
-        ) : null}
-        <CardContent className="grid min-w-0 flex-1 content-start gap-1 p-4">
-          {place.photos[0] ? null : (
-            <Badge variant="secondary" className="mb-1">
-              {categoryLabel}
-            </Badge>
+      <Card
+        size="sm"
+        className="gap-0 rounded-2xl border border-border bg-card py-0 ring-0 transition-[border-color,box-shadow] duration-200 group-hover:border-primary/40 group-hover:shadow-md motion-reduce:transition-none"
+      >
+        <div className="relative aspect-4/3 w-full overflow-hidden bg-muted">
+          {place.photos[0] ? (
+            // oxlint-disable-next-line nextjs/no-img-element -- external/storage URL
+            <img
+              src={place.photos[0]}
+              alt=""
+              loading="lazy"
+              className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            />
+          ) : (
+            <div className="grid size-full place-items-center text-muted-foreground">
+              <MapPin className="size-6" aria-hidden />
+            </div>
           )}
-          <h3 className="line-clamp-2 text-base leading-snug font-medium">{name}</h3>
+          <Badge
+            variant="secondary"
+            className="absolute top-3 left-3 border border-border bg-card text-card-foreground shadow-sm"
+          >
+            {categoryLabel}
+          </Badge>
+        </div>
+        <CardContent className="grid min-w-0 flex-1 content-start gap-1 p-4">
+          <h3 className="line-clamp-2 text-base leading-snug font-semibold">{name}</h3>
           {secondary && secondary !== name ? (
             <p className="truncate text-xs text-muted-foreground">{secondary}</p>
           ) : null}
@@ -67,7 +77,11 @@ function PlaceCard({ place }: { place: Place }) {
           {tags.length > 0 ? (
             <div className="mt-3 flex flex-wrap gap-1.5">
               {tags.map((tag) => (
-                <Badge key={tag} variant="outline">
+                <Badge
+                  key={tag}
+                  variant="outline"
+                  className="border-border/80 text-muted-foreground"
+                >
                   {tag}
                 </Badge>
               ))}
@@ -84,7 +98,7 @@ export function PlaceGrid({ places }: { places: Place[] }) {
 
   if (places.length === 0) {
     return (
-      <Empty className="border border-dashed">
+      <Empty className="rounded-2xl border border-dashed">
         <EmptyHeader>
           <EmptyMedia variant="icon">
             <Search />
@@ -96,9 +110,9 @@ export function PlaceGrid({ places }: { places: Place[] }) {
   }
 
   return (
-    <ul className="grid list-none grid-cols-1 gap-4 p-0 sm:block sm:columns-2 sm:gap-4 lg:columns-3">
+    <ul className="grid list-none grid-cols-1 gap-4 p-0 sm:block sm:columns-2 sm:gap-5 lg:columns-3">
       {places.map((place) => (
-        <li key={place.id} className="min-w-0 list-none break-inside-avoid sm:mb-4 sm:w-full">
+        <li key={place.id} className="min-w-0 list-none break-inside-avoid sm:mb-5 sm:w-full">
           <PlaceCard place={place} />
         </li>
       ))}

@@ -17,14 +17,15 @@ export const en = {
     english: "EN",
   },
   landing: {
-    metaTitle: "TCL Guide — Find places in Tachileik",
+    metaTitle: "TCL Guide | Find places in Tachileik",
     metaDescription:
       "A curated, bilingual directory of Tachileik's restaurants, cafes, shops, and services. Browse the map.",
-    eyebrow: "Tachileik, Myanmar · local directory",
-    title: "Discover local businesses in Tachileik",
+    eyebrow: "Tachileik, Shan State",
+    title: "Find your way around Tachileik.",
     subtitle:
-      "One browsable directory of restaurants, cafes, shops, services, and more — no more scrolling through Telegram posts.",
-    browseMap: "Browse the full map",
+      "Restaurants, cafes, shops, and services from across town, gathered in one easy directory.",
+    browseMap: "Open the map",
+    heroImageAlt: "Tachileik at dusk, with a golden pagoda below the mountains",
     directoryTitle: "Places in Tachileik",
     placeCount: (count: number) => `${count} ${count === 1 ? "place" : "places"}`,
   },
@@ -45,7 +46,7 @@ export const en = {
       "Know a place that belongs in the directory, or spotted wrong hours, a moved pin, or a closed shop? Send the place name, what's wrong (or what's good), and a photo if you have one.",
     emailLabel: "Email:",
     facebookLabel: "Facebook:",
-    inboxMissing: "Our inbox isn't public yet — check back soon.",
+    inboxMissing: "Our inbox isn't public yet. Check back soon.",
   },
   mapPage: {
     metaTitle: "Map · TCL Guide",

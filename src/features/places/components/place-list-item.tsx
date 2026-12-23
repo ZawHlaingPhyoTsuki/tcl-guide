@@ -40,9 +40,9 @@ export function PlaceListItem({
   return (
     <div
       className={cn(
-        "flex w-full items-center gap-3 rounded-2xl border bg-card p-3 text-sm transition-colors",
-        "hover:bg-muted/50 focus-within:ring-3 focus-within:ring-ring/30 focus-within:outline-none",
-        active && "border-ring bg-muted ring-1 ring-ring/30",
+        "flex w-full items-center gap-3 rounded-2xl border border-border bg-card p-3 text-sm transition-colors",
+        "hover:border-primary/40 hover:bg-muted/40 focus-within:ring-3 focus-within:ring-ring/30 focus-within:outline-none",
+        active && "border-highlight bg-accent/60 ring-1 ring-highlight/40",
       )}
     >
       <button
@@ -71,7 +71,7 @@ export function PlaceListItem({
           </div>
         )}
         <span className="grid min-w-0 flex-1 gap-0.5">
-          <span className="truncate font-medium">{name}</span>
+          <span className="truncate font-semibold">{name}</span>
           {secondary && secondary !== name ? (
             <span className="truncate text-xs text-muted-foreground">{secondary}</span>
           ) : null}

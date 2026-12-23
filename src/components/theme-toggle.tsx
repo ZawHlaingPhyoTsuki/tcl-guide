@@ -22,7 +22,7 @@ export function ThemeToggle() {
       type="button"
       variant="ghost"
       size="icon"
-      className="relative"
+      className="relative size-9"
       aria-label="Toggle theme"
       disabled={!mounted}
       onClick={() => setTheme(isDark ? "light" : "dark")}

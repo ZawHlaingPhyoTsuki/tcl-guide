@@ -14,8 +14,8 @@ export default function OpengraphImage() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: 80,
-        background: "#ffffff",
-        color: "#0a0a0a",
+        background: "#f7f5ee",
+        color: "#16241e",
         fontFamily: "sans-serif",
       }}
     >
@@ -27,9 +27,9 @@ export default function OpengraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            borderRadius: 16,
-            background: "#171717",
-            color: "#fafafa",
+            borderRadius: 12,
+            background: "#e6b44a",
+            color: "#1f1808",
             fontSize: 36,
           }}
         >
@@ -39,9 +39,9 @@ export default function OpengraphImage() {
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
         <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: -2, lineHeight: 1.05 }}>
-          Find places in Tachileik
+          Find your way around Tachileik.
         </div>
-        <div style={{ fontSize: 32, color: "#737373" }}>Restaurants · Cafes · Shops · Services</div>
+        <div style={{ fontSize: 32, color: "#56645c" }}>Restaurants · Cafes · Shops · Services</div>
       </div>
       <div
         style={{
@@ -49,11 +49,11 @@ export default function OpengraphImage() {
           alignItems: "center",
           gap: 14,
           fontSize: 26,
-          color: "#171717",
+          color: "#1e4a3a",
           fontWeight: 600,
         }}
       >
-        Tachileik, Myanmar · Local directory
+        Tachileik, Shan State · Local directory
       </div>
     </div>,
     size,

@@ -61,7 +61,7 @@ function Actions({
         href={directionsUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className={buttonVariants({ size: "lg", className: "flex-1" })}
+        className={buttonVariants({ size: "lg", className: "h-11 flex-1 text-base" })}
       >
         <Navigation aria-hidden />
         {t.detail.directions}
@@ -81,7 +81,7 @@ function InfoRow({
 }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-muted text-foreground">
+      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-secondary text-primary">
         <Icon className="size-4" aria-hidden />
       </span>
       <div className="min-w-0 pt-0.5">
@@ -139,7 +139,7 @@ export async function PlaceDetail({
               {price ? <Badge variant="outline">{price}</Badge> : null}
             </div>
 
-            <h1 className="mt-4 text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">
+            <h1 className="mt-4 text-3xl leading-tight font-bold tracking-tight text-balance sm:text-5xl">
               {name}
             </h1>
             {secondaryName && secondaryName !== name ? (
@@ -165,7 +165,7 @@ export async function PlaceDetail({
           {place.descriptionMy ? (
             <section className="mt-6">
               <h2 className="sr-only">{t.detail.about}</h2>
-              <p className="max-w-prose text-base leading-relaxed whitespace-pre-line">
+              <p className="max-w-prose text-base leading-7 whitespace-pre-line">
                 {place.descriptionMy}
               </p>
             </section>
@@ -180,13 +180,13 @@ export async function PlaceDetail({
           <ReportPlaceDialog
             placeId={place.id}
             placeName={name}
-            className="group mt-6 flex items-center gap-3 rounded-2xl border border-dashed p-4 text-sm text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
+            className="group mt-6 flex items-center gap-3 rounded-2xl border border-dashed p-4 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:bg-muted/50 hover:text-foreground"
           />
         </div>
 
         {showDesktopVisitCard ? (
           <aside className={`min-w-0 lg:sticky lg:top-20 ${hasInfo ? "" : "hidden lg:block"}`}>
-            <Card className="rounded-2xl">
+            <Card className="rounded-2xl border border-border shadow-sm ring-0">
               <CardContent className="grid gap-4 p-5">
                 <Actions place={place} t={t} className="hidden lg:flex" />
                 {hasInfo ? (
@@ -271,7 +271,7 @@ export async function PlaceDetail({
 
       {nearbyPlaces.length > 0 ? (
         <section className="mt-12 grid gap-4 border-t pt-8">
-          <h2 className="text-xl font-semibold tracking-tight">{t.detail.nearby}</h2>
+          <h2 className="text-2xl font-bold tracking-tight">{t.detail.nearby}</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             {nearbyPlaces.map((nearby) => {
               const nearbyName = displayName(nearby.nameMy, nearby.nameEn, locale);
@@ -279,7 +279,7 @@ export async function PlaceDetail({
                 <Link
                   key={nearby.id}
                   href={`/places/${nearby.id}`}
-                  className="group flex min-w-0 items-center gap-4 rounded-2xl bg-card p-3 text-sm shadow-sm ring-1 ring-foreground/5 transition-colors hover:bg-muted/50"
+                  className="group flex min-w-0 items-center gap-4 rounded-2xl border border-border bg-card p-3 text-sm transition-colors hover:border-primary/40 hover:bg-muted/40"
                 >
                   {nearby.photos[0] ? (
                     <>
@@ -315,7 +315,7 @@ export async function PlaceDetail({
 
       {/* Mobile: directions stay within thumb reach. */}
       {directionsUrl ? (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t bg-card px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
           <Actions place={place} t={t} className="mx-auto max-w-3xl" />
         </div>
       ) : null}

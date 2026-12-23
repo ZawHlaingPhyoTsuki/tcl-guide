@@ -131,13 +131,13 @@ export function PlacesDrawer({
         <PanelLeftOpen className={classes.triggerIcon} aria-hidden />
       </DrawerTrigger>
       <DrawerContent initialFocus={false} className={classes.content}>
-        <div className="grid gap-3 border-b p-4">
+        <div className="grid gap-3 border-b bg-card p-4">
           <div className="flex items-center justify-between gap-2">
-            <DrawerTitle className="text-base leading-none font-semibold">
+            <DrawerTitle className="text-base leading-none font-bold tracking-tight">
               {t.drawer.title}
             </DrawerTitle>
             <div className="flex items-center gap-2">
-              <span className="text-xs text-muted-foreground tabular-nums">
+              <span className="text-xs font-medium text-muted-foreground tabular-nums">
                 {t.drawer.count(places.length)}
               </span>
               <Button
@@ -151,7 +151,7 @@ export function PlacesDrawer({
               </Button>
             </div>
           </div>
-          <Suspense fallback={<div className="h-8 rounded-2xl bg-input/50" />}>
+          <Suspense fallback={<div className="h-11 rounded-xl bg-input/50" />}>
             <PlaceSearch />
           </Suspense>
         </div>

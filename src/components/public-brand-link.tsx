@@ -8,15 +8,15 @@ export function PublicBrandLink({ compact = false, label }: { compact?: boolean;
       aria-label={label}
       className={
         compact
-          ? "flex h-7 items-center gap-2 pr-2 pl-1 text-sm font-semibold"
-          : "flex shrink-0 items-center gap-2 text-sm font-semibold tracking-tight"
+          ? "flex h-8 items-center gap-2 pr-2 pl-1 text-sm font-bold tracking-tight"
+          : "flex shrink-0 items-center gap-2.5 text-base font-bold tracking-tight"
       }
     >
       <span
         className={
           compact
-            ? "grid size-6 place-items-center rounded-md bg-primary text-primary-foreground"
-            : "grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground"
+            ? "grid size-6 place-items-center rounded-md bg-highlight text-highlight-foreground"
+            : "grid size-8 place-items-center rounded-lg bg-highlight text-highlight-foreground"
         }
       >
         <MapPin className={compact ? "size-3.5" : "size-4"} aria-hidden />

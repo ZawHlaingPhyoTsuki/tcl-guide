@@ -91,19 +91,21 @@ export function PlacesExplorer({
             <Link
               href="/"
               aria-label={t.brand}
-              className="grid size-9 shrink-0 place-items-center rounded-xl border bg-background/95 text-foreground shadow-sm backdrop-blur"
+              className="grid size-10 shrink-0 place-items-center rounded-xl border bg-background text-highlight-foreground shadow-sm"
             >
-              <MapPin className="size-4" aria-hidden />
+              <span className="grid size-7 place-items-center rounded-lg bg-highlight text-highlight-foreground">
+                <MapPin className="size-4" aria-hidden />
+              </span>
             </Link>
             <div className="min-w-0 flex-1">
-              <Suspense fallback={<div className="h-9 rounded-2xl bg-background/95 shadow-sm" />}>
+              <Suspense fallback={<div className="h-10 rounded-xl bg-background shadow-sm" />}>
                 {/* Mobile: search in the floating top bar. */}
-                <PlaceSearch className="h-9 bg-background/95 shadow-sm" />
+                <PlaceSearch className="h-10 shadow-sm" />
               </Suspense>
             </div>
             <LocaleToggle
               locale={locale}
-              className="h-9 shrink-0 rounded-xl bg-background/95 shadow-sm"
+              className="h-10 shrink-0 rounded-xl bg-background shadow-sm"
             />
           </div>
           <Suspense fallback={<div className="h-9" />}>

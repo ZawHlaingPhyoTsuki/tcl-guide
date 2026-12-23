@@ -59,8 +59,8 @@ export function PlaceLocationMap({ place }: { place: Place }) {
             <MapMarker longitude={place.longitude} latitude={place.latitude}>
               <MarkerContent>
                 <span className="relative flex size-10 items-center justify-center">
-                  <span className="relative flex size-8 items-center justify-center rounded-full border-2 border-background bg-primary shadow-sm ring-4 ring-ring/20">
-                    <MapPin className="size-4 text-primary-foreground" aria-hidden />
+                  <span className="relative flex size-8 items-center justify-center rounded-full border-2 border-background bg-highlight text-highlight-foreground shadow-sm ring-4 ring-highlight/30">
+                    <MapPin className="size-4" aria-hidden />
                   </span>
                 </span>
               </MarkerContent>
@@ -78,7 +78,7 @@ export function PlaceLocationMap({ place }: { place: Place }) {
             aria-label={t.locationMap.openInMaps}
             className="group absolute inset-x-0 top-0 bottom-12 z-10 -outline-offset-2 focus-visible:outline-2"
           >
-            <span className="absolute top-3 right-3 inline-flex h-8 items-center gap-1.5 rounded-xl border bg-background/95 px-3 text-xs font-medium shadow-sm backdrop-blur transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+            <span className="absolute top-3 right-3 inline-flex h-8 items-center gap-1.5 rounded-xl border border-border bg-card px-3 text-xs font-semibold shadow-sm transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
               <ExternalLink className="size-4" aria-hidden />
               {t.locationMap.openInMaps}
             </span>

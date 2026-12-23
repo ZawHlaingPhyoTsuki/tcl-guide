@@ -67,14 +67,14 @@ export function PlaceMapPopup({
       onClose={onClose}
       closeOnClick={false}
       closeButton
-      className="w-64 max-w-[calc(100vw-3rem)] overflow-hidden rounded-2xl"
+      className="w-72 max-w-[calc(100vw-3rem)] overflow-hidden rounded-2xl border-border bg-card p-4 shadow-lg"
     >
       <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-3">
-        <div className="grid min-w-0 gap-1">
-          <span className="w-fit max-w-full truncate rounded-xl bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground">
+        <div className="grid min-w-0 gap-1.5">
+          <span className="w-fit max-w-full truncate rounded-md bg-secondary px-2 py-0.5 text-xs font-semibold text-secondary-foreground">
             {displayName(place.category.nameMy, place.category.nameEn, locale)}
           </span>
-          <p className="leading-snug font-medium wrap-break-word">{name}</p>
+          <p className="leading-snug font-semibold wrap-break-word">{name}</p>
           {meta ? (
             <p className="text-xs leading-relaxed wrap-break-word text-muted-foreground">{meta}</p>
           ) : null}
@@ -85,7 +85,10 @@ export function PlaceMapPopup({
           ) : null}
         </div>
         <div className="grid grid-cols-2 gap-2">
-          <Link href={`/places/${place.id}` as Route} className={buttonVariants({ size: "sm" })}>
+          <Link
+            href={`/places/${place.id}` as Route}
+            className={buttonVariants({ size: "sm", className: "h-9" })}
+          >
             {t.popup.viewPlace}
             <ArrowRight className="size-4" aria-hidden />
           </Link>
@@ -93,7 +96,7 @@ export function PlaceMapPopup({
             href={directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={buttonVariants({ variant: "outline", size: "sm" })}
+            className={buttonVariants({ variant: "outline", size: "sm", className: "h-9" })}
           >
             <Navigation className="size-4" aria-hidden />
             {t.detail.directions}

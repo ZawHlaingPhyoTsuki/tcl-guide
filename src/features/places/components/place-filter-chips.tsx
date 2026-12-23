@@ -1,6 +1,6 @@
 "use client";
 
-import { LayoutGrid, Store } from "lucide-react";
+import { LayoutGrid } from "lucide-react";
 
 import type { Category } from "@/features/categories/types/category";
 import { Button } from "@/components/ui/button";
@@ -34,7 +34,7 @@ export function PlaceFilterChips({
         variant={active == null ? "default" : "outline"}
         aria-pressed={active == null}
         onClick={() => setActive(null, "push")}
-        className="shrink-0"
+        className="h-9 shrink-0 px-3.5"
       >
         <LayoutGrid aria-hidden />
         {t.chips.all}
@@ -48,10 +48,8 @@ export function PlaceFilterChips({
             variant={isActive ? "default" : "outline"}
             aria-pressed={isActive}
             onClick={() => setActive(isActive ? null : category.slug, "push")}
-            className="shrink-0"
+            className="h-9 shrink-0 px-3.5"
           >
-            {/* TODO: per-category icon */}
-            <Store aria-hidden />
             {displayName(category.nameMy, category.nameEn, locale)}
           </Button>
         );
