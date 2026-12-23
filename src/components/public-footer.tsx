@@ -1,3 +1,4 @@
+import type { Route } from "next";
 import Link from "next/link";
 
 import { PublicBrandLink } from "@/components/public-brand-link";
@@ -22,8 +23,14 @@ export async function PublicFooter() {
           className="flex flex-wrap gap-x-5 gap-y-2 text-sm sm:flex-col sm:items-end"
           aria-label={t.nav.footer}
         >
+          <Link href="/" className={linkClass}>
+            {t.nav.places}
+          </Link>
           <Link href="/map" className={linkClass}>
             {t.nav.map}
+          </Link>
+          <Link href={"/delivery-services" as Route} className={linkClass}>
+            {t.nav.deliveryServices}
           </Link>
           <Link href="/about" className={linkClass}>
             {t.nav.about}

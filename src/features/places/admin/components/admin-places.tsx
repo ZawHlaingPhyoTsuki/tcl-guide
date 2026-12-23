@@ -53,7 +53,7 @@ import type { Category } from "@/features/categories/types/category";
 import type { Area } from "@/features/areas/types/area";
 
 import type { Place } from "../../types/place";
-import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { useDictionary, useLocale } from "@/i18n/dictionary-provider";
 import { displayName } from "@/i18n/display-name";
 
@@ -194,7 +194,6 @@ export function AdminPlaces({
                 onCancel={() => setEditing(null)}
               />
             ) : null}
-            <ScrollBar />
           </ScrollArea>
         </SheetContent>
       </Sheet>

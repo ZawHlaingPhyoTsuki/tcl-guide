@@ -7,6 +7,7 @@ const validForm = {
   nameEn: "",
   slug: "",
   descriptionMy: "",
+  descriptionEn: "",
   categoryId: "category-1",
   areaId: "",
   addressText: "",

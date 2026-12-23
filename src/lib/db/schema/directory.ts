@@ -4,6 +4,7 @@ import {
   doublePrecision,
   index,
   integer,
+  jsonb,
   pgTable,
   text,
   timestamp,
@@ -46,6 +47,7 @@ export const places = pgTable(
     nameMy: text("nameMy").notNull(),
     nameEn: text("nameEn"),
     descriptionMy: text("descriptionMy"),
+    descriptionEn: text("descriptionEn"),
     categoryId: text("categoryId")
       .notNull()
       .references(() => categories.id, { onDelete: "restrict", onUpdate: "cascade" }),
@@ -101,5 +103,40 @@ export const placeReports = pgTable(
     index("place_report_placeId_idx").on(table.placeId),
     index("place_report_status_idx").on(table.status),
     index("place_report_ipHash_createdAt_idx").on(table.ipHash, table.createdAt),
+  ],
+);
+
+export type DeliveryServiceOperatingHours = {
+  days: string;
+  open: string;
+  close: string;
+};
+
+export const deliveryServices = pgTable(
+  "delivery_service",
+  {
+    id: generatedId(),
+    name: text("name").notNull(),
+    slug: text("slug").notNull().unique(),
+    descriptionMy: text("descriptionMy"),
+    descriptionEn: text("descriptionEn"),
+    servicesMy: text("servicesMy").array().notNull().default([]),
+    servicesEn: text("servicesEn").array().notNull().default([]),
+    phoneNumbers: text("phoneNumbers").array(),
+    address: text("address"),
+    operatingHours: jsonb("operatingHours").$type<DeliveryServiceOperatingHours>(),
+    telegramUrl: text("telegramUrl"),
+    telegramChannelUrl: text("telegramChannelUrl"),
+    paymentInfoMy: text("paymentInfoMy"),
+    paymentInfoEn: text("paymentInfoEn"),
+    coverage: text("coverage"),
+    imageUrl: text("imageUrl"),
+    isActive: boolean("isActive").notNull().default(true),
+    createdAt: timestampColumn("createdAt").notNull().defaultNow(),
+    updatedAt: timestampColumn("updatedAt").notNull().defaultNow(),
+  },
+  (table) => [
+    index("delivery_service_isActive_idx").on(table.isActive),
+    index("delivery_service_slug_idx").on(table.slug),
   ],
 );

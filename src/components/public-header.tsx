@@ -1,3 +1,4 @@
+import type { Route } from "next";
 import Link from "next/link";
 import { Map as MapIcon } from "lucide-react";
 
@@ -20,6 +21,12 @@ export async function PublicHeader() {
         <PublicBrandLink label={t.brand} />
 
         <div className="ml-4 hidden items-center gap-1 sm:flex">
+          <Link href="/" className={navLinkClass}>
+            {t.nav.places}
+          </Link>
+          <Link href={"/delivery-services" as Route} className={navLinkClass}>
+            {t.nav.deliveryServices}
+          </Link>
           <Link href="/about" className={navLinkClass}>
             {t.nav.about}
           </Link>

@@ -14,6 +14,7 @@ export type PlaceMutation = {
   nameMy: string;
   nameEn?: string;
   descriptionMy?: string;
+  descriptionEn?: string;
   categoryId: string;
   areaId?: string;
   addressText?: string;
@@ -44,6 +45,7 @@ export type Place = {
   nameMy: string;
   nameEn: string | null;
   descriptionMy: string | null;
+  descriptionEn: string | null;
   categoryId: string;
   category: Category & { createdAt: Date; updatedAt: Date };
   areaId: string | null;

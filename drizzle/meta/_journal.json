@@ -15,6 +15,20 @@
       "when": 1797921321971,
       "tag": "0001_public-submissions",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798041167771,
+      "tag": "0002_delivery-services",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798047200000,
+      "tag": "0003_bilingual-fields",
+      "breakpoints": true
     }
   ]
 }

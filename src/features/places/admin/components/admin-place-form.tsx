@@ -148,6 +148,7 @@ export function AdminPlaceForm({
       nameEn: place?.nameEn ?? "",
       slug: place?.slug ?? "",
       descriptionMy: place?.descriptionMy ?? "",
+      descriptionEn: place?.descriptionEn ?? "",
       categoryId: place?.categoryId ?? categories[0]?.id ?? "",
       areaId: place?.areaId ?? "",
       addressText: place?.addressText ?? "",
@@ -188,6 +189,7 @@ export function AdminPlaceForm({
         nameEn: toOptional(value.nameEn),
         slug,
         descriptionMy: toOptional(value.descriptionMy),
+        descriptionEn: toOptional(value.descriptionEn),
         categoryId: value.categoryId,
         areaId: toOptional(value.areaId),
         addressText: toOptional(value.addressText),
@@ -396,9 +398,28 @@ export function AdminPlaceForm({
             const messages = errorMessages(field.state.meta.errors);
             return (
               <Field data-invalid={messages.length > 0}>
-                <FieldLabel htmlFor="descriptionMy">{t.adminForm.description}</FieldLabel>
+                <FieldLabel htmlFor="descriptionMy">{t.adminForm.descriptionMy}</FieldLabel>
                 <Textarea
                   id="descriptionMy"
+                  name={field.name}
+                  value={field.state.value}
+                  onBlur={field.handleBlur}
+                  onChange={(event) => field.handleChange(event.target.value)}
+                  aria-invalid={messages.length > 0}
+                />
+                <FieldError errors={messages.map((message) => ({ message }))} />
+              </Field>
+            );
+          }}
+        </form.Field>
+        <form.Field name="descriptionEn">
+          {(field) => {
+            const messages = errorMessages(field.state.meta.errors);
+            return (
+              <Field data-invalid={messages.length > 0}>
+                <FieldLabel htmlFor="descriptionEn">{t.adminForm.descriptionEn}</FieldLabel>
+                <Textarea
+                  id="descriptionEn"
                   name={field.name}
                   value={field.state.value}
                   onBlur={field.handleBlur}
