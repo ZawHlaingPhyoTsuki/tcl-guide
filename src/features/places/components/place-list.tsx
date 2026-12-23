@@ -35,8 +35,8 @@ export function PlaceListSkeleton() {
   return (
     <div className="grid gap-2" aria-busy="true" aria-label={t.list.loading}>
       {[0, 1, 2].map((index) => (
-        <div key={index} className="flex gap-3 rounded-lg border p-3">
-          <Skeleton className="size-20 shrink-0 rounded-md" />
+        <div key={index} className="flex gap-3 rounded-2xl border bg-card p-3">
+          <Skeleton className="size-20 shrink-0 rounded-xl" />
           <div className="grid flex-1 gap-2">
             <Skeleton className="h-4 w-2/3" />
             <Skeleton className="h-3 w-1/3" />

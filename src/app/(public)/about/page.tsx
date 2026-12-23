@@ -20,21 +20,21 @@ export default async function AboutPage() {
     <>
       <PageHeader title={t.about.title} />
 
-      <div className="mx-auto max-w-5xl px-4 py-10 sm:py-14">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
           <div className="max-w-2xl space-y-6">
-            <p className="text-lg leading-relaxed">{t.about.p1}</p>
-            <p className="leading-relaxed text-muted-foreground">{t.about.p2}</p>
+            <p className="text-xl leading-relaxed sm:text-2xl">{t.about.p1}</p>
+            <p className="text-base leading-relaxed text-muted-foreground">{t.about.p2}</p>
           </div>
 
-          <aside className="h-fit rounded-2xl border bg-muted/30 p-5">
-            <p className="text-sm font-medium">{t.landing.directoryTitle}</p>
+          <aside className="h-fit rounded-2xl border bg-card p-5">
+            <p className="text-sm font-semibold">{t.landing.directoryTitle}</p>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               {t.landing.metaDescription}
             </p>
             <Link
               href={"/map" as Route}
-              className={buttonVariants({ variant: "outline", size: "sm", className: "mt-4" })}
+              className={buttonVariants({ variant: "outline", className: "mt-4 h-9" })}
             >
               <MapPin aria-hidden />
               {t.landing.browseMap}
@@ -42,9 +42,12 @@ export default async function AboutPage() {
           </aside>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">{t.about.ctaPre}</p>
-          <Link href={"/contact" as Route} className={buttonVariants({ className: "sm:w-auto" })}>
+          <Link
+            href={"/contact" as Route}
+            className={buttonVariants({ className: "h-9 sm:w-auto" })}
+          >
             {t.about.ctaLink}
           </Link>
         </div>

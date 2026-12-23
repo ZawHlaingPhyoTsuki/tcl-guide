@@ -32,7 +32,7 @@ export function PlaceSearch({ className }: { className?: string }) {
   }
 
   return (
-    <InputGroup className={cn("bg-background", className)}>
+    <InputGroup className={cn("h-11 border-border bg-card", className)}>
       <InputGroupAddon align="inline-start">
         <Search aria-hidden />
       </InputGroupAddon>

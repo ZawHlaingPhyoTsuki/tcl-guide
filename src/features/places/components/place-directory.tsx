@@ -30,25 +30,25 @@ export function PlaceDirectory({
 
   return (
     <>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b pb-3">
+      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b-2 border-foreground/15 pb-4">
         <h2
           id="places-heading"
-          className="text-2xl leading-tight font-semibold tracking-tight sm:text-3xl"
+          className="text-3xl leading-tight font-bold tracking-tight sm:text-4xl"
         >
           {t.landing.directoryTitle}
         </h2>
-        <p className="text-sm text-muted-foreground tabular-nums" aria-live="polite">
+        <p className="text-sm font-medium text-muted-foreground tabular-nums" aria-live="polite">
           {t.landing.placeCount(filteredPlaces.length)}
         </p>
       </div>
 
       {/* Search and category filters stay together so neither can push past the viewport. */}
-      <div className="mt-4 grid min-w-0 gap-3 rounded-2xl border bg-card p-3">
-        <PlaceSearch className="h-10" />
+      <div className="mt-5 grid min-w-0 gap-3">
+        <PlaceSearch className="max-w-xl" />
         <PlaceFilterChips categories={categories} />
       </div>
 
-      <div className="mt-5">
+      <div className="mt-7">
         <PlaceGrid places={filteredPlaces} />
       </div>
     </>
