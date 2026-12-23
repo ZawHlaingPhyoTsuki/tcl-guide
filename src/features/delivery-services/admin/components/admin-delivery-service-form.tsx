@@ -22,6 +22,7 @@ import {
 import {
   deliveryServiceFormSchema,
   parseLines,
+  timeToInputValue,
   type DeliveryServiceFormValues,
 } from "../../delivery-services-schema";
 import { slugifyDeliveryServiceName } from "../../delivery-services-slug";
@@ -66,6 +67,12 @@ export function AdminDeliveryServiceForm({
     [],
   );
 
+  function clearPending() {
+    if (pendingRef.current) URL.revokeObjectURL(pendingRef.current.previewUrl);
+    pendingRef.current = null;
+    setPending(null);
+  }
+
   const form = useForm({
     defaultValues: {
       name: service?.name ?? "",
@@ -76,9 +83,11 @@ export function AdminDeliveryServiceForm({
       servicesEnText: service?.servicesEn.join("\n") ?? "",
       phoneNumbersText: service?.phoneNumbers?.join("\n") ?? "",
       address: service?.address ?? "",
-      operatingDays: service?.operatingHours?.days ?? "",
-      operatingOpen: service?.operatingHours?.open ?? "",
-      operatingClose: service?.operatingHours?.close ?? "",
+      operatingDays: service?.operatingHours?.days ?? (service ? "" : "Daily"),
+      operatingOpen: timeToInputValue(service?.operatingHours?.open ?? (service ? "" : "7:00 AM")),
+      operatingClose: timeToInputValue(
+        service?.operatingHours?.close ?? (service ? "" : "7:00 PM"),
+      ),
       telegramUrl: service?.telegramUrl ?? "",
       telegramChannelUrl: service?.telegramChannelUrl ?? "",
       paymentInfoMy: service?.paymentInfoMy ?? "",
@@ -90,26 +99,31 @@ export function AdminDeliveryServiceForm({
     onSubmit: async ({ value }) => {
       setError(null);
       setPhotoError(null);
-      setIsSaving(true);
 
       const slug = toOptional(value.slug)?.toLowerCase();
       const servicesMy = parseLines(value.servicesMyText);
       const servicesEn = parseLines(value.servicesEnText);
       if (servicesMy.length === 0 && servicesEn.length === 0) {
-        setError("Add at least one service.");
-        setIsSaving(false);
+        setError(t.adminDeliveryServiceForm.errorServicesRequired);
+        return;
+      }
+
+      const operatingDays = value.operatingDays.trim();
+      const operatingOpen = value.operatingOpen.trim();
+      const operatingClose = value.operatingClose.trim();
+      const hasAnyHours = operatingDays || operatingOpen || operatingClose;
+      const hasAllHours = operatingDays && operatingOpen && operatingClose;
+      if (hasAnyHours && !hasAllHours) {
+        setError(t.adminDeliveryServiceForm.errorHoursPartial);
         return;
       }
 
       const phoneNumbers = parseLines(value.phoneNumbersText);
-      const operatingHours =
-        value.operatingDays.trim() && value.operatingOpen.trim() && value.operatingClose.trim()
-          ? {
-              days: value.operatingDays.trim(),
-              open: value.operatingOpen.trim(),
-              close: value.operatingClose.trim(),
-            }
-          : undefined;
+      const operatingHours = hasAllHours
+        ? { days: operatingDays, open: operatingOpen, close: operatingClose }
+        : undefined;
+
+      setIsSaving(true);
 
       let uploadedUrl: string | undefined;
       try {
@@ -154,15 +168,15 @@ export function AdminDeliveryServiceForm({
           try {
             await removeDeliveryServiceUpload(removedImageUrl);
           } catch {
+            clearPending();
+            setImageUrl(saved.imageUrl);
+            setRemovedImageUrl(null);
             setError(t.adminDeliveryServiceForm.errorPhotosRemoved);
             return;
           }
         }
 
-        if (pendingRef.current) {
-          URL.revokeObjectURL(pendingRef.current.previewUrl);
-          setPending(null);
-        }
+        clearPending();
         setRemovedImageUrl(null);
         onSaved(saved);
       } catch (requestError) {
@@ -198,8 +212,7 @@ export function AdminDeliveryServiceForm({
 
   function clearImage() {
     if (pending) {
-      URL.revokeObjectURL(pending.previewUrl);
-      setPending(null);
+      clearPending();
       return;
     }
     if (imageUrl) {
@@ -349,22 +362,34 @@ export function AdminDeliveryServiceForm({
           </form.Field>
           <form.Field name="operatingOpen">
             {(field) => (
-              <FormTextField
-                id="delivery-open"
-                label={t.adminDeliveryServiceForm.operatingOpen}
-                field={field}
-                placeholder="7:00 AM"
-              />
+              <div className="grid gap-1.5">
+                <Label htmlFor="delivery-open">{t.adminDeliveryServiceForm.operatingOpen}</Label>
+                <Input
+                  id="delivery-open"
+                  type="time"
+                  step="60"
+                  value={field.state.value}
+                  onBlur={field.handleBlur}
+                  onChange={(event) => field.handleChange(event.target.value)}
+                  className="appearance-none bg-background [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
+                />
+              </div>
             )}
           </form.Field>
           <form.Field name="operatingClose">
             {(field) => (
-              <FormTextField
-                id="delivery-close"
-                label={t.adminDeliveryServiceForm.operatingClose}
-                field={field}
-                placeholder="7:00 PM"
-              />
+              <div className="grid gap-1.5">
+                <Label htmlFor="delivery-close">{t.adminDeliveryServiceForm.operatingClose}</Label>
+                <Input
+                  id="delivery-close"
+                  type="time"
+                  step="60"
+                  value={field.state.value}
+                  onBlur={field.handleBlur}
+                  onChange={(event) => field.handleChange(event.target.value)}
+                  className="appearance-none bg-background [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
+                />
+              </div>
             )}
           </form.Field>
         </div>

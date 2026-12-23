@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import { buildDeliveryServiceSlug, slugifyDeliveryServiceName } from "./delivery-services-slug";
-import { deliveryServiceInputSchema } from "./delivery-services-schema";
+import {
+  deliveryServiceInputSchema,
+  formatOperatingHours,
+  resolveDeliveryServiceServices,
+  timeToInputValue,
+} from "./delivery-services-schema";
 
 describe("slugifyDeliveryServiceName", () => {
   it("creates a url-safe slug", () => {
@@ -50,5 +55,42 @@ describe("deliveryServiceInputSchema", () => {
       servicesMy: [],
     });
     expect(result.success).toBe(false);
+  });
+});
+
+describe("time formatting", () => {
+  it("converts legacy AM/PM values to time input values", () => {
+    expect(timeToInputValue("7:00 AM")).toBe("07:00");
+    expect(timeToInputValue("7:00 PM")).toBe("19:00");
+    expect(timeToInputValue("12:30 AM")).toBe("00:30");
+    expect(timeToInputValue("12:30 PM")).toBe("12:30");
+    expect(timeToInputValue("19:00")).toBe("19:00");
+  });
+
+  it("formats 24-hour values for display and leaves legacy values unchanged", () => {
+    expect(formatOperatingHours({ days: "Daily", open: "07:00", close: "19:00" })).toBe(
+      "Daily, 7:00 AM – 7:00 PM",
+    );
+    expect(formatOperatingHours({ days: "Daily", open: "7:00 AM", close: "7:00 PM" })).toBe(
+      "Daily, 7:00 AM – 7:00 PM",
+    );
+  });
+});
+
+describe("resolveDeliveryServiceServices", () => {
+  const existing = { servicesMy: ["မြန်မာ"], servicesEn: ["English"] };
+
+  it("keeps the existing list when the patch omits it", () => {
+    expect(resolveDeliveryServiceServices(existing, { servicesEn: [] })).toEqual({
+      servicesMy: ["မြန်မာ"],
+      servicesEn: [],
+    });
+  });
+
+  it("returns empty lists when the patch clears both", () => {
+    expect(resolveDeliveryServiceServices(existing, { servicesMy: [], servicesEn: [] })).toEqual({
+      servicesMy: [],
+      servicesEn: [],
+    });
   });
 });

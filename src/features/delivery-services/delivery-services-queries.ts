@@ -1,24 +1,22 @@
 import "server-only";
 
-import { and, asc, eq, ilike } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { notFound } from "next/navigation";
 
 import { db } from "@/lib/db";
 import { deliveryServices } from "@/lib/db/schema";
 
-type DeliveryServiceFilters = { search?: string };
-
 const cacheOptions = { tags: ["delivery-services"], revalidate: 300 };
 
 const getCachedDeliveryServices = unstable_cache(
-  (filters: DeliveryServiceFilters | undefined) => listDeliveryServices(filters, true),
+  () => listDeliveryServices(true),
   ["delivery-services", "list"],
   cacheOptions,
 );
 
 const getCachedAdminDeliveryServices = unstable_cache(
-  () => listDeliveryServices(undefined, false),
+  () => listDeliveryServices(false),
   ["delivery-services", "admin-list"],
   cacheOptions,
 );
@@ -35,8 +33,8 @@ const getCachedDeliveryServiceBySlug = unstable_cache(
   cacheOptions,
 );
 
-export async function getDeliveryServices(filters?: DeliveryServiceFilters) {
-  return getCachedDeliveryServices(filters);
+export async function getDeliveryServices() {
+  return getCachedDeliveryServices();
 }
 
 export async function getAdminDeliveryServices() {
@@ -49,17 +47,10 @@ export async function getDeliveryServiceBySlug(slug: string) {
   return row;
 }
 
-async function listDeliveryServices(
-  filters: DeliveryServiceFilters | undefined,
-  activeOnly: boolean,
-) {
-  const conditions = [];
-  if (activeOnly) conditions.push(eq(deliveryServices.isActive, true));
-  if (filters?.search) conditions.push(ilike(deliveryServices.name, `%${filters.search}%`));
-
+async function listDeliveryServices(activeOnly: boolean) {
   return db
     .select()
     .from(deliveryServices)
-    .where(conditions.length ? and(...conditions) : undefined)
+    .where(activeOnly ? eq(deliveryServices.isActive, true) : undefined)
     .orderBy(asc(deliveryServices.name));
 }

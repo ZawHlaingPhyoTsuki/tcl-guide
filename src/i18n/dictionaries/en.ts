@@ -432,6 +432,8 @@ export const en = {
     errorSlugUsed: (slug: string) => `Slug "${slug}" is already used`,
     errorUpload: (name: string) => `Could not upload ${name}`,
     errorPhotosRemoved: "Provider saved, but the old image could not be removed.",
+    errorServicesRequired: "Add at least one service.",
+    errorHoursPartial: "Fill days, open and close, or clear all three.",
     name: "Name *",
     slug: "Slug",
     slugHint: "Used in the public URL. Leave blank to generate from the name.",

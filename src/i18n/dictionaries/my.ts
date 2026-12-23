@@ -427,6 +427,8 @@ export const my: Dictionary = {
     errorSlugUsed: (slug: string) => `Slug "${slug}" ကို သုံးပြီးသားဖြစ်သည်`,
     errorUpload: (name: string) => `${name} ကို တင်နိုင်ခြင်း မရှိ`,
     errorPhotosRemoved: "သိမ်းပြီးပါပြီ၊ ဒါပေမယ့် ပုံဟောင်းကို ဖျက်မရပါ။",
+    errorServicesRequired: "ဝန်ဆောင်မှု အနည်းဆုံး တစ်ခု ထည့်ပါ။",
+    errorHoursPartial: "ရက်၊ ဖွင့်ချိန်၊ ပိတ်ချိန် အားလုံးဖြည့်ပါ၊ ဒါမှမဟုတ် သုံးခုလုံးရှင်းပါ။",
     name: "နာမည် *",
     slug: "Slug",
     slugHint: "အများ URL မှာ သုံးမည်။ နာမည်ကနေ အလိုအလျောက် ထုတ်ပေးရန် ချန်ထားနိုင်သည်။",

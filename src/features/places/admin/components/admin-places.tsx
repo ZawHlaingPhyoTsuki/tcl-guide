@@ -36,13 +36,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
 import { MapPinIcon, SearchIcon } from "lucide-react";
 
@@ -165,22 +158,22 @@ export function AdminPlaces({
 
   return (
     <div className="grid gap-4">
-      <Sheet
+      <Dialog
         open={Boolean(editing)}
         onOpenChange={(open) => {
           if (!open) setEditing(null);
         }}
       >
-        <SheetContent side="right" className="sm:max-w-2xl">
-          <SheetHeader>
-            <SheetTitle>
+        <DialogContent className="max-h-[calc(100dvh-2rem)] gap-0 overflow-hidden p-0 sm:max-w-2xl">
+          <DialogHeader className="border-b px-6 py-4">
+            <DialogTitle>
               {editing
                 ? t.adminPlaces.editPlace(displayName(editing.nameMy, editing.nameEn, locale))
                 : ""}
-            </SheetTitle>
-            <SheetDescription>{t.adminPlaces.sheetDescription}</SheetDescription>
-          </SheetHeader>
-          <ScrollArea className="min-h-0 flex-1 px-4 pb-6">
+            </DialogTitle>
+            <DialogDescription>{t.adminPlaces.sheetDescription}</DialogDescription>
+          </DialogHeader>
+          <ScrollArea className="max-h-[calc(100dvh-10rem)] px-6 py-4">
             {editing ? (
               <AdminPlaceForm
                 key={editing.id}
@@ -195,8 +188,8 @@ export function AdminPlaces({
               />
             ) : null}
           </ScrollArea>
-        </SheetContent>
-      </Sheet>
+        </DialogContent>
+      </Dialog>
       <div className="grid gap-3">
         <div className="grid gap-1">
           <label htmlFor="place-search" className="text-sm font-medium">

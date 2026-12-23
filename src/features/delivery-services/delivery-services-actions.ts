@@ -15,6 +15,7 @@ import { buildDeliveryServiceSlug } from "./delivery-services-slug";
 import {
   deliveryServiceInputSchema,
   deliveryServiceUpdateSchema,
+  resolveDeliveryServiceServices,
   type DeliveryServiceInput,
 } from "./delivery-services-schema";
 
@@ -34,7 +35,13 @@ export async function createDeliveryService(input: DeliveryServiceInput) {
 export async function updateDeliveryService(id: string, input: Partial<DeliveryServiceInput>) {
   await requireAdmin();
   const data = deliveryServiceUpdateSchema.parse(input);
-  await findDeliveryService(id);
+  const existing = await findDeliveryService(id);
+  if (data.servicesMy !== undefined || data.servicesEn !== undefined) {
+    const next = resolveDeliveryServiceServices(existing, data);
+    if (next.servicesMy.length === 0 && next.servicesEn.length === 0) {
+      throw new Error("Add at least one service");
+    }
+  }
   if (data.slug) await assertSlugFree(data.slug, id);
 
   const [updated] = await db
@@ -89,6 +96,7 @@ export async function requestDeliveryServiceUpload(contentType: string) {
 
 export async function removeDeliveryServiceUpload(url: string) {
   await requireAdmin();
+  if (!keyFromUrl(url)) throw new Error("URL is not a managed upload");
   await deleteManagedImage(url);
   revalidateTag("delivery-services", { expire: 0 });
   return { deleted: true as const };

@@ -73,6 +73,16 @@ function hasAnyService(value: { servicesMy?: string[]; servicesEn?: string[] }) 
   return (value.servicesMy?.length ?? 0) > 0 || (value.servicesEn?.length ?? 0) > 0;
 }
 
+export function resolveDeliveryServiceServices(
+  existing: { servicesMy: string[]; servicesEn: string[] },
+  patch: { servicesMy?: string[]; servicesEn?: string[] },
+) {
+  return {
+    servicesMy: patch.servicesMy ?? existing.servicesMy,
+    servicesEn: patch.servicesEn ?? existing.servicesEn,
+  };
+}
+
 export const deliveryServiceInputSchema = z.object(inputFields).superRefine((value, ctx) => {
   if (!hasAnyService(value)) {
     ctx.addIssue({ code: "custom", message: "Add at least one service", path: ["servicesMy"] });
@@ -126,7 +136,25 @@ export function parseLines(value: string): string[] {
     .filter(Boolean);
 }
 
+export function timeToInputValue(value: string) {
+  const match = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(value.trim());
+  if (!match) return value.trim();
+  let hour = Number(match[1]) % 12;
+  if (match[3].toUpperCase() === "PM") hour += 12;
+  return `${hour.toString().padStart(2, "0")}:${match[2]}`;
+}
+
+function formatTime(value: string) {
+  const match = /^(\d{1,2}):(\d{2})(?::\d{2})?$/.exec(value.trim());
+  if (!match) return value;
+  const hour24 = Number(match[1]);
+  if (hour24 > 23) return value;
+  const period = hour24 >= 12 ? "PM" : "AM";
+  const hour12 = hour24 % 12 || 12;
+  return `${hour12}:${match[2]} ${period}`;
+}
+
 export function formatOperatingHours(hours: { days: string; open: string; close: string } | null) {
   if (!hours) return null;
-  return `${hours.days}, ${hours.open} – ${hours.close}`;
+  return `${hours.days}, ${formatTime(hours.open)} – ${formatTime(hours.close)}`;
 }
