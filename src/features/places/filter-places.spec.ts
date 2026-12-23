@@ -9,6 +9,7 @@ const base = {
   nameMy: "ရှမ်းခေါက်ဆွဲ",
   nameEn: "Shan Noodle",
   descriptionMy: null,
+  descriptionEn: null,
   categoryId: "c1",
   category: {
     id: "c1",

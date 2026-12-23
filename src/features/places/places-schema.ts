@@ -1,57 +1,37 @@
 import { z } from "zod";
 
+import { hyphenSlugSchema, httpsUrlSchema, optionalHyphenSlugSchema } from "@/lib/schemas";
+
 import { PLACE_TAGS } from "./places-constants";
 import { isAllowedGoogleMapsUrl } from "./maps-url";
-
-export const placeSlugSchema = z
-  .string()
-  .trim()
-  .toLowerCase()
-  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "lowercase letters, numbers and hyphens only");
 
 const telegramHandle = z
   .string()
   .trim()
+  .nullable()
   .optional()
-  .transform((value) => value?.replace(/^@+/, "").trim() || undefined);
-
-// One check, one error: new URL() already rejects scheme-less and malformed
-// input, so chaining .url() with a separate https refine would report the
-// same bad value twice.
-function isHttpsUrl(value: string): boolean {
-  try {
-    return new URL(value).protocol === "https:";
-  } catch {
-    return false;
-  }
-}
+  .transform((value) => {
+    if (value === null) return null;
+    return value?.replace(/^@+/, "").trim() || undefined;
+  });
 
 const placeInputFields = {
-  slug: placeSlugSchema.optional(),
+  slug: hyphenSlugSchema.optional(),
   nameMy: z.string().trim().min(1),
-  nameEn: z.string().trim().optional(),
-  descriptionMy: z.string().trim().optional(),
+  nameEn: z.string().trim().nullable().optional(),
+  descriptionMy: z.string().trim().nullable().optional(),
+  descriptionEn: z.string().trim().nullable().optional(),
   categoryId: z.string().min(1),
-  areaId: z.string().min(1).optional(),
-  addressText: z.string().trim().optional(),
-  phone: z.string().trim().optional(),
-  phoneSecondary: z.string().trim().optional(),
-  facebookUrl: z
-    .string()
-    .trim()
-    .optional()
-    .refine(
-      (value) => value === undefined || isHttpsUrl(value),
-      "Enter a valid Facebook URL starting with https://",
-    ),
-  tiktokUrl: z
-    .string()
-    .trim()
-    .optional()
-    .refine(
-      (value) => value === undefined || isHttpsUrl(value),
-      "Enter a valid TikTok URL starting with https://",
-    ),
+  areaId: z.string().min(1).nullable().optional(),
+  addressText: z.string().trim().nullable().optional(),
+  phone: z.string().trim().nullable().optional(),
+  phoneSecondary: z.string().trim().nullable().optional(),
+  facebookUrl: httpsUrlSchema("Enter a valid Facebook URL starting with https://")
+    .nullable()
+    .optional(),
+  tiktokUrl: httpsUrlSchema("Enter a valid TikTok URL starting with https://")
+    .nullable()
+    .optional(),
   googleMapsUrl: z
     .string()
     .trim()
@@ -62,7 +42,7 @@ const placeInputFields = {
       "Enter a valid Google Maps URL (https://...)",
     ),
   telegramHandle,
-  hoursText: z.string().trim().optional(),
+  hoursText: z.string().trim().nullable().optional(),
   priceMin: z.number().int().min(0).nullable().optional(),
   priceMax: z.number().int().min(0).nullable().optional(),
   tags: z.array(z.enum(PLACE_TAGS)).optional(),
@@ -113,13 +93,9 @@ export const placeFormSchema = z
   .object({
     nameMy: z.string().trim().min(1, "Enter a name in Myanmar"),
     nameEn: z.string(),
-    slug: z
-      .string()
-      .refine(
-        (value) => value.trim() === "" || placeSlugSchema.safeParse(value).success,
-        "Lowercase letters, numbers and hyphens only",
-      ),
+    slug: optionalHyphenSlugSchema,
     descriptionMy: z.string(),
+    descriptionEn: z.string(),
     categoryId: z.string().min(1, "Select a category"),
     areaId: z.string(),
     addressText: z.string(),

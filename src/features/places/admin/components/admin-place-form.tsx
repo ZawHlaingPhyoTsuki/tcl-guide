@@ -148,6 +148,7 @@ export function AdminPlaceForm({
       nameEn: place?.nameEn ?? "",
       slug: place?.slug ?? "",
       descriptionMy: place?.descriptionMy ?? "",
+      descriptionEn: place?.descriptionEn ?? "",
       categoryId: place?.categoryId ?? categories[0]?.id ?? "",
       areaId: place?.areaId ?? "",
       addressText: place?.addressText ?? "",
@@ -183,21 +184,23 @@ export function AdminPlaceForm({
         value.priceMax.trim() === "" ? (place ? null : undefined) : Number(value.priceMax);
       const latitudeText = value.latitude.trim();
       const longitudeText = value.longitude.trim();
+      const emptyToNull = (field: string) => toOptional(field) ?? (place ? null : undefined);
       const input: PlaceInput = {
         nameMy: value.nameMy.trim(),
-        nameEn: toOptional(value.nameEn),
+        nameEn: emptyToNull(value.nameEn),
         slug,
-        descriptionMy: toOptional(value.descriptionMy),
+        descriptionMy: emptyToNull(value.descriptionMy),
+        descriptionEn: emptyToNull(value.descriptionEn),
         categoryId: value.categoryId,
-        areaId: toOptional(value.areaId),
-        addressText: toOptional(value.addressText),
-        phone: toOptional(value.phone),
-        phoneSecondary: toOptional(value.phoneSecondary),
-        facebookUrl: toOptional(value.facebookUrl),
-        tiktokUrl: toOptional(value.tiktokUrl),
-        googleMapsUrl: toOptional(value.googleMapsUrl) ?? (place ? null : undefined),
-        telegramHandle: toOptional(value.telegramHandle),
-        hoursText: toOptional(value.hoursText),
+        areaId: emptyToNull(value.areaId),
+        addressText: emptyToNull(value.addressText),
+        phone: emptyToNull(value.phone),
+        phoneSecondary: emptyToNull(value.phoneSecondary),
+        facebookUrl: emptyToNull(value.facebookUrl),
+        tiktokUrl: emptyToNull(value.tiktokUrl),
+        googleMapsUrl: emptyToNull(value.googleMapsUrl),
+        telegramHandle: emptyToNull(value.telegramHandle),
+        hoursText: emptyToNull(value.hoursText),
         priceMin,
         priceMax,
         tags: value.tags,
@@ -396,9 +399,28 @@ export function AdminPlaceForm({
             const messages = errorMessages(field.state.meta.errors);
             return (
               <Field data-invalid={messages.length > 0}>
-                <FieldLabel htmlFor="descriptionMy">{t.adminForm.description}</FieldLabel>
+                <FieldLabel htmlFor="descriptionMy">{t.adminForm.descriptionMy}</FieldLabel>
                 <Textarea
                   id="descriptionMy"
+                  name={field.name}
+                  value={field.state.value}
+                  onBlur={field.handleBlur}
+                  onChange={(event) => field.handleChange(event.target.value)}
+                  aria-invalid={messages.length > 0}
+                />
+                <FieldError errors={messages.map((message) => ({ message }))} />
+              </Field>
+            );
+          }}
+        </form.Field>
+        <form.Field name="descriptionEn">
+          {(field) => {
+            const messages = errorMessages(field.state.meta.errors);
+            return (
+              <Field data-invalid={messages.length > 0}>
+                <FieldLabel htmlFor="descriptionEn">{t.adminForm.descriptionEn}</FieldLabel>
+                <Textarea
+                  id="descriptionEn"
                   name={field.name}
                   value={field.state.value}
                   onBlur={field.handleBlur}

@@ -4,14 +4,15 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { useDictionary } from "@/i18n/dictionary-provider";
 import type { Area } from "@/features/areas/types/area";
 import type { Category } from "@/features/categories/types/category";
@@ -30,29 +31,27 @@ export function AdminPlaceCreateButton({
   const [open, setOpen] = useState(false);
 
   return (
-    <>
-      <Button onClick={() => setOpen(true)}>{t.adminPlaces.addPlace}</Button>
-      <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent side="right" className="sm:max-w-2xl">
-          <SheetHeader>
-            <SheetTitle>{t.adminPlaces.addPlace}</SheetTitle>
-            <SheetDescription>{t.adminPlaces.sheetDescription}</SheetDescription>
-          </SheetHeader>
-          <ScrollArea className="min-h-0 flex-1 px-4 pb-6">
-            <AdminPlaceForm
-              categories={categories}
-              areas={areas}
-              place={null}
-              existingSlugs={[]}
-              onSaved={() => {
-                setOpen(false);
-                router.refresh();
-              }}
-              onCancel={() => setOpen(false)}
-            />
-          </ScrollArea>
-        </SheetContent>
-      </Sheet>
-    </>
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger render={<Button />}>{t.adminPlaces.addPlace}</DialogTrigger>
+      <DialogContent className="max-h-[calc(100dvh-2rem)] gap-0 overflow-hidden p-0 sm:max-w-2xl">
+        <DialogHeader className="border-b px-6 py-4">
+          <DialogTitle>{t.adminPlaces.addPlace}</DialogTitle>
+          <DialogDescription>{t.adminPlaces.sheetDescription}</DialogDescription>
+        </DialogHeader>
+        <ScrollArea className="max-h-[calc(100dvh-10rem)] px-6 py-4">
+          <AdminPlaceForm
+            categories={categories}
+            areas={areas}
+            place={null}
+            existingSlugs={[]}
+            onSaved={() => {
+              setOpen(false);
+              router.refresh();
+            }}
+            onCancel={() => setOpen(false)}
+          />
+        </ScrollArea>
+      </DialogContent>
+    </Dialog>
   );
 }

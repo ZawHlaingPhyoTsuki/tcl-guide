@@ -1,7 +1,7 @@
 "use server";
 
-import { createHash } from "node:crypto";
-import { and, eq, gte, sql } from "drizzle-orm";
+import { createHmac, randomUUID } from "node:crypto";
+import { eq, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 
@@ -14,10 +14,11 @@ import {
   createReportSchema,
   type CreatePublicSubmissionInput,
   type CreateReportInput,
+  type ReportKind,
+  type ReportReason,
 } from "./reports-schema";
 
 const REPORT_LIMIT = 5;
-const REPORT_WINDOW_MS = 60 * 60 * 1000;
 
 async function clientIpHash() {
   const headerStore = await headers();
@@ -25,24 +26,36 @@ async function clientIpHash() {
     headerStore.get("x-forwarded-for")?.split(",")[0]?.trim() ||
     headerStore.get("x-real-ip") ||
     "unknown";
-  // Store a hash, not the raw address.
-  return createHash("sha256")
-    .update(`${ip}:${process.env.BETTER_AUTH_SECRET ?? ""}`)
-    .digest("hex");
+  // Store a keyed hash, not the raw address.
+  const secret = process.env.RATE_LIMIT_SECRET ?? process.env.BETTER_AUTH_SECRET;
+  if (!secret) throw new Error("RATE_LIMIT_SECRET or BETTER_AUTH_SECRET is required");
+  return createHmac("sha256", secret).update(ip).digest("hex");
 }
 
-async function assertWithinRateLimit(ipHash: string) {
-  const [recent] = await db
-    .select({ count: sql<number>`count(*)::int` })
-    .from(placeReports)
-    .where(
-      and(
-        eq(placeReports.ipHash, ipHash),
-        gte(placeReports.createdAt, new Date(Date.now() - REPORT_WINDOW_MS)),
-      ),
-    );
-  // shortcut: fixed window per IP; move to a shared limiter (Upstash) if spam grows.
-  return recent.count < REPORT_LIMIT;
+// shortcut: fixed 1-hour window per IP; move to a shared limiter (Upstash) if spam grows.
+async function insertWithinRateLimit(values: {
+  kind: ReportKind;
+  placeId: string | null;
+  placeName: string | null;
+  reason: ReportReason | null;
+  details: string;
+  contact: string | null;
+  ipHash: string;
+}) {
+  const result = await db.execute(sql`
+    INSERT INTO ${placeReports} (
+      "id", "kind", "placeId", "placeName", "reason", "details", "contact", "status", "ipHash"
+    )
+    SELECT
+      ${randomUUID()}, ${values.kind}, ${values.placeId}, ${values.placeName}, ${values.reason}, ${values.details}, ${values.contact}, 'pending', ${values.ipHash}
+    WHERE (
+      SELECT count(*) FROM ${placeReports}
+      WHERE "ipHash" = ${values.ipHash}
+        AND "createdAt" > now() - interval '1 hour'
+    ) < ${REPORT_LIMIT}
+    RETURNING "id"
+  `);
+  return result.rows.length > 0;
 }
 
 export async function createPlaceReport(input: CreateReportInput) {
@@ -51,26 +64,25 @@ export async function createPlaceReport(input: CreateReportInput) {
   const data = createReportSchema.parse(input);
 
   const ipHash = await clientIpHash();
-  if (!(await assertWithinRateLimit(ipHash))) {
-    return { ok: false as const, error: "rate_limited" as const };
-  }
-
   const [place] = await db
     .select({ id: places.id })
     .from(places)
     .where(eq(places.id, data.placeId));
   if (!place) throw new Error("Place not found");
 
-  await db.insert(placeReports).values({
-    kind: "place_issue",
-    placeId: data.placeId,
-    placeName: data.placeName || null,
-    reason: data.reason,
-    details: data.details,
-    contact: data.contact || null,
-    status: "pending",
-    ipHash,
-  });
+  if (
+    !(await insertWithinRateLimit({
+      kind: "place_issue",
+      placeId: data.placeId,
+      placeName: data.placeName || null,
+      reason: data.reason,
+      details: data.details,
+      contact: data.contact || null,
+      ipHash,
+    }))
+  ) {
+    return { ok: false as const, error: "rate_limited" as const };
+  }
 
   revalidatePath("/dashboard/reports");
   return { ok: true as const };
@@ -82,20 +94,19 @@ export async function createPublicSubmission(input: CreatePublicSubmissionInput)
   const data = createPublicSubmissionSchema.parse(input);
 
   const ipHash = await clientIpHash();
-  if (!(await assertWithinRateLimit(ipHash))) {
+  if (
+    !(await insertWithinRateLimit({
+      kind: data.kind,
+      placeId: null,
+      placeName: data.placeName || null,
+      reason: null,
+      details: data.details,
+      contact: data.contact || null,
+      ipHash,
+    }))
+  ) {
     return { ok: false as const, error: "rate_limited" as const };
   }
-
-  await db.insert(placeReports).values({
-    kind: data.kind,
-    placeId: null,
-    placeName: data.placeName || null,
-    reason: null,
-    details: data.details,
-    contact: data.contact || null,
-    status: "pending",
-    ipHash,
-  });
 
   revalidatePath("/dashboard/reports");
   return { ok: true as const };

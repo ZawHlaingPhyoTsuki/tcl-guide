@@ -1,5 +1,6 @@
 "use client";
 
+import type { Route } from "next";
 import Link from "next/link";
 import { MenuIcon } from "lucide-react";
 
@@ -30,6 +31,10 @@ export function MobilePublicMenu() {
         <MenuIcon aria-hidden />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48 sm:hidden">
+        <DropdownMenuItem render={<Link href="/" />}>{t.nav.places}</DropdownMenuItem>
+        <DropdownMenuItem render={<Link href={"/delivery-services" as Route} />}>
+          {t.nav.deliveryServices}
+        </DropdownMenuItem>
         <DropdownMenuItem render={<Link href="/about" />}>{t.nav.about}</DropdownMenuItem>
         <DropdownMenuItem render={<Link href="/contact" />}>{t.nav.contact}</DropdownMenuItem>
       </DropdownMenuContent>

@@ -14,6 +14,13 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useDictionary } from "@/i18n/dictionary-provider";
 
@@ -106,18 +113,22 @@ export function ReportPlaceDialog({
           <form onSubmit={submit} className="grid gap-4">
             <div className="grid gap-2">
               <Label htmlFor="report-reason">{t.report.reason}</Label>
-              <select
-                id="report-reason"
+              <Select
+                items={REPORT_REASONS.map((r) => ({ value: r, label: t.report.reasons[r] }))}
                 value={reason}
-                onChange={(e) => setReason(e.target.value as ReportReason)}
-                className="border-input bg-background h-9 w-full rounded-md border px-3 text-sm"
+                onValueChange={(next) => setReason(next as ReportReason)}
               >
-                {REPORT_REASONS.map((r) => (
-                  <option key={r} value={r}>
-                    {t.report.reasons[r]}
-                  </option>
-                ))}
-              </select>
+                <SelectTrigger id="report-reason" className="w-full">
+                  <SelectValue placeholder={t.report.reasonPlaceholder} />
+                </SelectTrigger>
+                <SelectContent alignItemWithTrigger={false}>
+                  {REPORT_REASONS.map((r) => (
+                    <SelectItem key={r} value={r}>
+                      {t.report.reasons[r]}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
 
             <div className="grid gap-2">

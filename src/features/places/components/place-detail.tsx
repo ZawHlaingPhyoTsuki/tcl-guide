@@ -119,6 +119,7 @@ export async function PlaceDetail({
   const showDesktopVisitCard = directionsUrl !== null || Boolean(hasInfo);
   const name = displayName(place.nameMy, place.nameEn, locale);
   const secondaryName = displayName(place.nameEn, place.nameMy, locale);
+  const description = displayName(place.descriptionMy, place.descriptionEn, locale);
 
   return (
     <>
@@ -162,12 +163,10 @@ export async function PlaceDetail({
             </div>
           </header>
 
-          {place.descriptionMy ? (
+          {description ? (
             <section className="mt-6">
               <h2 className="sr-only">{t.detail.about}</h2>
-              <p className="max-w-prose text-base leading-7 whitespace-pre-line">
-                {place.descriptionMy}
-              </p>
+              <p className="max-w-prose text-base leading-7 whitespace-pre-line">{description}</p>
             </section>
           ) : null}
 

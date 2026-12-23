@@ -1,9 +1,9 @@
 import { z } from "zod";
 
-import { SLUG_MESSAGE, SLUG_PATTERN } from "@/lib/slug";
+import { slugSchema } from "@/lib/schemas";
 
 export const categoryInputSchema = z.object({
-  slug: z.string().trim().regex(SLUG_PATTERN, SLUG_MESSAGE),
+  slug: slugSchema,
   nameMy: z.string().trim().min(1),
   nameEn: z.string().trim().optional(),
 });
@@ -15,7 +15,7 @@ export type CategoryInput = z.infer<typeof categoryInputSchema>;
 export type CategoryUpdate = z.infer<typeof categoryUpdateSchema>;
 
 export const categoryFormSchema = z.object({
-  slug: z.string().trim().regex(SLUG_PATTERN, SLUG_MESSAGE),
+  slug: slugSchema,
   nameMy: z.string().trim().min(1, "Enter a name in Myanmar"),
   nameEn: z.string(),
 });

@@ -110,7 +110,7 @@ async function findPlace(id: string) {
   return { ...row.place, category: row.category, area: row.area };
 }
 
-async function assertRelations(categoryId?: string, areaId?: string) {
+async function assertRelations(categoryId?: string, areaId?: string | null) {
   if (categoryId) {
     const [category] = await db
       .select({ id: categories.id })
@@ -134,7 +134,7 @@ async function assertSlugFree(slug: string, exceptId?: string) {
   if (taken) throw new Error(`Slug "${slug}" is already used by another place`);
 }
 
-async function generateSlug(nameEn?: string) {
+async function generateSlug(nameEn?: string | null) {
   const rows = await db.select({ slug: places.slug }).from(places);
   return buildPlaceSlug({ nameEn, taken: new Set(rows.map(({ slug }) => slug)) });
 }
