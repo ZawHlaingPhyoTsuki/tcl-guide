@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { placeFormSchema, placeInputSchema } from "./places-schema";
+import { placeFormSchema, placeInputSchema, placeUpdateSchema } from "./places-schema";
 
 const validForm = {
   nameMy: "စမ်းသပ်",
@@ -50,6 +50,35 @@ describe("placeFormSchema coordinates", () => {
     expect(
       placeFormSchema.safeParse({ ...validForm, latitude: "20.4448", longitude: "181" }).success,
     ).toBe(false);
+  });
+
+  it("accepts null to clear optional fields on update", () => {
+    const cleared = placeUpdateSchema.parse({
+      nameEn: null,
+      descriptionMy: null,
+      descriptionEn: null,
+      areaId: null,
+      addressText: null,
+      phone: null,
+      phoneSecondary: null,
+      facebookUrl: null,
+      tiktokUrl: null,
+      telegramHandle: null,
+      hoursText: null,
+    });
+    expect(cleared).toEqual({
+      nameEn: null,
+      descriptionMy: null,
+      descriptionEn: null,
+      areaId: null,
+      addressText: null,
+      phone: null,
+      phoneSecondary: null,
+      facebookUrl: null,
+      tiktokUrl: null,
+      telegramHandle: null,
+      hoursText: null,
+    });
   });
 
   it("accepts https Google Maps URLs and rejects non-https ones", () => {

@@ -12,8 +12,12 @@ export const placeSlugSchema = z
 const telegramHandle = z
   .string()
   .trim()
+  .nullable()
   .optional()
-  .transform((value) => value?.replace(/^@+/, "").trim() || undefined);
+  .transform((value) => {
+    if (value === null) return null;
+    return value?.replace(/^@+/, "").trim() || undefined;
+  });
 
 // One check, one error: new URL() already rejects scheme-less and malformed
 // input, so chaining .url() with a separate https refine would report the
@@ -29,28 +33,30 @@ function isHttpsUrl(value: string): boolean {
 const placeInputFields = {
   slug: placeSlugSchema.optional(),
   nameMy: z.string().trim().min(1),
-  nameEn: z.string().trim().optional(),
-  descriptionMy: z.string().trim().optional(),
-  descriptionEn: z.string().trim().optional(),
+  nameEn: z.string().trim().nullable().optional(),
+  descriptionMy: z.string().trim().nullable().optional(),
+  descriptionEn: z.string().trim().nullable().optional(),
   categoryId: z.string().min(1),
-  areaId: z.string().min(1).optional(),
-  addressText: z.string().trim().optional(),
-  phone: z.string().trim().optional(),
-  phoneSecondary: z.string().trim().optional(),
+  areaId: z.string().min(1).nullable().optional(),
+  addressText: z.string().trim().nullable().optional(),
+  phone: z.string().trim().nullable().optional(),
+  phoneSecondary: z.string().trim().nullable().optional(),
   facebookUrl: z
     .string()
     .trim()
+    .nullable()
     .optional()
     .refine(
-      (value) => value === undefined || isHttpsUrl(value),
+      (value) => value === undefined || value === null || isHttpsUrl(value),
       "Enter a valid Facebook URL starting with https://",
     ),
   tiktokUrl: z
     .string()
     .trim()
+    .nullable()
     .optional()
     .refine(
-      (value) => value === undefined || isHttpsUrl(value),
+      (value) => value === undefined || value === null || isHttpsUrl(value),
       "Enter a valid TikTok URL starting with https://",
     ),
   googleMapsUrl: z
@@ -63,7 +69,7 @@ const placeInputFields = {
       "Enter a valid Google Maps URL (https://...)",
     ),
   telegramHandle,
-  hoursText: z.string().trim().optional(),
+  hoursText: z.string().trim().nullable().optional(),
   priceMin: z.number().int().min(0).nullable().optional(),
   priceMax: z.number().int().min(0).nullable().optional(),
   tags: z.array(z.enum(PLACE_TAGS)).optional(),
