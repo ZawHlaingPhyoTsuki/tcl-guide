@@ -1,18 +1,11 @@
 import { z } from "zod";
 
-export const deliveryServiceSlugSchema = z
-  .string()
-  .trim()
-  .toLowerCase()
-  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "lowercase letters, numbers and hyphens only");
-
-function isHttpsUrl(value: string): boolean {
-  try {
-    return new URL(value).protocol === "https:";
-  } catch {
-    return false;
-  }
-}
+import {
+  blankOrHttpsUrlSchema,
+  hyphenSlugSchema,
+  isHttpsUrl,
+  optionalHyphenSlugSchema,
+} from "@/lib/schemas";
 
 const trimmedText = z.string().trim();
 const clearableText = z
@@ -22,16 +15,17 @@ const clearableText = z
   .nullable()
   .transform((value) => (value === null ? null : value || undefined));
 
-const clearableHttpsUrl = z
-  .string()
-  .trim()
-  .optional()
-  .nullable()
-  .refine(
-    (value) => value === undefined || value === null || value === "" || isHttpsUrl(value),
-    "Enter a valid URL starting with https://",
-  )
-  .transform((value) => (value === null ? null : value ? value : undefined));
+const clearableHttpsUrl = (message = "Enter a valid URL starting with https://") =>
+  z
+    .string()
+    .trim()
+    .optional()
+    .nullable()
+    .refine(
+      (value) => value === undefined || value === null || value === "" || isHttpsUrl(value),
+      message,
+    )
+    .transform((value) => (value === null ? null : value ? value : undefined));
 
 const operatingHoursSchema = z
   .object({
@@ -43,7 +37,7 @@ const operatingHoursSchema = z
 
 const inputFields = {
   name: trimmedText.min(1),
-  slug: deliveryServiceSlugSchema.optional(),
+  slug: hyphenSlugSchema.optional(),
   descriptionMy: clearableText,
   descriptionEn: clearableText,
   servicesMy: z.array(trimmedText.min(1)).optional(),
@@ -51,21 +45,12 @@ const inputFields = {
   phoneNumbers: z.array(trimmedText.min(1)).optional().nullable(),
   address: clearableText,
   operatingHours: operatingHoursSchema.nullable().optional(),
-  telegramUrl: clearableHttpsUrl,
-  telegramChannelUrl: clearableHttpsUrl,
+  telegramUrl: clearableHttpsUrl(),
+  telegramChannelUrl: clearableHttpsUrl(),
   paymentInfoMy: clearableText,
   paymentInfoEn: clearableText,
   coverage: clearableText,
-  imageUrl: z
-    .string()
-    .trim()
-    .optional()
-    .nullable()
-    .refine(
-      (value) => value === undefined || value === null || value === "" || isHttpsUrl(value),
-      "Enter a valid image URL starting with https://",
-    )
-    .transform((value) => (value === null ? null : value ? value : undefined)),
+  imageUrl: clearableHttpsUrl("Enter a valid image URL starting with https://"),
   isActive: z.boolean().optional(),
 };
 
@@ -94,12 +79,7 @@ export type DeliveryServiceInput = z.infer<typeof deliveryServiceInputSchema>;
 
 export const deliveryServiceFormSchema = z.object({
   name: trimmedText.min(1, "Enter a provider name"),
-  slug: z
-    .string()
-    .refine(
-      (value) => value.trim() === "" || deliveryServiceSlugSchema.safeParse(value).success,
-      "Lowercase letters, numbers and hyphens only",
-    ),
+  slug: optionalHyphenSlugSchema,
   descriptionMy: z.string(),
   descriptionEn: z.string(),
   servicesMyText: z.string(),
@@ -109,18 +89,8 @@ export const deliveryServiceFormSchema = z.object({
   operatingDays: z.string(),
   operatingOpen: z.string(),
   operatingClose: z.string(),
-  telegramUrl: z
-    .string()
-    .refine(
-      (value) => value.trim() === "" || isHttpsUrl(value.trim()),
-      "Enter a valid URL starting with https://",
-    ),
-  telegramChannelUrl: z
-    .string()
-    .refine(
-      (value) => value.trim() === "" || isHttpsUrl(value.trim()),
-      "Enter a valid URL starting with https://",
-    ),
+  telegramUrl: blankOrHttpsUrlSchema("Enter a valid URL starting with https://"),
+  telegramChannelUrl: blankOrHttpsUrlSchema("Enter a valid URL starting with https://"),
   paymentInfoMy: z.string(),
   paymentInfoEn: z.string(),
   coverage: z.string(),

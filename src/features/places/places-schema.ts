@@ -1,13 +1,9 @@
 import { z } from "zod";
 
+import { hyphenSlugSchema, httpsUrlSchema, optionalHyphenSlugSchema } from "@/lib/schemas";
+
 import { PLACE_TAGS } from "./places-constants";
 import { isAllowedGoogleMapsUrl } from "./maps-url";
-
-export const placeSlugSchema = z
-  .string()
-  .trim()
-  .toLowerCase()
-  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "lowercase letters, numbers and hyphens only");
 
 const telegramHandle = z
   .string()
@@ -19,19 +15,8 @@ const telegramHandle = z
     return value?.replace(/^@+/, "").trim() || undefined;
   });
 
-// One check, one error: new URL() already rejects scheme-less and malformed
-// input, so chaining .url() with a separate https refine would report the
-// same bad value twice.
-function isHttpsUrl(value: string): boolean {
-  try {
-    return new URL(value).protocol === "https:";
-  } catch {
-    return false;
-  }
-}
-
 const placeInputFields = {
-  slug: placeSlugSchema.optional(),
+  slug: hyphenSlugSchema.optional(),
   nameMy: z.string().trim().min(1),
   nameEn: z.string().trim().nullable().optional(),
   descriptionMy: z.string().trim().nullable().optional(),
@@ -41,24 +26,12 @@ const placeInputFields = {
   addressText: z.string().trim().nullable().optional(),
   phone: z.string().trim().nullable().optional(),
   phoneSecondary: z.string().trim().nullable().optional(),
-  facebookUrl: z
-    .string()
-    .trim()
+  facebookUrl: httpsUrlSchema("Enter a valid Facebook URL starting with https://")
     .nullable()
-    .optional()
-    .refine(
-      (value) => value === undefined || value === null || isHttpsUrl(value),
-      "Enter a valid Facebook URL starting with https://",
-    ),
-  tiktokUrl: z
-    .string()
-    .trim()
+    .optional(),
+  tiktokUrl: httpsUrlSchema("Enter a valid TikTok URL starting with https://")
     .nullable()
-    .optional()
-    .refine(
-      (value) => value === undefined || value === null || isHttpsUrl(value),
-      "Enter a valid TikTok URL starting with https://",
-    ),
+    .optional(),
   googleMapsUrl: z
     .string()
     .trim()
@@ -120,12 +93,7 @@ export const placeFormSchema = z
   .object({
     nameMy: z.string().trim().min(1, "Enter a name in Myanmar"),
     nameEn: z.string(),
-    slug: z
-      .string()
-      .refine(
-        (value) => value.trim() === "" || placeSlugSchema.safeParse(value).success,
-        "Lowercase letters, numbers and hyphens only",
-      ),
+    slug: optionalHyphenSlugSchema,
     descriptionMy: z.string(),
     descriptionEn: z.string(),
     categoryId: z.string().min(1, "Select a category"),
