@@ -2,6 +2,7 @@ import { Suspense } from "react";
 
 import { AdminAreas, AdminAreasSkeleton } from "@/features/areas/admin/components/admin-areas";
 import { AdminAreaCreateButton } from "@/features/areas/admin/components/admin-area-create-button";
+import { AdminAreaImportDialog } from "@/features/areas/admin/components/admin-area-import-dialog";
 import { getAdminAreas } from "@/features/areas/areas-queries";
 import { getDictionary } from "@/i18n/get-dictionary";
 
@@ -21,7 +22,10 @@ export default async function AdminAreasPage() {
             <h2 className="text-2xl font-semibold tracking-tight">{t.adminAreas.title}</h2>
             <p className="text-sm text-muted-foreground">{t.adminAreas.subtitle}</p>
           </div>
-          <AdminAreaCreateButton />
+          <div className="flex flex-wrap gap-2">
+            <AdminAreaImportDialog />
+            <AdminAreaCreateButton />
+          </div>
         </div>
         <Suspense fallback={<AdminAreasSkeleton />}>
           <AdminAreasContent />

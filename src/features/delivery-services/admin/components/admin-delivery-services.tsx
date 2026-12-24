@@ -35,7 +35,6 @@ import { useDictionary, useLocale } from "@/i18n/dictionary-provider";
 
 import { deleteDeliveryService, updateDeliveryService } from "../../delivery-services-actions";
 import type { DeliveryService } from "../../types/delivery-service";
-import { AdminDeliveryServiceCreateButton } from "./admin-delivery-service-create-button";
 import { AdminDeliveryServiceForm } from "./admin-delivery-service-form";
 
 export function AdminDeliveryServices({ initialServices }: { initialServices: DeliveryService[] }) {
@@ -95,12 +94,9 @@ export function AdminDeliveryServices({ initialServices }: { initialServices: De
 
   return (
     <div className="grid gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-muted-foreground tabular-nums">
-          {t.adminDeliveryServices.count(services.length)}
-        </p>
-        <AdminDeliveryServiceCreateButton onSaved={saved} />
-      </div>
+      <p className="text-xs text-muted-foreground tabular-nums">
+        {t.adminDeliveryServices.count(services.length)}
+      </p>
 
       <Dialog open={Boolean(editing)} onOpenChange={(open) => !open && setEditing(null)}>
         <DialogContent className="max-h-[calc(100dvh-2rem)] gap-0 overflow-hidden p-0 sm:max-w-2xl">

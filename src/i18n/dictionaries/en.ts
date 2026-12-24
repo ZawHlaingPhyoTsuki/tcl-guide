@@ -312,10 +312,19 @@ export const en = {
     loading: "Loading places",
   },
   adminImport: {
-    button: "Import places",
+    button: "Import JSON",
     title: "Import places",
     description:
       "Upload a JSON file of places. Records are validated, checked for duplicates, and imported as hidden until you review and publish them.",
+    titleCategories: "Import categories",
+    descriptionCategories:
+      "Paste or upload a JSON array of categories. Valid rows are imported; duplicates and invalid rows are skipped.",
+    titleAreas: "Import areas",
+    descriptionAreas:
+      "Paste or upload a JSON array of areas. Valid rows are imported; duplicates and invalid rows are skipped.",
+    titleDeliveryServices: "Import delivery services",
+    descriptionDeliveryServices:
+      "Paste or upload a JSON array of delivery services. Valid rows are imported as hidden until you review and publish them.",
     templateLabel: "JSON template",
     templateHint: "Copy this, fill it in (or send to ChatGPT), then save as a .json file.",
     copyTemplate: "Copy template",
