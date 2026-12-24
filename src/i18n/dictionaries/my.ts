@@ -324,8 +324,6 @@ export const my: Dictionary = {
     orUploadFile: "သို့မဟုတ်",
     chooseFile: ".json ဖိုင် တင်ရန်",
     pastedJson: "ကူးထည့်ထားတဲ့ JSON",
-    fileLabel: "JSON ဖိုင်",
-    fileHint: "ဆိုင် object များပါ array။ ရှိပြီးသား မှတ်တမ်းများနဲ့ ကိုက်ညီရန် categorySlug/areaSlug သုံးပါ။",
     checking: "ဖိုင် စစ်ဆေးနေသည်...",
     invalidJson: "ဖိုင်က JSON မှန်ကန်မှု မရှိပါ။",
     previewFailed: "ဒီဖိုင်ကို စစ်ဆေးနိုင်ခြင်း မရှိပါ။",

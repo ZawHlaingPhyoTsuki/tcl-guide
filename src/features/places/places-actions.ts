@@ -276,6 +276,7 @@ export async function commitPlaceImport(
   let failed = 0;
   const errors: string[] = [];
 
+  // shortcut: duplicate check is heuristic and inserts are per-row (no transaction); concurrent imports can create hidden duplicates, add a DB constraint if this becomes frequent.
   for (const row of rows) {
     if (row.status !== "valid" || !row.input) continue;
     try {

@@ -108,9 +108,13 @@ export function AdminPlaceImportDialog() {
       setRawRows(null);
       return;
     }
-    const text = await file.text();
-    setJsonText(text);
-    await loadPreview(text, file.name);
+    try {
+      const text = await file.text();
+      setJsonText(text);
+      await loadPreview(text, file.name);
+    } catch {
+      setState({ status: "error", message: t.adminImport.previewFailed });
+    }
   }
 
   async function handlePastePreview() {
@@ -159,9 +163,13 @@ export function AdminPlaceImportDialog() {
                   size="sm"
                   variant="outline"
                   onClick={async () => {
-                    await navigator.clipboard.writeText(IMPORT_TEMPLATE);
-                    setCopied(true);
-                    setTimeout(() => setCopied(false), 1500);
+                    try {
+                      await navigator.clipboard.writeText(IMPORT_TEMPLATE);
+                      setCopied(true);
+                      setTimeout(() => setCopied(false), 1500);
+                    } catch {
+                      // Clipboard can be blocked; template remains visible for manual copy.
+                    }
                   }}
                 >
                   {copied ? t.adminImport.copied : t.adminImport.copyTemplate}

@@ -326,8 +326,6 @@ export const en = {
     orUploadFile: "or",
     chooseFile: "upload a .json file",
     pastedJson: "Pasted JSON",
-    fileLabel: "JSON file",
-    fileHint: "Array of place objects. Use categorySlug/areaSlug to match existing records.",
     checking: "Checking file...",
     invalidJson: "File is not valid JSON.",
     previewFailed: "Could not check this file.",
