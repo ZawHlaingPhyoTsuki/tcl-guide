@@ -311,6 +311,59 @@ export const en = {
     deleteConfirm: "Delete place",
     loading: "Loading places",
   },
+  adminImport: {
+    button: "Import JSON",
+    title: "Import places",
+    description:
+      "Upload a JSON file of places. Records are validated, checked for duplicates, and imported as hidden until you review and publish them.",
+    titleCategories: "Import categories",
+    descriptionCategories:
+      "Paste or upload a JSON array of categories. Valid rows are imported; duplicates and invalid rows are skipped.",
+    titleAreas: "Import areas",
+    descriptionAreas:
+      "Paste or upload a JSON array of areas. Valid rows are imported; duplicates and invalid rows are skipped.",
+    titleDeliveryServices: "Import delivery services",
+    descriptionDeliveryServices:
+      "Paste or upload a JSON array of delivery services. Valid rows are imported as hidden until you review and publish them.",
+    templateLabel: "JSON template",
+    templateHint: "Copy this, fill it in (or send to ChatGPT), then save as a .json file.",
+    copyTemplate: "Copy template",
+    copied: "Copied",
+    pasteLabel: "Paste JSON",
+    pastePlaceholder: '[{"nameMy":"...", "categorySlug":"cafe", "areaSlug":"downtown"}]',
+    checkJson: "Check JSON",
+    orUploadFile: "or",
+    chooseFile: "upload a .json file",
+    pastedJson: "Pasted JSON",
+    checking: "Checking file...",
+    invalidJson: "File is not valid JSON.",
+    previewFailed: "Could not check this file.",
+    total: (count: number) => `Total: ${count}`,
+    valid: (count: number) => `Valid: ${count}`,
+    duplicate: (count: number) => `Duplicates: ${count}`,
+    invalid: (count: number) => `Invalid: ${count}`,
+    colRow: "#",
+    colName: "Name",
+    colCategory: "Category",
+    colArea: "Area",
+    colPhone: "Phone",
+    colStatus: "Status",
+    statusValid: "Valid",
+    statusDuplicate: "Duplicate",
+    statusInvalid: "Invalid",
+    resultTitle: "Import summary",
+    resultSummary: (r: {
+      imported: number;
+      duplicates: number;
+      invalid: number;
+      failed: number;
+      total: number;
+    }) =>
+      `${r.imported} imported, ${r.duplicates} duplicates skipped, ${r.invalid} invalid skipped, ${r.failed} failed (${r.total} total).`,
+    importValid: (count: number) => `Import ${count} valid place${count === 1 ? "" : "s"}`,
+    importing: "Importing...",
+    clear: "Clear",
+  },
   locationPicker: {
     latitude: "Latitude",
     longitude: "Longitude",

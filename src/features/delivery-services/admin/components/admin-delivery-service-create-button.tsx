@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Plus } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -15,15 +16,11 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useDictionary } from "@/i18n/dictionary-provider";
 
-import type { DeliveryService } from "../../types/delivery-service";
 import { AdminDeliveryServiceForm } from "./admin-delivery-service-form";
 
-export function AdminDeliveryServiceCreateButton({
-  onSaved,
-}: {
-  onSaved: (service: DeliveryService) => void;
-}) {
+export function AdminDeliveryServiceCreateButton() {
   const t = useDictionary();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
 
   return (
@@ -40,9 +37,9 @@ export function AdminDeliveryServiceCreateButton({
         <ScrollArea className="max-h-[calc(100dvh-10rem)] px-6 py-4">
           <AdminDeliveryServiceForm
             service={null}
-            onSaved={(service) => {
-              onSaved(service);
+            onSaved={() => {
               setOpen(false);
+              router.refresh();
             }}
             onCancel={() => setOpen(false)}
           />

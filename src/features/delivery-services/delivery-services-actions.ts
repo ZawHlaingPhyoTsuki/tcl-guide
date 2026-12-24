@@ -18,6 +18,11 @@ import {
   resolveDeliveryServiceServices,
   type DeliveryServiceInput,
 } from "./delivery-services-schema";
+import {
+  parseDeliveryServiceImportRows,
+  previewDeliveryServiceImportRows,
+  type DeliveryServiceImportRow,
+} from "./delivery-services-import";
 
 export async function createDeliveryService(input: DeliveryServiceInput) {
   await requireAdmin();
@@ -167,4 +172,88 @@ function revalidateDeliveryServicePages() {
   revalidatePath("/delivery-services/[slug]", "page");
   revalidatePath("/dashboard/delivery-services");
   revalidatePath("/sitemap.xml");
+}
+
+export type DeliveryServiceImportPreview = {
+  rows: DeliveryServiceImportRow[];
+  summary: { total: number; valid: number; duplicate: number; invalid: number };
+};
+
+export async function previewDeliveryServiceImport(
+  raw: unknown,
+): Promise<DeliveryServiceImportPreview | { error: string }> {
+  await requireAdmin();
+  const parsed = parseDeliveryServiceImportRows(raw);
+  if ("error" in parsed) return parsed;
+  const existing = await db
+    .select({ slug: deliveryServices.slug, name: deliveryServices.name })
+    .from(deliveryServices);
+  const rows = previewDeliveryServiceImportRows(parsed, existing);
+  return { rows, summary: summarizeDelivery(rows) };
+}
+
+export type DeliveryServiceImportResult = {
+  imported: number;
+  duplicates: number;
+  invalid: number;
+  failed: number;
+  total: number;
+  errors: string[];
+};
+
+export async function commitDeliveryServiceImport(
+  raw: unknown,
+): Promise<DeliveryServiceImportResult | { error: string }> {
+  await requireAdmin();
+  const parsed = parseDeliveryServiceImportRows(raw);
+  if ("error" in parsed) return parsed;
+  const existing = await db
+    .select({ slug: deliveryServices.slug, name: deliveryServices.name })
+    .from(deliveryServices);
+  const rows = previewDeliveryServiceImportRows(parsed, existing);
+  const taken = new Set(existing.map((item) => item.slug));
+  let imported = 0;
+  let failed = 0;
+  const errors: string[] = [];
+
+  // shortcut: per-row inserts, no transaction; concurrent admin imports may race on slug uniqueness and fail that row.
+  for (const row of rows) {
+    if (row.status !== "valid" || !row.input) continue;
+    try {
+      const slug = row.input.slug ?? buildDeliveryServiceSlug({ name: row.input.name, taken });
+      if (taken.has(slug)) {
+        failed += 1;
+        errors.push(`Row ${row.index + 1} (${row.name}): slug "${slug}" is already used`);
+        continue;
+      }
+      await db.insert(deliveryServices).values({ ...row.input, slug, isActive: false });
+      taken.add(slug);
+      imported += 1;
+    } catch (error) {
+      failed += 1;
+      errors.push(
+        `Row ${row.index + 1} (${row.name}): ${error instanceof Error ? error.message : "Could not import"}`,
+      );
+    }
+  }
+
+  if (imported > 0) revalidateDeliveryServicePages();
+  const summary = summarizeDelivery(rows);
+  return {
+    imported,
+    duplicates: summary.duplicate,
+    invalid: summary.invalid,
+    failed,
+    total: summary.total,
+    errors,
+  };
+}
+
+function summarizeDelivery(rows: DeliveryServiceImportRow[]) {
+  return {
+    total: rows.length,
+    valid: rows.filter((row) => row.status === "valid").length,
+    duplicate: rows.filter((row) => row.status === "duplicate").length,
+    invalid: rows.filter((row) => row.status === "invalid").length,
+  };
 }

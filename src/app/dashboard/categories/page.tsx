@@ -5,6 +5,7 @@ import {
   AdminCategoriesSkeleton,
 } from "@/features/categories/admin/components/admin-categories";
 import { AdminCategoryCreateButton } from "@/features/categories/admin/components/admin-category-create-button";
+import { AdminCategoryImportDialog } from "@/features/categories/admin/components/admin-category-import-dialog";
 import { getAdminCategories } from "@/features/categories/categories-queries";
 import { getDictionary } from "@/i18n/get-dictionary";
 
@@ -24,7 +25,10 @@ export default async function AdminCategoriesPage() {
             <h2 className="text-2xl font-semibold tracking-tight">{t.adminCategories.title}</h2>
             <p className="text-sm text-muted-foreground">{t.adminCategories.subtitle}</p>
           </div>
-          <AdminCategoryCreateButton />
+          <div className="flex flex-wrap gap-2">
+            <AdminCategoryImportDialog />
+            <AdminCategoryCreateButton />
+          </div>
         </div>
         <Suspense fallback={<AdminCategoriesSkeleton />}>
           <AdminCategoriesContent />

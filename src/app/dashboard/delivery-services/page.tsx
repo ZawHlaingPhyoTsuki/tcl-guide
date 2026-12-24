@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 
+import { AdminDeliveryServiceCreateButton } from "@/features/delivery-services/admin/components/admin-delivery-service-create-button";
+import { AdminDeliveryServiceImportDialog } from "@/features/delivery-services/admin/components/admin-delivery-service-import-dialog";
 import {
   AdminDeliveryServices,
   AdminDeliveryServicesSkeleton,
@@ -24,6 +26,10 @@ export default async function AdminDeliveryServicesPage() {
               {t.adminDeliveryServices.title}
             </h2>
             <p className="text-sm text-muted-foreground">{t.adminDeliveryServices.subtitle}</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <AdminDeliveryServiceImportDialog />
+            <AdminDeliveryServiceCreateButton />
           </div>
         </div>
         <Suspense fallback={<AdminDeliveryServicesSkeleton />}>

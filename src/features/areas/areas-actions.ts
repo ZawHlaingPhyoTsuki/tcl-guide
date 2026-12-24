@@ -14,6 +14,7 @@ import {
   type AreaInput,
   type AreaUpdate,
 } from "./areas-schema";
+import { parseAreaImportRows, previewAreaImportRows, type AreaImportRow } from "./areas-import";
 
 export async function createArea(input: AreaInput) {
   await requireAdmin();
@@ -105,4 +106,93 @@ function revalidateAreaPages() {
   revalidatePath("/map");
   revalidatePath("/dashboard/areas");
   revalidatePath("/dashboard/places");
+}
+
+export type AreaImportPreview = {
+  rows: AreaImportRow[];
+  summary: { total: number; valid: number; duplicate: number; invalid: number };
+};
+
+export async function previewAreaImport(
+  raw: unknown,
+): Promise<AreaImportPreview | { error: string }> {
+  await requireAdmin();
+  const parsed = parseAreaImportRows(raw);
+  if ("error" in parsed) return parsed;
+  const existing = await db.select({ slug: areas.slug }).from(areas);
+  const rows = previewAreaImportRows(parsed, existing);
+  return { rows, summary: summarizeAreas(rows) };
+}
+
+export type AreaImportResult = {
+  imported: number;
+  duplicates: number;
+  invalid: number;
+  failed: number;
+  total: number;
+  errors: string[];
+};
+
+export async function commitAreaImport(
+  raw: unknown,
+): Promise<AreaImportResult | { error: string }> {
+  await requireAdmin();
+  const parsed = parseAreaImportRows(raw);
+  if ("error" in parsed) return parsed;
+  const existing = await db.select({ slug: areas.slug, sortOrder: areas.sortOrder }).from(areas);
+  const rows = previewAreaImportRows(parsed, existing);
+  const taken = new Set(existing.map((item) => item.slug));
+  let nextSort = (existing.reduce((m, a) => Math.max(m, a.sortOrder ?? 0), 0) ?? 0) + 1;
+  let imported = 0;
+  let failed = 0;
+  const errors: string[] = [];
+
+  // shortcut: per-row inserts, no transaction; concurrent admin imports may race on slug uniqueness and fail that row.
+  for (const row of rows) {
+    if (row.status !== "valid" || !row.input) continue;
+    if (taken.has(row.input.slug)) {
+      failed += 1;
+      errors.push(`Row ${row.index + 1} (${row.nameMy}): slug "${row.input.slug}" is already used`);
+      continue;
+    }
+    try {
+      const sortOrder = row.input.sortOrder ?? nextSort++;
+      const [created] = await db
+        .insert(areas)
+        .values({ ...row.input, sortOrder })
+        .returning({ id: areas.id });
+      if (!created) {
+        failed += 1;
+        errors.push(`Row ${row.index + 1} (${row.nameMy}): could not import`);
+        continue;
+      }
+      taken.add(row.input.slug);
+      imported += 1;
+    } catch (error) {
+      failed += 1;
+      errors.push(
+        `Row ${row.index + 1} (${row.nameMy}): ${error instanceof Error ? error.message : "Could not import"}`,
+      );
+    }
+  }
+
+  if (imported > 0) revalidateAreaPages();
+  const summary = summarizeAreas(rows);
+  return {
+    imported,
+    duplicates: summary.duplicate,
+    invalid: summary.invalid,
+    failed,
+    total: summary.total,
+    errors,
+  };
+}
+
+function summarizeAreas(rows: AreaImportRow[]) {
+  return {
+    total: rows.length,
+    valid: rows.filter((row) => row.status === "valid").length,
+    duplicate: rows.filter((row) => row.status === "duplicate").length,
+    invalid: rows.filter((row) => row.status === "invalid").length,
+  };
 }

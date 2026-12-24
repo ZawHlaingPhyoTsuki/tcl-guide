@@ -15,7 +15,7 @@ Neon S3-compatible object storage.
 
 ## Setup
 
-Requirements: Node.js 24 and pnpm 12.8.1.
+Requirements: Node.js 24 and pnpm 12.30.1.
 
 ```bash
 pnpm install

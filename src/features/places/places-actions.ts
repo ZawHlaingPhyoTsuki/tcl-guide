@@ -13,6 +13,11 @@ import { areas, categories, places } from "@/lib/db/schema";
 
 import { buildPlaceSlug } from "./places-slug";
 import { placeInputSchema, placeUpdateSchema, type PlaceInput } from "./places-schema";
+import {
+  parseImportRows,
+  previewPlaceImportRows,
+  type PlaceImportPreviewRow,
+} from "./places-import";
 
 export async function createPlace(input: PlaceInput) {
   await requireAdmin();
@@ -188,4 +193,127 @@ function revalidatePlacePages() {
   revalidatePath("/dashboard");
   revalidatePath("/dashboard/places");
   revalidatePath("/places/[id]", "page");
+}
+
+export type PlaceImportPreview = {
+  rows: PlaceImportPreviewRow[];
+  summary: { total: number; valid: number; duplicate: number; invalid: number };
+};
+
+export async function previewPlaceImport(
+  raw: unknown,
+): Promise<PlaceImportPreview | { error: string }> {
+  await requireAdmin();
+  const parsed = parseImportRows(raw);
+  if ("error" in parsed) return parsed;
+
+  const [categoryRows, areaRows, existing] = await Promise.all([
+    db
+      .select({
+        id: categories.id,
+        slug: categories.slug,
+        nameMy: categories.nameMy,
+        nameEn: categories.nameEn,
+      })
+      .from(categories),
+    db
+      .select({ id: areas.id, slug: areas.slug, nameMy: areas.nameMy, nameEn: areas.nameEn })
+      .from(areas),
+    db
+      .select({ id: places.id, slug: places.slug, nameMy: places.nameMy, areaId: places.areaId })
+      .from(places),
+  ]);
+
+  const rows = previewPlaceImportRows(parsed, {
+    categories: categoryRows,
+    areas: areaRows,
+    existingPlaces: existing,
+  });
+  return { rows, summary: summarizeImport(rows) };
+}
+
+export type PlaceImportResult = {
+  imported: number;
+  duplicates: number;
+  invalid: number;
+  failed: number;
+  total: number;
+  errors: string[];
+};
+
+export async function commitPlaceImport(
+  raw: unknown,
+): Promise<PlaceImportResult | { error: string }> {
+  await requireAdmin();
+  const parsed = parseImportRows(raw);
+  if ("error" in parsed) return parsed;
+
+  const [categoryRows, areaRows, existing] = await Promise.all([
+    db
+      .select({
+        id: categories.id,
+        slug: categories.slug,
+        nameMy: categories.nameMy,
+        nameEn: categories.nameEn,
+      })
+      .from(categories),
+    db
+      .select({ id: areas.id, slug: areas.slug, nameMy: areas.nameMy, nameEn: areas.nameEn })
+      .from(areas),
+    db
+      .select({ id: places.id, slug: places.slug, nameMy: places.nameMy, areaId: places.areaId })
+      .from(places),
+  ]);
+
+  const rows = previewPlaceImportRows(parsed, {
+    categories: categoryRows,
+    areas: areaRows,
+    existingPlaces: existing,
+  });
+
+  const taken = new Set(existing.map((place) => place.slug));
+  let imported = 0;
+  let failed = 0;
+  const errors: string[] = [];
+
+  // shortcut: duplicate check is heuristic and inserts are per-row (no transaction); concurrent imports can create hidden duplicates, add a DB constraint if this becomes frequent.
+  for (const row of rows) {
+    if (row.status !== "valid" || !row.input) continue;
+    try {
+      const slug = row.input.slug ?? buildPlaceSlug({ nameEn: row.input.nameEn, taken });
+      if (taken.has(slug)) {
+        failed += 1;
+        errors.push(`Row ${row.index + 1} (${row.nameMy}): slug "${slug}" is already used`);
+        continue;
+      }
+      await db.insert(places).values({ ...row.input, slug, isActive: false });
+      taken.add(slug);
+      imported += 1;
+    } catch (error) {
+      failed += 1;
+      errors.push(
+        `Row ${row.index + 1} (${row.nameMy}): ${error instanceof Error ? error.message : "Could not import"}`,
+      );
+    }
+  }
+
+  if (imported > 0) revalidatePlacePages();
+  const summary = summarizeImport(rows);
+  return {
+    imported,
+    duplicates: summary.duplicate,
+    invalid: summary.invalid,
+    failed,
+    total: summary.total,
+    errors,
+  };
+}
+
+function summarizeImport(rows: PlaceImportPreviewRow[]) {
+  return {
+    total: rows.length,
+    valid: rows.filter((row) => row.status === "valid").length,
+    duplicate: rows.filter((row) => row.status === "duplicate").length,
+    invalid: rows.filter((row) => row.status === "invalid").length,
+  };
 }
