@@ -309,6 +309,52 @@ export const my: Dictionary = {
     deleteConfirm: "ဆိုင် ဖျက်ရန်",
     loading: "ဆိုင်များ တင်နေသည်",
   },
+  adminImport: {
+    button: "ဆိုင်များ တင်သွင်းရန်",
+    title: "ဆိုင်များ တင်သွင်းရန်",
+    description:
+      "ဆိုင်များပါ JSON ဖိုင် တင်ပါ။ မှတ်တမ်းများကို စစ်ဆေးပြီး၊ မူပွားရှိမရှိ စစ်ပြီး၊ ပြန်လည်သုံးသပ် ထုတ်ပြန်မချင်း ဖျောက်ထားအနေအထားနဲ့သာ ထည့်သွင်းမည်။",
+    templateLabel: "JSON နမူနာ",
+    templateHint: "ဒါကို ကူးပြီး ဖြည့်ပါ (သို့မဟုတ် ChatGPT ကို ပို့ပါ)၊ ပြီးရင် .json ဖိုင်အနေနဲ့ သိမ်းပါ။",
+    copyTemplate: "နမူနာ ကူးရန်",
+    copied: "ကူးပြီးပါပြီ",
+    pasteLabel: "JSON ကူးထည့်ရန်",
+    pastePlaceholder: '[{"nameMy":"...", "categorySlug":"cafe", "areaSlug":"downtown"}]',
+    checkJson: "JSON စစ်ဆေးရန်",
+    orUploadFile: "သို့မဟုတ်",
+    chooseFile: ".json ဖိုင် တင်ရန်",
+    pastedJson: "ကူးထည့်ထားတဲ့ JSON",
+    fileLabel: "JSON ဖိုင်",
+    fileHint: "ဆိုင် object များပါ array။ ရှိပြီးသား မှတ်တမ်းများနဲ့ ကိုက်ညီရန် categorySlug/areaSlug သုံးပါ။",
+    checking: "ဖိုင် စစ်ဆေးနေသည်...",
+    invalidJson: "ဖိုင်က JSON မှန်ကန်မှု မရှိပါ။",
+    previewFailed: "ဒီဖိုင်ကို စစ်ဆေးနိုင်ခြင်း မရှိပါ။",
+    total: (count: number) => `စုစုပေါင်း: ${count}`,
+    valid: (count: number) => `မှန်ကန်: ${count}`,
+    duplicate: (count: number) => `မူပွား: ${count}`,
+    invalid: (count: number) => `မမှန်ကန်: ${count}`,
+    colRow: "#",
+    colName: "နာမည်",
+    colCategory: "အမျိုးအစား",
+    colArea: "ဧရိယာ",
+    colPhone: "ဖုန်း",
+    colStatus: "အခြေအနေ",
+    statusValid: "မှန်ကန်",
+    statusDuplicate: "မူပွား",
+    statusInvalid: "မမှန်ကန်",
+    resultTitle: "တင်သွင်းမှု အကျဉ်းချုပ်",
+    resultSummary: (r: {
+      imported: number;
+      duplicates: number;
+      invalid: number;
+      failed: number;
+      total: number;
+    }) =>
+      `${r.imported} ခု တင်သွင်းပြီး၊ ${r.duplicates} ခု မူပွားကြောင့် ကျော်ပြီး၊ ${r.invalid} ခု မမှန်ကန်၍ ကျော်ပြီး၊ ${r.failed} ခု မအောင်မြင် (စုစုပေါင်း ${r.total})။`,
+    importValid: (count: number) => `မှန်ကန်တဲ့ ${count} ခု တင်သွင်းရန်`,
+    importing: "တင်သွင်းနေသည်...",
+    clear: "ရှင်းရန်",
+  },
   locationPicker: {
     latitude: "လတ္တီကျု",
     longitude: "လောင်ဂျီကျု",

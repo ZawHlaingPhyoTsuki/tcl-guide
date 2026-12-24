@@ -4,6 +4,7 @@ import { getAreas } from "@/features/areas/areas-queries";
 import { getCategories } from "@/features/categories/categories-queries";
 import { AdminPlaces, AdminPlacesSkeleton } from "@/features/places/admin/components/admin-places";
 import { AdminPlaceCreateButton } from "@/features/places/admin/components/admin-place-create-button";
+import { AdminPlaceImportDialog } from "@/features/places/admin/components/admin-place-import-dialog";
 import { getAdminPlaces } from "@/features/places/places-queries";
 import { getDictionary } from "@/i18n/get-dictionary";
 import type { Area } from "@/features/areas/types/area";
@@ -31,7 +32,10 @@ export default async function AdminPlacesPage() {
             <h2 className="text-2xl font-semibold tracking-tight">{t.adminPlaces.title}</h2>
             <p className="text-sm text-muted-foreground">{t.adminPlaces.subtitle}</p>
           </div>
-          <AdminPlaceCreateButton categories={categories} areas={areas} />
+          <div className="flex flex-wrap gap-2">
+            <AdminPlaceImportDialog />
+            <AdminPlaceCreateButton categories={categories} areas={areas} />
+          </div>
         </div>
         <Suspense fallback={<AdminPlacesSkeleton />}>
           <AdminPlacesContent categories={categories} areas={areas} />

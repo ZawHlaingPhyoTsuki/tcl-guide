@@ -311,6 +311,52 @@ export const en = {
     deleteConfirm: "Delete place",
     loading: "Loading places",
   },
+  adminImport: {
+    button: "Import places",
+    title: "Import places",
+    description:
+      "Upload a JSON file of places. Records are validated, checked for duplicates, and imported as hidden until you review and publish them.",
+    templateLabel: "JSON template",
+    templateHint: "Copy this, fill it in (or send to ChatGPT), then save as a .json file.",
+    copyTemplate: "Copy template",
+    copied: "Copied",
+    pasteLabel: "Paste JSON",
+    pastePlaceholder: '[{"nameMy":"...", "categorySlug":"cafe", "areaSlug":"downtown"}]',
+    checkJson: "Check JSON",
+    orUploadFile: "or",
+    chooseFile: "upload a .json file",
+    pastedJson: "Pasted JSON",
+    fileLabel: "JSON file",
+    fileHint: "Array of place objects. Use categorySlug/areaSlug to match existing records.",
+    checking: "Checking file...",
+    invalidJson: "File is not valid JSON.",
+    previewFailed: "Could not check this file.",
+    total: (count: number) => `Total: ${count}`,
+    valid: (count: number) => `Valid: ${count}`,
+    duplicate: (count: number) => `Duplicates: ${count}`,
+    invalid: (count: number) => `Invalid: ${count}`,
+    colRow: "#",
+    colName: "Name",
+    colCategory: "Category",
+    colArea: "Area",
+    colPhone: "Phone",
+    colStatus: "Status",
+    statusValid: "Valid",
+    statusDuplicate: "Duplicate",
+    statusInvalid: "Invalid",
+    resultTitle: "Import summary",
+    resultSummary: (r: {
+      imported: number;
+      duplicates: number;
+      invalid: number;
+      failed: number;
+      total: number;
+    }) =>
+      `${r.imported} imported, ${r.duplicates} duplicates skipped, ${r.invalid} invalid skipped, ${r.failed} failed (${r.total} total).`,
+    importValid: (count: number) => `Import ${count} valid place${count === 1 ? "" : "s"}`,
+    importing: "Importing...",
+    clear: "Clear",
+  },
   locationPicker: {
     latitude: "Latitude",
     longitude: "Longitude",
