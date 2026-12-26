@@ -114,16 +114,28 @@ export const my: Dictionary = {
         "2026 ဒီဇင်ဘာမှာ Gemini Free အကောင့်နဲ့ စမ်းသပ်ပြီး အသုံးပြုလို့ရပါတယ်။ Google က အသက် 18+၊ အမေရိကန်၊ English လို့ ကန့်သတ်ထားကြောင်း ဖော်ပြထားလို့ အကောင့်အားလုံးမှာ ရမယ်လို့ အာမမခံနိုင်ပါ။ ကိုယ်ပိုင် Google Account သုံးပြီး Keep Activity ဖွင့်ထားပါ။",
       steps: [
         {
-          title: "Connected Apps ကို ဖွင့်ပါ",
-          body: "gemini.google.com မှာ Settings ထဲက Connected Apps (သို့မဟုတ် Personal Intelligence > Connected Apps) ကို ဖွင့်ပါ။",
+          title: "Connectors ကို ဖွင့်ပါ",
+          body: "gemini.google.com မှာ “More” > “Customize” > “Connectors” ကို သွားပြီး “+ Custom” ကို နှိပ်ပါ။",
         },
         {
-          title: "TCL Guide app ထည့်ပါ",
-          body: "Custom apps အောက်မှာ “Add a custom app” ကို နှိပ်ပြီး အပေါ်က MCP URL ကို ကူးထည့်ပါ။ Next ကို နှိပ်ပြီး ညွှန်ကြားချက်တွေအတိုင်း လုပ်ပါ။",
+          title: "URL ထည့်ပါ",
+          body: "MCP Server URL နေရာမှာ အပေါ်က URL ကို ကူးထည့်ပြီး “Next” ကို နှိပ်ပါ။",
         },
         {
-          title: "Chat ထဲမှာ စသုံးပါ",
-          body: "Chat တစ်ခုမှာ @ ရိုက်ပြီး TCL Guide app ကို ရွေးကာ မေးချင်တာကို မေးပါ။",
+          title: "သတိပေးချက်ကို အတည်ပြုပါ",
+          body: "သတိပေးချက်ကို ဖတ်ပြီး အမှန်ခြစ်ပါ၊ ပြီးရင် “Connect” ကို နှိပ်ပါ။",
+        },
+        {
+          title: "သိမ်းပါ",
+          body: "နာမည် (ဥပမာ TCL Guide) ပေးပြီး “Connect” ကို နှိပ်ပါ။",
+        },
+        {
+          title: "Chat ထဲမှာ ရွေးပါ",
+          body: "Chat အသစ်မှာ @tcl ရိုက်ပြီး TCL Guide ကို ရွေးပါ။",
+        },
+        {
+          title: "မေးခွန်း မေးပါ",
+          body: "သိချင်တာကို မေးလိုက်ရင် TCL Guide ထဲက ဆိုင်အချက်အလက်တွေနဲ့ ဖြေပေးပါလိမ့်မယ်။",
         },
       ],
     },
