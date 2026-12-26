@@ -35,6 +35,9 @@ export function MobilePublicMenu() {
         <DropdownMenuItem render={<Link href={"/delivery-services" as Route} />}>
           {t.nav.deliveryServices}
         </DropdownMenuItem>
+        <DropdownMenuItem render={<Link href={"/connect" as Route} />}>
+          {t.nav.connect}
+        </DropdownMenuItem>
         <DropdownMenuItem render={<Link href="/about" />}>{t.nav.about}</DropdownMenuItem>
         <DropdownMenuItem render={<Link href="/contact" />}>{t.nav.contact}</DropdownMenuItem>
       </DropdownMenuContent>

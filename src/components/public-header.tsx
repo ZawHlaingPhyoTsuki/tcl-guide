@@ -27,6 +27,9 @@ export async function PublicHeader() {
           <Link href={"/delivery-services" as Route} className={navLinkClass}>
             {t.nav.deliveryServices}
           </Link>
+          <Link href={"/connect" as Route} className={navLinkClass}>
+            {t.nav.connect}
+          </Link>
           <Link href="/about" className={navLinkClass}>
             {t.nav.about}
           </Link>

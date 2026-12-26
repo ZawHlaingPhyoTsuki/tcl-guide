@@ -7,6 +7,7 @@ export const en = {
     deliveryServices: "Delivery",
     about: "About",
     contact: "Contact",
+    connect: "Connect AI",
     login: "Login",
     footer: "Footer",
   },
@@ -49,6 +50,91 @@ export const en = {
     emailLabel: "Email:",
     facebookLabel: "Facebook:",
     inboxMissing: "Our inbox isn't public yet. Check back soon.",
+  },
+  connect: {
+    metaTitle: "Connect AI · TCL Guide",
+    metaDescription: "Connect TCL Guide to your AI chat app and ask about places in Tachileik.",
+    title: "Connect TCL Guide to your AI app",
+    intro:
+      "You can connect TCL Guide to an AI chat app and ask about places in Tachileik in plain language. No account or sign-in is needed.",
+    urlLabel: "MCP server URL",
+    authLabel: "Authentication",
+    authNone: "None (no sign-in needed)",
+    copy: "Copy",
+    copied: "Copied",
+    stepsLabel: "Steps",
+    planLabel: "Who can use this",
+    screenshotAlt: (app: string, step: number) => `${app} setup step ${step} screenshot`,
+    chatgpt: {
+      name: "ChatGPT",
+      support:
+        "Tested and working on ChatGPT Free (web) in December 2026. OpenAI’s official plan list doesn’t include Free, so it may not appear on every account. Set it up on the web.",
+      steps: [
+        {
+          title: "Open Plugins",
+          body: "On ChatGPT web, open Plugins, click “Add”, then choose “Add custom MCP server”.",
+        },
+        {
+          title: "Add the TCL Guide server",
+          body: "Enter a name (like TCL Guide) and paste the MCP URL above. Change Authentication to “No authentication”. Read and confirm the warning, then click “Create as a plugin”.",
+        },
+        {
+          title: "Select it in a chat",
+          body: "In a new chat, type @ and select TCL Guide.",
+        },
+        {
+          title: "Ask your question",
+          body: "Ask what you want to know. ChatGPT replies using place details from TCL Guide.",
+        },
+      ],
+    },
+    claude: {
+      name: "Claude",
+      support:
+        "Available on Claude (web), Cowork, and Claude Desktop for Free, Pro, Max, Team, and Enterprise plans. The Free plan is limited to 1 custom connector.",
+      steps: [
+        {
+          title: "Open Connectors",
+          body: "Go to claude.ai/customize/connectors, click “+ Add”, then choose “Add custom connector”.",
+        },
+        {
+          title: "Add the TCL Guide server",
+          body: "Paste the MCP URL above, give it a name (like TCL Guide), set sign-in method to “No sign-in”, then click Add.",
+        },
+        {
+          title: "Use it in a chat",
+          body: "In a chat, click +, open Connectors, turn on TCL Guide, then ask your question.",
+        },
+      ],
+    },
+    gemini: {
+      name: "Gemini",
+      support:
+        "Tested and working on a free Gemini account in December 2026. Google lists limits (18+, US, English), so it may not appear on every account. Use a personal Google Account with Keep Activity on.",
+      steps: [
+        {
+          title: "Open Connected Apps",
+          body: "On gemini.google.com, open Settings, then Connected Apps (or Personal Intelligence > Connected Apps).",
+        },
+        {
+          title: "Add the TCL Guide app",
+          body: "Under Custom apps, click “Add a custom app”, paste the MCP URL above, then click Next and follow the prompts.",
+        },
+        {
+          title: "Use it in a chat",
+          body: "In a chat, type @ and select the TCL Guide app, then ask your question.",
+        },
+      ],
+    },
+    examplesTitle: "Try asking",
+    examples: [
+      "Show me cafes in Tachileik.",
+      "What places are in the Mekhong area?",
+      "Show restaurants with their opening hours and phone numbers.",
+    ],
+    troubleTitle: "If it doesn’t work",
+    troubleBody:
+      "Check that the URL is copied exactly (including https://). If your app can’t add a custom MCP server, your plan or region may not support it yet (see the note under each tab). Claude Free users can only add 1 custom connector.",
   },
   mapPage: {
     metaTitle: "Map · TCL Guide",
