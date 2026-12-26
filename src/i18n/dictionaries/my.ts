@@ -9,6 +9,7 @@ export const my: Dictionary = {
     deliveryServices: "ပို့ဆောင်ဝန်ဆောင်မှု",
     about: "အကြောင်း",
     contact: "ဆက်သွယ်ရန်",
+    connect: "AI နဲ့ ချိတ်ရန်",
     login: "ဝင်ရန်",
     footer: "အောက်ခြေ",
   },
@@ -50,6 +51,91 @@ export const my: Dictionary = {
     emailLabel: "အီးမေးလ்:",
     facebookLabel: "Facebook:",
     inboxMissing: "ဆက်သွယ်ရန် လိပ်စာ မထုတ်ပြန်ရသေးပါ။ နောက်မှ ပြန်လာကြည့်ပါ။",
+  },
+  connect: {
+    metaTitle: "AI နဲ့ ချိတ်ရန် · TCL Guide",
+    metaDescription: "TCL Guide ကို သင့် AI chat app နဲ့ ချိတ်ပြီး တာချီလိတ်က ဆိုင်တွေကို မေးမြန်းပါ။",
+    title: "TCL Guide ကို သင့် AI app နဲ့ ချိတ်ပါ",
+    intro:
+      "TCL Guide ကို သင့် AI chat app နဲ့ ချိတ်ပြီး တာချီလိတ်က ဆိုင်တွေကို ရိုးရိုးဘာသာစကားနဲ့ မေးနိုင်ပါတယ်။ အကောင့်ဝင်ရန် မလိုပါ။",
+    urlLabel: "MCP server URL",
+    authLabel: "အကောင့်ဝင်ခြင်း",
+    authNone: "မလိုပါ (အကောင့်ဝင်ရန် မလို)",
+    copy: "ကူးရန်",
+    copied: "ကူးပြီးပါပြီ",
+    stepsLabel: "လုပ်ဆောင်ရန် အဆင့်များ",
+    planLabel: "ဘယ်သူတွေ သုံးနိုင်လဲ",
+    screenshotAlt: (app: string, step: number) => `${app} ချိတ်ဆက်နည်း အဆင့် ${step} ပုံ`,
+    chatgpt: {
+      name: "ChatGPT",
+      support:
+        "2026 ဒီဇင်ဘာမှာ ChatGPT Free (web) နဲ့ စမ်းသပ်ပြီး အသုံးပြုလို့ရပါတယ်။ OpenAI ရဲ့ တရားဝင် plan စာရင်းမှာ Free မပါသေးလို့ အကောင့်အားလုံးမှာ ရမယ်လို့ အာမမခံနိုင်ပါ။ ချိတ်ဆက်ခြင်းကို web မှာ လုပ်ပါ။",
+      steps: [
+        {
+          title: "Plugins ကို ဖွင့်ပါ",
+          body: "ChatGPT web မှာ Plugins ကို ဖွင့်ပြီး “Add” ကို နှိပ်ကာ “Add custom MCP server” ကို ရွေးပါ။",
+        },
+        {
+          title: "TCL Guide server ထည့်ပါ",
+          body: "နာမည် (ဥပမာ TCL Guide) ထည့်ပြီး အပေါ်က MCP URL ကို ကူးထည့်ပါ။ Authentication ကို “No authentication” သို့ ပြောင်းပါ။ သတိပေးချက်ကို ဖတ်ပြီး အတည်ပြုကာ “Create as a plugin” ကို နှိပ်ပါ။",
+        },
+        {
+          title: "Chat ထဲမှာ ရွေးပါ",
+          body: "Chat အသစ်တစ်ခုမှာ @ ရိုက်ပြီး TCL Guide ကို ရွေးပါ။",
+        },
+        {
+          title: "မေးခွန်း မေးပါ",
+          body: "သိချင်တာကို မေးလိုက်ရင် TCL Guide ထဲက ဆိုင်အချက်အလက်တွေနဲ့ ဖြေပေးပါလိမ့်မယ်။",
+        },
+      ],
+    },
+    claude: {
+      name: "Claude",
+      support:
+        "Claude (web)၊ Cowork၊ Claude Desktop မှာ Free, Pro, Max, Team, Enterprise plan တွေ အသုံးပြုနိုင်ပါတယ်။ Free plan မှာ custom connector 1 ခုသာ ထည့်နိုင်ပါတယ်။",
+      steps: [
+        {
+          title: "Connectors ကို ဖွင့်ပါ",
+          body: "claude.ai/customize/connectors ကို သွားပြီး “+ Add” ကို နှိပ်ကာ “Add custom connector” ကို ရွေးပါ။",
+        },
+        {
+          title: "TCL Guide server ထည့်ပါ",
+          body: "အပေါ်က MCP URL ကို ကူးထည့်ပြီး နာမည် (ဥပမာ TCL Guide) ပေးပါ။ Sign-in method ကို “No sign-in” ရွေးပြီး Add ကို နှိပ်ပါ။",
+        },
+        {
+          title: "Chat ထဲမှာ စသုံးပါ",
+          body: "Chat တစ်ခုမှာ + ကို နှိပ်ပြီး Connectors ကို ဖွင့်၊ TCL Guide ကို ဖွင့်ထားကာ မေးချင်တာကို မေးပါ။",
+        },
+      ],
+    },
+    gemini: {
+      name: "Gemini",
+      support:
+        "2026 ဒီဇင်ဘာမှာ Gemini Free အကောင့်နဲ့ စမ်းသပ်ပြီး အသုံးပြုလို့ရပါတယ်။ Google က အသက် 18+၊ အမေရိကန်၊ English လို့ ကန့်သတ်ထားကြောင်း ဖော်ပြထားလို့ အကောင့်အားလုံးမှာ ရမယ်လို့ အာမမခံနိုင်ပါ။ ကိုယ်ပိုင် Google Account သုံးပြီး Keep Activity ဖွင့်ထားပါ။",
+      steps: [
+        {
+          title: "Connected Apps ကို ဖွင့်ပါ",
+          body: "gemini.google.com မှာ Settings ထဲက Connected Apps (သို့မဟုတ် Personal Intelligence > Connected Apps) ကို ဖွင့်ပါ။",
+        },
+        {
+          title: "TCL Guide app ထည့်ပါ",
+          body: "Custom apps အောက်မှာ “Add a custom app” ကို နှိပ်ပြီး အပေါ်က MCP URL ကို ကူးထည့်ပါ။ Next ကို နှိပ်ပြီး ညွှန်ကြားချက်တွေအတိုင်း လုပ်ပါ။",
+        },
+        {
+          title: "Chat ထဲမှာ စသုံးပါ",
+          body: "Chat တစ်ခုမှာ @ ရိုက်ပြီး TCL Guide app ကို ရွေးကာ မေးချင်တာကို မေးပါ။",
+        },
+      ],
+    },
+    examplesTitle: "စမ်းမေးကြည့်နိုင်တဲ့ မေးခွန်းများ",
+    examples: [
+      "တာချီလိတ်က ကော်ဖီဆိုင်တွေ ပြပေးပါ။",
+      "မဲခေါင်ဘက်မှာ ဘာဆိုင်တွေ ရှိလဲ။",
+      "စားသောက်ဆိုင်တွေရဲ့ ဖွင့်ချိန်နဲ့ ဖုန်းနံပါတ် ပြပေးပါ။",
+    ],
+    troubleTitle: "မရခဲ့ရင်",
+    troubleBody:
+      "URL ကို https:// အပါအဝင် အတိအကျ ကူးထားမထား စစ်ပါ။ သင့် app မှာ custom MCP server ထည့်လို့မရရင် သင့် plan သို့မဟုတ် ဒေသက မပံ့ပိုးသေးတာ ဖြစ်နိုင်ပါတယ် (tab တစ်ခုချင်းစီအောက်က မှတ်ချက်ကို ကြည့်ပါ)။ Claude Free မှာ custom connector 1 ခုသာ ထည့်နိုင်ပါတယ်။",
   },
   mapPage: {
     metaTitle: "မြေပုံ · TCL Guide",
