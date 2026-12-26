@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, count, countDistinct, desc, eq, ilike, or, type SQL } from "drizzle-orm";
+import { and, asc, count, countDistinct, desc, eq, ilike, or, type SQL } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { notFound } from "next/navigation";
 
@@ -67,10 +67,16 @@ export async function getPlaces(filters?: PlaceFilters) {
   return getCachedPlaces(filters);
 }
 
-export async function getPlace(id: string) {
+export async function getPublicPlaceById(id: string) {
   const row = await getCachedPlace(id);
-  if (!row) notFound();
+  if (!row) return null;
   return { ...row.place, category: row.category, area: row.area };
+}
+
+export async function getPlace(id: string) {
+  const row = await getPublicPlaceById(id);
+  if (!row) notFound();
+  return row;
 }
 
 export async function getAdminPlaces(filters?: PlaceFilters) {
@@ -81,7 +87,10 @@ export async function getAdminPlaceSummary() {
   return getCachedAdminPlaceSummary();
 }
 
-async function listPlaces(filters: PlaceFilters | undefined, activeOnly: boolean) {
+function buildPlaceConditions(
+  filters: PlaceFilters | undefined,
+  activeOnly: boolean,
+): SQL | undefined {
   const conditions: SQL[] = [];
   if (activeOnly) conditions.push(eq(places.isActive, true));
   if (filters?.category) conditions.push(eq(categories.slug, filters.category));
@@ -91,6 +100,8 @@ async function listPlaces(filters: PlaceFilters | undefined, activeOnly: boolean
     const searchCondition = or(
       ilike(places.nameMy, term),
       ilike(places.nameEn, term),
+      ilike(places.descriptionMy, term),
+      ilike(places.descriptionEn, term),
       ilike(areas.nameMy, term),
       ilike(areas.nameEn, term),
       ilike(categories.nameMy, term),
@@ -99,13 +110,50 @@ async function listPlaces(filters: PlaceFilters | undefined, activeOnly: boolean
     );
     if (searchCondition) conditions.push(searchCondition);
   }
+  return conditions.length ? and(...conditions) : undefined;
+}
 
+async function listPlaces(filters: PlaceFilters | undefined, activeOnly: boolean) {
   const rows = await db
     .select({ place: places, category: categories, area: areas })
     .from(places)
     .innerJoin(categories, eq(categories.id, places.categoryId))
     .leftJoin(areas, eq(areas.id, places.areaId))
-    .where(conditions.length ? and(...conditions) : undefined)
-    .orderBy(desc(places.updatedAt));
+    .where(buildPlaceConditions(filters, activeOnly))
+    .orderBy(desc(places.updatedAt), asc(places.id));
   return rows.map(({ place, category, area }) => ({ ...place, category, area }));
+}
+
+export async function searchPublicPlaces(filters: {
+  category?: string;
+  area?: string;
+  search?: string;
+  limit: number;
+  offset: number;
+}) {
+  const where = buildPlaceConditions(filters, true);
+  const [rows, totalRow] = await Promise.all([
+    db
+      .select({ place: places, category: categories, area: areas })
+      .from(places)
+      .innerJoin(categories, eq(categories.id, places.categoryId))
+      .leftJoin(areas, eq(areas.id, places.areaId))
+      .where(where)
+      .orderBy(desc(places.updatedAt), asc(places.id))
+      .limit(filters.limit)
+      .offset(filters.offset),
+    db
+      .select({ value: count() })
+      .from(places)
+      .innerJoin(categories, eq(categories.id, places.categoryId))
+      .leftJoin(areas, eq(areas.id, places.areaId))
+      .where(where),
+  ]);
+
+  return {
+    items: rows.map(({ place, category, area }) => ({ ...place, category, area })),
+    total: Number(totalRow[0]?.value ?? 0),
+    limit: filters.limit,
+    offset: filters.offset,
+  };
 }
