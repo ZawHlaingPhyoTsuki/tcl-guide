@@ -87,7 +87,10 @@ export async function getAdminPlaceSummary() {
   return getCachedAdminPlaceSummary();
 }
 
-function buildPlaceConditions(filters: PlaceFilters | undefined, activeOnly: boolean): SQL | undefined {
+function buildPlaceConditions(
+  filters: PlaceFilters | undefined,
+  activeOnly: boolean,
+): SQL | undefined {
   const conditions: SQL[] = [];
   if (activeOnly) conditions.push(eq(places.isActive, true));
   if (filters?.category) conditions.push(eq(categories.slug, filters.category));

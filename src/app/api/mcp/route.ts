@@ -104,7 +104,7 @@ function createServer() {
       description:
         "Search published places in Tachileik, Myanmar by name or keyword (Burmese or English). " +
         "Use when someone asks to find a place by name/type/keyword. " +
-        "Examples: \"coffee\", \"ကဖေး\", \"noodle\", \"ခေါက်ဆွဲ\", \"Golden Tea\", \"BBQ\". " +
+        'Examples: "coffee", "ကဖေး", "noodle", "ခေါက်ဆွဲ", "Golden Tea", "BBQ". ' +
         "For browsing by category/area without a keyword, use list_places. " +
         "Returns only publicly visible places.",
       inputSchema: {
@@ -137,8 +137,8 @@ function createServer() {
       description:
         "Browse published places in Tachileik, Myanmar with optional category and area filters. " +
         "Use when someone asks to list or discover places. " +
-        "Examples: \"စားသောက်ဆိုင်တွေပြပါ\" (list food places), \"show cafes\", \"places in Aye Tharyar\", " +
-        "\"What shops are there?\". Use list_categories or list_areas first if you need valid slugs. " +
+        'Examples: "စားသောက်ဆိုင်တွေပြပါ" (list food places), "show cafes", "places in Aye Tharyar", ' +
+        '"What shops are there?". Use list_categories or list_areas first if you need valid slugs. ' +
         "Returns only publicly visible places.",
       inputSchema: placeFiltersShape,
       annotations: { readOnlyHint: true },
@@ -181,7 +181,7 @@ function createServer() {
       description:
         "List available place categories in Tachileik (Burmese and English names with slugs). " +
         "Use to discover valid category slugs for search_places/list_places. " +
-        "Examples: \"What categories are there?\", \"အမျိုးအစားတွေဘာတွေရှိလဲ\".",
+        'Examples: "What categories are there?", "အမျိုးအစားတွေဘာတွေရှိလဲ".',
       annotations: { readOnlyHint: true },
     },
     async () => {
@@ -204,7 +204,7 @@ function createServer() {
       description:
         "List available areas in Tachileik (Burmese and English names with slugs). " +
         "Use to discover valid area slugs for search_places/list_places. " +
-        "Examples: \"Which areas are covered?\", \"နယ်မြေတွေဘာတွေရှိလဲ\".",
+        'Examples: "Which areas are covered?", "နယ်မြေတွေဘာတွေရှိလဲ".',
       annotations: { readOnlyHint: true },
     },
     async () => {

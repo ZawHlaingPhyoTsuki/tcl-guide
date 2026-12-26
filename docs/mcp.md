@@ -10,13 +10,13 @@ The server only returns published (`isActive`) places and public directory data.
 
 ## Tools
 
-| Tool | Purpose |
-| --- | --- |
-| `search_places` | Search published places by name/keyword (Burmese or English), with optional `category`/`area` slug filters. |
-| `list_places` | Browse published places with optional `category`/`area` slug filters and pagination. |
-| `get_place` | Get full public details for a place by `id`. |
-| `list_categories` | List categories (slug + Burmese/English names) for use as filters. |
-| `list_areas` | List areas (slug + Burmese/English names) for use as filters. |
+| Tool              | Purpose                                                                                                     |
+| ----------------- | ----------------------------------------------------------------------------------------------------------- |
+| `search_places`   | Search published places by name/keyword (Burmese or English), with optional `category`/`area` slug filters. |
+| `list_places`     | Browse published places with optional `category`/`area` slug filters and pagination.                        |
+| `get_place`       | Get full public details for a place by `id`.                                                                |
+| `list_categories` | List categories (slug + Burmese/English names) for use as filters.                                          |
+| `list_areas`      | List areas (slug + Burmese/English names) for use as filters.                                               |
 
 `search_places` / `list_places` accept `limit` (1-50, default 20) and `offset` for pagination.
 
