@@ -32,6 +32,9 @@ export async function PublicFooter() {
           <Link href={"/delivery-services" as Route} className={linkClass}>
             {t.nav.deliveryServices}
           </Link>
+          <Link href={"/connect" as Route} className={linkClass}>
+            {t.nav.connect}
+          </Link>
           <Link href="/about" className={linkClass}>
             {t.nav.about}
           </Link>
