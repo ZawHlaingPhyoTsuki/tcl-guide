@@ -3,8 +3,8 @@
 import { randomUUID } from "node:crypto";
 import { DeleteObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
-import { and, eq, ne } from "drizzle-orm";
-import { revalidatePath, revalidateTag } from "next/cache";
+import { eq } from "drizzle-orm";
+import { revalidateTag } from "next/cache";
 import { z } from "zod";
 
 import { requireAdmin } from "@/features/auth/admin-session";
@@ -18,13 +18,19 @@ import {
   previewPlaceImportRows,
   type PlaceImportPreviewRow,
 } from "./places-import";
+import {
+  assertPlaceRelations,
+  assertPlaceSlugFree,
+  generatePlaceSlug,
+  revalidatePlacePages,
+} from "./places-mutation-helpers";
 
 export async function createPlace(input: PlaceInput) {
   await requireAdmin();
   const data = placeInputSchema.parse(input);
-  await assertRelations(data.categoryId, data.areaId);
-  const slug = data.slug ?? (await generateSlug(data.nameEn));
-  await assertSlugFree(slug);
+  await assertPlaceRelations(data.categoryId, data.areaId);
+  const slug = data.slug ?? (await generatePlaceSlug(data.nameEn));
+  await assertPlaceSlugFree(slug);
   const [created] = await db
     .insert(places)
     .values({ ...data, slug })
@@ -37,8 +43,8 @@ export async function updatePlace(id: string, input: Partial<PlaceInput>) {
   await requireAdmin();
   const data = placeUpdateSchema.parse(input);
   await findPlace(id);
-  await assertRelations(data.categoryId, data.areaId);
-  if (data.slug) await assertSlugFree(data.slug, id);
+  await assertPlaceRelations(data.categoryId, data.areaId);
+  if (data.slug) await assertPlaceSlugFree(data.slug, id);
 
   const [updated] = await db
     .update(places)
@@ -115,34 +121,7 @@ async function findPlace(id: string) {
   return { ...row.place, category: row.category, area: row.area };
 }
 
-async function assertRelations(categoryId?: string, areaId?: string | null) {
-  if (categoryId) {
-    const [category] = await db
-      .select({ id: categories.id })
-      .from(categories)
-      .where(eq(categories.id, categoryId));
-    if (!category) throw new Error(`Category ${categoryId} does not exist`);
-  }
-  if (areaId) {
-    const [area] = await db.select({ id: areas.id }).from(areas).where(eq(areas.id, areaId));
-    if (!area) throw new Error(`Area ${areaId} does not exist`);
-  }
-}
 
-async function assertSlugFree(slug: string, exceptId?: string) {
-  const conditions = [eq(places.slug, slug)];
-  if (exceptId) conditions.push(ne(places.id, exceptId));
-  const [taken] = await db
-    .select({ id: places.id })
-    .from(places)
-    .where(and(...conditions));
-  if (taken) throw new Error(`Slug "${slug}" is already used by another place`);
-}
-
-async function generateSlug(nameEn?: string | null) {
-  const rows = await db.select({ slug: places.slug }).from(places);
-  return buildPlaceSlug({ nameEn, taken: new Set(rows.map(({ slug }) => slug)) });
-}
 
 function storageConfig() {
   const endpoint = process.env.AWS_ENDPOINT_URL_S3?.replace(/\/$/, "");
@@ -186,14 +165,7 @@ async function deleteMany(urls: string[]) {
   );
 }
 
-function revalidatePlacePages() {
-  revalidateTag("places", { expire: 0 });
-  revalidatePath("/");
-  revalidatePath("/map");
-  revalidatePath("/dashboard");
-  revalidatePath("/dashboard/places");
-  revalidatePath("/places/[id]", "page");
-}
+
 
 export type PlaceImportPreview = {
   rows: PlaceImportPreviewRow[];
@@ -280,13 +252,15 @@ export async function commitPlaceImport(
   for (const row of rows) {
     if (row.status !== "valid" || !row.input) continue;
     try {
-      const slug = row.input.slug ?? buildPlaceSlug({ nameEn: row.input.nameEn, taken });
+      const data = placeInputSchema.parse({ ...row.input, isActive: false });
+      await assertPlaceRelations(data.categoryId, data.areaId);
+      const slug = data.slug ?? buildPlaceSlug({ nameEn: data.nameEn, taken });
       if (taken.has(slug)) {
         failed += 1;
         errors.push(`Row ${row.index + 1} (${row.nameMy}): slug "${slug}" is already used`);
         continue;
       }
-      await db.insert(places).values({ ...row.input, slug, isActive: false });
+      await db.insert(places).values({ ...data, slug, isActive: false });
       taken.add(slug);
       imported += 1;
     } catch (error) {

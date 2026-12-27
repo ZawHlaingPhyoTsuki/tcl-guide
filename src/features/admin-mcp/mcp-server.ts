@@ -1,14 +1,18 @@
 import { randomUUID } from "node:crypto";
 import { McpServer } from "@modelcontextprotocol/server";
-import { and, asc, eq, ne } from "drizzle-orm";
-import { revalidatePath, revalidateTag } from "next/cache";
+import { asc, eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { getAreas } from "@/features/areas/areas-queries";
 import { getCategories } from "@/features/categories/categories-queries";
 import { buildPlaceConditions } from "@/features/places/places-queries";
 import { placeInputSchema, placeUpdateSchema } from "@/features/places/places-schema";
-import { buildPlaceSlug } from "@/features/places/places-slug";
+import {
+  assertPlaceRelations,
+  assertPlaceSlugFree,
+  generatePlaceSlug,
+  revalidatePlacePages,
+} from "@/features/places/places-mutation-helpers";
 import { getAdminEmail } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { adminMcpAuditLog, areas, categories, places, user } from "@/lib/db/schema";
@@ -42,43 +46,6 @@ function err(message: string) {
   return { content: [{ type: "text" as const, text: message }], isError: true };
 }
 
-function revalidatePlacePages() {
-  revalidateTag("places", { expire: 0 });
-  revalidatePath("/");
-  revalidatePath("/map");
-  revalidatePath("/dashboard");
-  revalidatePath("/dashboard/places");
-  revalidatePath("/places/[id]", "page");
-}
-
-async function assertRelations(categoryId?: string, areaId?: string | null) {
-  if (categoryId) {
-    const [category] = await db
-      .select({ id: categories.id })
-      .from(categories)
-      .where(eq(categories.id, categoryId));
-    if (!category) throw new Error(`Category ${categoryId} does not exist`);
-  }
-  if (areaId) {
-    const [area] = await db.select({ id: areas.id }).from(areas).where(eq(areas.id, areaId));
-    if (!area) throw new Error(`Area ${areaId} does not exist`);
-  }
-}
-
-async function assertSlugFree(slug: string, exceptId?: string) {
-  const conditions = [eq(places.slug, slug)];
-  if (exceptId) conditions.push(ne(places.id, exceptId));
-  const [taken] = await db
-    .select({ id: places.id })
-    .from(places)
-    .where(and(...conditions));
-  if (taken) throw new Error(`Slug "${slug}" is already used by another place`);
-}
-
-async function generateSlug(nameEn?: string | null) {
-  const rows = await db.select({ slug: places.slug }).from(places);
-  return buildPlaceSlug({ nameEn, taken: new Set(rows.map(({ slug }) => slug)) });
-}
 
 async function findPlace(id: string) {
   const [row] = await db
@@ -230,9 +197,9 @@ export function createAdminMcpServer(actor: AuditActor) {
     },
     async (input) => {
       const data = placeInputSchema.parse({ ...input, isActive: false });
-      await assertRelations(data.categoryId, data.areaId);
-      const slug = data.slug ?? (await generateSlug(data.nameEn));
-      await assertSlugFree(slug);
+      await assertPlaceRelations(data.categoryId, data.areaId);
+      const slug = data.slug ?? (await generatePlaceSlug(data.nameEn));
+      await assertPlaceSlugFree(slug);
       const id = randomUUID();
       const after = { ...data, id, slug, isActive: false, tags: data.tags ?? [], photos: data.photos ?? [] };
       await db.batch([
@@ -255,8 +222,8 @@ export function createAdminMcpServer(actor: AuditActor) {
       const data = placeUpdateSchema.parse(input);
       const existing = await findPlace(id);
       if (!existing) return err(`Place ${id} not found`);
-      await assertRelations(data.categoryId, data.areaId);
-      if (data.slug) await assertSlugFree(data.slug, id);
+      await assertPlaceRelations(data.categoryId, data.areaId);
+      if (data.slug) await assertPlaceSlugFree(data.slug, id);
       const before = snapshotPlace(existing);
       const updatedAt = new Date();
       const after = { ...before, ...data, updatedAt };
