@@ -100,7 +100,6 @@ export const auth = betterAuth({
     enabled: true,
     customRules: {
       "/sign-in/email": { window: 60, max: 5 },
-      "/sign-up/email": { window: 60, max: 3 },
     },
   },
   advanced: {
