@@ -114,7 +114,11 @@ export function PlaceMapPopup({
             href={directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={buttonVariants({ variant: "secondary", size: "sm", className: "h-9 w-full" })}
+            className={buttonVariants({
+              variant: "secondary",
+              size: "sm",
+              className: "h-9 w-full",
+            })}
           >
             <Navigation className="size-4" aria-hidden />
             {t.detail.directions}

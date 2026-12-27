@@ -29,6 +29,13 @@
       "when": 1798047200000,
       "tag": "0003_bilingual-fields",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798365777863,
+      "tag": "0004_clear_legion",
+      "breakpoints": true
     }
   ]
 }

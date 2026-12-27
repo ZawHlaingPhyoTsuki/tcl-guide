@@ -1,53 +1,58 @@
-# MCP Server
+# MCP servers
 
-TCL Guide exposes a **public, read-only** MCP server (Streamable HTTP) from the same Next.js app.
+TCL Guide exposes two MCP endpoints.
+
+## Public MCP (read-only)
 
 - Endpoint: `/api/mcp`
-- Local URL: `http://localhost:3000/api/mcp`
-- Transport: MCP Streamable HTTP (stateless JSON responses)
+- Auth: none
+- Transport: MCP Streamable HTTP, stateless JSON responses (`@modelcontextprotocol/server` v2). Legacy protocol clients are supported (no `legacy: "reject"`).
 
-The server only returns published (`isActive`) places and public directory data. It exposes no admin, auth, or write tools.
+Tools:
 
-## Tools
+- `list_places` — list active places. Args: `category?`, `area?`, `limit?` (default 20, max 100), `offset?`
+- `search_places` — search active places. Args: `query`, `category?`, `area?`, `limit?` (default 20, max 100), `offset?`
+- `get_place` — get one active place. Args: `id` (UUID)
+- `list_categories` — list categories
+- `list_areas` — list areas
 
-| Tool              | Purpose                                                                                                     |
-| ----------------- | ----------------------------------------------------------------------------------------------------------- |
-| `search_places`   | Search published places by name/keyword (Burmese or English), with optional `category`/`area` slug filters. |
-| `list_places`     | Browse published places with optional `category`/`area` slug filters and pagination.                        |
-| `get_place`       | Get full public details for a place by `id`.                                                                |
-| `list_categories` | List categories (slug + Burmese/English names) for use as filters.                                          |
-| `list_areas`      | List areas (slug + Burmese/English names) for use as filters.                                               |
+Example (Cursor/Claude Desktop style):
 
-`search_places` / `list_places` accept `limit` (1-50, default 20) and `offset` for pagination.
-
-## Test with MCP Inspector
-
-1. Start the app (needs `DATABASE_URL`):
-
-   ```bash
-   pnpm dev
-   ```
-
-2. Run MCP Inspector and connect to the local endpoint:
-
-   ```bash
-   npx @modelcontextprotocol/inspector@latest http://localhost:3000/api/mcp
-   ```
-
-   Or open the Inspector UI and enter `http://localhost:3000/api/mcp` as the Streamable HTTP URL.
-
-3. Use **List Tools**, then call a tool. Example inputs:
-
-   - `search_places`: `{ "query": "ကဖေး" }` or `{ "query": "coffee" }`
-   - `list_places`: `{ "category": "food-drink" }`
-   - `list_categories`: `{}`
-   - `get_place`: `{ "id": "<place id from search/list>" }`
-
-## Quick smoke test (curl)
-
-```bash
-curl -X POST http://localhost:3000/api/mcp \
-  -H 'Content-Type: application/json' \
-  -H 'Accept: application/json, text/event-stream' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
+```json
+{
+  "mcpServers": {
+    "tcl-guide": { "url": "https://<your-domain>/api/mcp" }
+  }
+}
 ```
+
+## Admin MCP (private)
+
+- Endpoint: `/api/admin/mcp`
+- Auth: Better Auth MCP plugin (OAuth 2.1 + JWT access tokens, `/.well-known/oauth-protected-resource` metadata). Every request must resolve to the configured `ADMIN_EMAIL`; valid tokens for other users are rejected.
+- Transport: MCP Streamable HTTP, stateless JSON responses. Legacy protocol clients are supported (no `legacy: "reject"`).
+- Consent/login: `/login` (existing admin login) and `/oauth/consent` (admin-only approval page).
+
+Tools:
+
+- `list_places` — list places including hidden by default. Args: `category?`, `area?`, `search?`, `includeHidden?` (default true)
+- `get_place` — get one place (including hidden). Args: `id` (UUID)
+- `create_place` — create a place. New places always start hidden (`isActive=false`). Args: place fields (same schema as admin create)
+- `update_place` — update a place. Args: `id` + partial place fields
+- `set_place_visibility` — show/hide a place. Args: `id`, `isActive`
+- `list_categories` — list categories
+- `list_areas` — list areas
+
+No delete tool. Writes revalidate the `places` cache.
+
+### Client notes (ChatGPT / Claude / OpenCode)
+
+- Prefer CIMD (Client ID Metadata Document) when the client supports it. Better Auth CIMD is enabled (`metadataProfile: "mcp-2026-07-28"`).
+- OpenCode supports CIMD and can fall back to DCR; its MCP protocol probes 2026-07-28 then falls back to legacy automatically.
+- ChatGPT/Claude remote MCP connectors use OAuth; exact registration mode can vary by product/version. Do not assume DCR is required.
+- DCR (dynamic client registration) is **not** enabled by default because it lets unauthenticated clients register OAuth metadata (phishing/consent confusion/junk registrations). Enable only if a target client cannot use CIMD/pre-registration, and scope it tightly.
+- `legacy: "reject"` is intentionally not used so older-protocol clients can still connect.
+
+### DB migration
+
+Better Auth MCP/OAuth tables are added by Drizzle migration (`drizzle/0004_clear_legion.sql`). Review it before applying. Do not apply against production without review; apply locally with `pnpm db:migrate` only after confirmation.
