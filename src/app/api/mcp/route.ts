@@ -106,7 +106,7 @@ function createServer() {
         'Examples: "coffee", "ကဖေး", "noodle", "ခေါက်ဆွဲ", "Golden Tea", "BBQ". ' +
         "For browsing by category/area without a keyword, use list_places. " +
         "Returns only publicly visible places.",
-      inputSchema: {
+      inputSchema: z.object({
         query: z
           .string()
           .trim()
@@ -114,7 +114,7 @@ function createServer() {
           .max(100)
           .describe("Name or keyword to search for (Burmese or English)."),
         ...placeFiltersShape,
-      },
+      }),
       annotations: { readOnlyHint: true },
     },
     async ({ query, category, area, limit, offset }) => {
@@ -139,7 +139,7 @@ function createServer() {
         'Examples: "စားသောက်ဆိုင်တွေပြပါ" (list food places), "show cafes", "places in Aye Tharyar", ' +
         '"What shops are there?". Use list_categories or list_areas first if you need valid slugs. ' +
         "Returns only publicly visible places.",
-      inputSchema: placeFiltersShape,
+      inputSchema: z.object(placeFiltersShape),
       annotations: { readOnlyHint: true },
     },
     async ({ category, area, limit, offset }) => {
@@ -161,9 +161,9 @@ function createServer() {
         "Get complete public details for a published place in Tachileik by its ID. " +
         "Use after search_places or list_places when the user wants details about a specific place. " +
         "Returns localized names/descriptions, category, area, address, contact info, hours, price, photos, and location.",
-      inputSchema: {
+      inputSchema: z.object({
         id: z.uuid().describe("Place ID (from search_places or list_places)."),
-      },
+      }),
       annotations: { readOnlyHint: true },
     },
     async ({ id }) => {

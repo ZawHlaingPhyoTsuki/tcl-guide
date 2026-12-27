@@ -1,3 +1,4 @@
+export * from "./admin-mcp-audit";
 export * from "./auth";
 export * from "./directory";
 
@@ -15,6 +16,7 @@ import {
   user,
   verification,
 } from "./auth";
+import { adminMcpAuditLog } from "./admin-mcp-audit";
 import { areas, categories, deliveryServices, placeReports, places } from "./directory";
 
 export const schema = {
@@ -35,4 +37,5 @@ export const schema = {
   places,
   placeReports,
   deliveryServices,
+  adminMcpAuditLog,
 };
