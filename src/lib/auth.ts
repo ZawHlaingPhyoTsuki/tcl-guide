@@ -1,12 +1,29 @@
 import { drizzleAdapter } from "@better-auth/drizzle-adapter";
+import { cimd } from "@better-auth/cimd";
+import { fetchClientMetadataResource } from "@better-auth/cimd/node";
+import { mcp } from "@better-auth/mcp";
 import { APIError } from "better-auth/api";
 import { betterAuth } from "better-auth";
 import { admin } from "better-auth/plugins/admin";
+import { jwt } from "better-auth/plugins/jwt";
 import { sql } from "drizzle-orm";
 
 import { isAdminEmail, normalizeEmail } from "../features/auth/admin-identity";
 import { db } from "./db";
-import { account, session, user, verification } from "./db/schema";
+import {
+  account,
+  jwks,
+  oauthAccessToken,
+  oauthClient,
+  oauthClientAssertion,
+  oauthClientResource,
+  oauthConsent,
+  oauthRefreshToken,
+  oauthResource,
+  session,
+  user,
+  verification,
+} from "./db/schema";
 
 export function getAdminEmail() {
   const email = process.env.ADMIN_EMAIL;
@@ -16,10 +33,28 @@ export function getAdminEmail() {
   return normalizeEmail(email);
 }
 
+export function getAdminMcpResource() {
+  return `${(process.env.BETTER_AUTH_URL || "http://localhost:3000").replace(/\/$/, "")}/api/admin/mcp`;
+}
+
 export const auth = betterAuth({
+  disabledPaths: ["/token"],
   database: drizzleAdapter(db, {
     provider: "pg",
-    schema: { user, session, account, verification },
+    schema: {
+      user,
+      session,
+      account,
+      verification,
+      jwks,
+      oauthClient,
+      oauthResource,
+      oauthClientResource,
+      oauthRefreshToken,
+      oauthAccessToken,
+      oauthConsent,
+      oauthClientAssertion,
+    },
   }),
   emailAndPassword: {
     enabled: true,
@@ -65,11 +100,22 @@ export const auth = betterAuth({
     enabled: true,
     customRules: {
       "/sign-in/email": { window: 60, max: 5 },
-      "/sign-up/email": { window: 60, max: 3 },
     },
   },
   advanced: {
     useSecureCookies: process.env.NODE_ENV === "production",
   },
-  plugins: [admin()],
+  plugins: [
+    admin(),
+    jwt({ disableSettingJwtHeader: true }),
+    mcp({
+      resource: getAdminMcpResource(),
+      loginPage: "/login",
+      consentPage: "/oauth/consent",
+    }),
+    cimd({
+      fetchClientMetadataResource,
+      metadataProfile: "mcp-2026-07-28",
+    }),
+  ],
 });

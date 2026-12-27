@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useRouter } from "next/navigation";
+import type { Route } from "next";
 import { toast } from "sonner";
 import z from "zod";
 
@@ -13,7 +14,7 @@ import { useDictionary } from "@/i18n/dictionary-provider";
 
 import { AuthShell, FieldError } from "@/components/auth-shell";
 
-export default function SignInForm() {
+export default function SignInForm({ callbackUrl = "/dashboard" }: { callbackUrl?: string }) {
   const router = useRouter();
   const t = useDictionary();
 
@@ -26,7 +27,7 @@ export default function SignInForm() {
       try {
         const { error } = await authClient.signIn.email(value);
         if (error) throw new Error(error.message);
-        router.push("/dashboard");
+        router.push(callbackUrl as Route);
         router.refresh();
         toast.success(t.auth.signInSuccess);
       } catch (error) {

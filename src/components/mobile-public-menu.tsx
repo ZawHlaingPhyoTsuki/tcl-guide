@@ -2,6 +2,7 @@
 
 import type { Route } from "next";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { MenuIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -13,8 +14,18 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useDictionary } from "@/i18n/dictionary-provider";
 
+import { isNavActive } from "./public-nav-links";
+
 export function MobilePublicMenu() {
   const t = useDictionary();
+  const pathname = usePathname();
+  const links = [
+    { href: "/", label: t.nav.places },
+    { href: "/delivery-services", label: t.nav.deliveryServices },
+    { href: "/connect", label: t.nav.connect },
+    { href: "/about", label: t.nav.about },
+    { href: "/contact", label: t.nav.contact },
+  ] as const;
 
   return (
     <DropdownMenu>
@@ -31,15 +42,18 @@ export function MobilePublicMenu() {
         <MenuIcon aria-hidden />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48 sm:hidden">
-        <DropdownMenuItem render={<Link href="/" />}>{t.nav.places}</DropdownMenuItem>
-        <DropdownMenuItem render={<Link href={"/delivery-services" as Route} />}>
-          {t.nav.deliveryServices}
-        </DropdownMenuItem>
-        <DropdownMenuItem render={<Link href={"/connect" as Route} />}>
-          {t.nav.connect}
-        </DropdownMenuItem>
-        <DropdownMenuItem render={<Link href="/about" />}>{t.nav.about}</DropdownMenuItem>
-        <DropdownMenuItem render={<Link href="/contact" />}>{t.nav.contact}</DropdownMenuItem>
+        {links.map(({ href, label }) => {
+          const active = isNavActive(pathname, href);
+          return (
+            <DropdownMenuItem
+              key={href}
+              className={active ? "bg-muted font-medium text-foreground" : undefined}
+              render={<Link href={href as Route} aria-current={active ? "page" : undefined} />}
+            >
+              {label}
+            </DropdownMenuItem>
+          );
+        })}
       </DropdownMenuContent>
     </DropdownMenu>
   );

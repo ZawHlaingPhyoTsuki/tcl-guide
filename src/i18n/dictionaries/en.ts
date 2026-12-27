@@ -11,6 +11,10 @@ export const en = {
     login: "Login",
     footer: "Footer",
   },
+  footer: {
+    explore: "Explore",
+    info: "Info",
+  },
   mobileMenu: {
     open: "Open navigation menu",
   },
@@ -113,16 +117,28 @@ export const en = {
         "Tested and working on a free Gemini account in December 2026. Google lists limits (18+, US, English), so it may not appear on every account. Use a personal Google Account with Keep Activity on.",
       steps: [
         {
-          title: "Open Connected Apps",
-          body: "On gemini.google.com, open Settings, then Connected Apps (or Personal Intelligence > Connected Apps).",
+          title: "Open Connectors",
+          body: "On gemini.google.com, go to “More” > “Customize” > “Connectors”, then click “+ Custom”.",
         },
         {
-          title: "Add the TCL Guide app",
-          body: "Under Custom apps, click “Add a custom app”, paste the MCP URL above, then click Next and follow the prompts.",
+          title: "Enter the URL",
+          body: "Paste the URL above into MCP Server URL, then click “Next”.",
         },
         {
-          title: "Use it in a chat",
-          body: "In a chat, type @ and select the TCL Guide app, then ask your question.",
+          title: "Accept the warning",
+          body: "Read the warning, tick the box, then click “Connect”.",
+        },
+        {
+          title: "Save the app",
+          body: "Give it a name (like TCL Guide), then click “Connect”.",
+        },
+        {
+          title: "Select it in a chat",
+          body: "In a new chat, type @tcl and select TCL Guide.",
+        },
+        {
+          title: "Ask your question",
+          body: "Ask what you want to know. Gemini replies using place details from TCL Guide.",
         },
       ],
     },

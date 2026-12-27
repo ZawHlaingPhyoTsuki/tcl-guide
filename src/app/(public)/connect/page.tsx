@@ -25,7 +25,7 @@ export default async function ConnectPage() {
       steps: app.steps.map((step, i) => ({
         ...step,
         alt: c.screenshotAlt(app.name, i + 1),
-        image: `/connect/${key}-step-${i + 1}.${key === "chatgpt" ? "png" : "svg"}`,
+        image: `/connect/${key}-step-${i + 1}.${key === "claude" ? "svg" : "png"}`,
       })),
     };
   });

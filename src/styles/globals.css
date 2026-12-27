@@ -39,6 +39,11 @@
   --sidebar-accent-foreground: #16241e;
   --sidebar-border: #ddd7c8;
   --sidebar-ring: #a66d0a;
+  --motion-duration-hover: 200ms;
+  --motion-duration-image: 300ms;
+  --motion-duration-reveal: 350ms;
+  --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-reveal-distance: 12px;
 }
 
 .dark {
@@ -161,5 +166,28 @@
   }
   .maplibregl-ctrl-attrib-button {
     @apply bg-transparent! dark:invert;
+  }
+}
+
+@layer utilities {
+  .reveal-ready {
+    opacity: 0;
+    transform: translateY(var(--motion-reveal-distance));
+  }
+  .reveal-in {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity var(--motion-duration-reveal) var(--motion-ease-out),
+      transform var(--motion-duration-reveal) var(--motion-ease-out);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-ready {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal-in {
+      transition: none;
+    }
   }
 }
