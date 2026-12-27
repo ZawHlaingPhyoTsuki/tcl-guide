@@ -8,6 +8,7 @@ import {
   LayoutDashboardIcon,
   MapPinIcon,
   MapPinnedIcon,
+  ScrollTextIcon,
   Search as IconSearch,
   Settings as IconSettings,
   TagIcon,
@@ -50,6 +51,7 @@ export function AppSidebar({ user, ...props }: AppSidebarProps) {
         icon: <TruckIcon />,
       },
       { title: t.dashboard.reports, url: "/dashboard/reports", icon: <FlagIcon /> },
+      { title: t.dashboard.mcpAudit, url: "/dashboard/mcp-audit", icon: <ScrollTextIcon /> },
     ],
     navSecondary: [
       {
