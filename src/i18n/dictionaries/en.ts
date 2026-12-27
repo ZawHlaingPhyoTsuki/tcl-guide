@@ -11,6 +11,10 @@ export const en = {
     login: "Login",
     footer: "Footer",
   },
+  footer: {
+    explore: "Explore",
+    info: "Info",
+  },
   mobileMenu: {
     open: "Open navigation menu",
   },

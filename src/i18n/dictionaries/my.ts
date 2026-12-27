@@ -13,6 +13,10 @@ export const my: Dictionary = {
     login: "ဝင်ရန်",
     footer: "အောက်ခြေ",
   },
+  footer: {
+    explore: "လေ့လာရန်",
+    info: "အချက်အလက်",
+  },
   mobileMenu: {
     open: "လမ်းညွှန်မီနူး ဖွင့်ရန်",
   },

@@ -4,6 +4,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { MapPin, Search } from "lucide-react";
 
+import { Reveal } from "@/components/reveal";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
@@ -31,7 +32,7 @@ function PlaceCard({ place }: { place: Place }) {
     <Link href={`/places/${place.id}` as Route} className={linkClass}>
       <Card
         size="sm"
-        className="gap-0 rounded-2xl border border-border bg-card py-0 ring-0 transition-[border-color,box-shadow] duration-200 group-hover:border-primary/40 group-hover:shadow-md motion-reduce:transition-none"
+        className="gap-0 rounded-2xl border border-border bg-card py-0 ring-0 transition-[border-color,box-shadow,transform] duration-[var(--motion-duration-hover)] ease-[var(--motion-ease-out)] group-hover:-translate-y-0.5 group-hover:border-primary/40 group-hover:shadow-md motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
       >
         <div className="relative aspect-4/3 w-full overflow-hidden bg-muted">
           {place.photos[0] ? (
@@ -40,7 +41,7 @@ function PlaceCard({ place }: { place: Place }) {
               src={place.photos[0]}
               alt=""
               loading="lazy"
-              className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              className="size-full object-cover transition-transform duration-[var(--motion-duration-image)] ease-[var(--motion-ease-out)] group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
           ) : (
             <div className="grid size-full place-items-center text-muted-foreground">
@@ -111,9 +112,11 @@ export function PlaceGrid({ places }: { places: Place[] }) {
 
   return (
     <ul className="grid list-none grid-cols-1 gap-4 p-0 sm:block sm:columns-2 sm:gap-5 lg:columns-3">
-      {places.map((place) => (
+      {places.map((place, index) => (
         <li key={place.id} className="min-w-0 list-none break-inside-avoid sm:mb-5 sm:w-full">
-          <PlaceCard place={place} />
+          <Reveal delay={(index % 3) * 40}>
+            <PlaceCard place={place} />
+          </Reveal>
         </li>
       ))}
     </ul>

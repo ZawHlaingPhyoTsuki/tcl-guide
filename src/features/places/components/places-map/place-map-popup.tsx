@@ -12,6 +12,8 @@ import { displayName } from "@/i18n/display-name";
 import { formatPriceRange } from "../../places-constants";
 import type { Place } from "../../types/place";
 
+const PLACE_TIME_ZONE = "Asia/Yangon";
+
 function getDirectionsUrl(place: Place & { latitude: number; longitude: number }): string {
   if (place.googleMapsUrl) return place.googleMapsUrl;
   return `https://www.google.com/maps/dir/?api=1&destination=${place.latitude},${place.longitude}`;
@@ -26,6 +28,19 @@ function parseDailyHours(value: string): { open: number; close: number } | null 
   return { open: openHour * 60 + openMin, close: closeHour * 60 + closeMin };
 }
 
+function minutesNow(): number {
+  const [hour, minute] = new Intl.DateTimeFormat("en-GB", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+    timeZone: PLACE_TIME_ZONE,
+  })
+    .format(new Date())
+    .split(":")
+    .map(Number);
+  return hour * 60 + minute;
+}
+
 function hoursLabel(
   hoursText: string | null,
   t: { openNow: string; closedNow: string },
@@ -33,8 +48,7 @@ function hoursLabel(
   if (!hoursText) return null;
   const range = parseDailyHours(hoursText.trim());
   if (!range) return hoursText;
-  const now = new Date();
-  const mins = now.getHours() * 60 + now.getMinutes();
+  const mins = minutesNow();
   const isOpen =
     range.close > range.open
       ? mins >= range.open && mins < range.close
@@ -52,6 +66,10 @@ export function PlaceMapPopup({
   const t = useDictionary();
   const locale = useLocale();
   const name = displayName(place.nameMy, place.nameEn, locale);
+  const description =
+    locale === "en"
+      ? place.descriptionEn || place.descriptionMy
+      : place.descriptionMy || place.descriptionEn;
   const meta = [
     hoursLabel(place.hoursText, t.detail),
     formatPriceRange(place.priceMin, place.priceMax),
@@ -78,16 +96,16 @@ export function PlaceMapPopup({
           {meta ? (
             <p className="text-xs leading-relaxed wrap-break-word text-muted-foreground">{meta}</p>
           ) : null}
-          {place.descriptionMy ? (
+          {description ? (
             <p className="line-clamp-1 text-xs leading-relaxed wrap-break-word text-muted-foreground">
-              {place.descriptionMy}
+              {description}
             </p>
           ) : null}
         </div>
         <div className="grid grid-cols-2 gap-2">
           <Link
             href={`/places/${place.id}` as Route}
-            className={buttonVariants({ size: "sm", className: "h-9" })}
+            className={buttonVariants({ size: "sm", className: "h-9 w-full" })}
           >
             {t.popup.viewPlace}
             <ArrowRight className="size-4" aria-hidden />
@@ -96,7 +114,7 @@ export function PlaceMapPopup({
             href={directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={buttonVariants({ variant: "outline", size: "sm", className: "h-9" })}
+            className={buttonVariants({ variant: "secondary", size: "sm", className: "h-9 w-full" })}
           >
             <Navigation className="size-4" aria-hidden />
             {t.detail.directions}

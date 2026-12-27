@@ -7,6 +7,7 @@ import { Map as MapIcon } from "lucide-react";
 
 import heroImage from "@/assets/tachileik-dusk.png";
 import { PublicFooter } from "@/components/public-footer";
+import { Reveal } from "@/components/reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { getCategories } from "@/features/categories/categories-queries";
 import { PlaceDirectory } from "@/features/places/components/place-directory";
@@ -79,7 +80,7 @@ export default async function LandingPage() {
       </section>
 
       <section className="border-y bg-accent text-accent-foreground">
-        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-12 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-10 sm:py-14">
+        <Reveal className="mx-auto grid max-w-6xl gap-6 px-4 py-12 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-10 sm:py-14">
           <div>
             <h2 className="max-w-xl text-2xl font-bold tracking-tight text-balance sm:text-3xl">
               {t.submission.ctaTitle}
@@ -89,7 +90,7 @@ export default async function LandingPage() {
             </p>
           </div>
           <PublicSubmissionDialog />
-        </div>
+        </Reveal>
       </section>
 
       <PublicFooter />
