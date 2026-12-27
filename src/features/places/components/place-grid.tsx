@@ -111,9 +111,9 @@ export function PlaceGrid({ places }: { places: Place[] }) {
   }
 
   return (
-    <ul className="grid list-none grid-cols-1 gap-4 p-0 sm:block sm:columns-2 sm:gap-5 lg:columns-3">
+    <ul className="block list-none columns-2 gap-3 p-0 sm:gap-5 lg:columns-3">
       {places.map((place, index) => (
-        <li key={place.id} className="min-w-0 list-none break-inside-avoid sm:mb-5 sm:w-full">
+        <li key={place.id} className="mb-3 min-w-0 list-none break-inside-avoid sm:mb-5 sm:w-full">
           <Reveal delay={(index % 3) * 40}>
             <PlaceCard place={place} />
           </Reveal>

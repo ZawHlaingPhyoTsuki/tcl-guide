@@ -98,7 +98,15 @@ export function PlacesDrawer({
               {expanded ? t.drawer.collapse : t.drawer.expand}
             </Button>
           </div>
-          <div className={classes.list}>
+          <div
+            className={classes.list}
+            style={{
+              // keeps the scroll area inside the visible part of the drawer
+              marginBottom: expanded
+                ? 0
+                : `${(DRAWER_SNAP_POINTS.expanded - DRAWER_SNAP_POINTS.peek) * 100}dvh`,
+            }}
+          >
             <PlaceList places={places} selectedPlaceId={selectedPlaceId} onSelect={onSelect} />
           </div>
         </DrawerContent>
