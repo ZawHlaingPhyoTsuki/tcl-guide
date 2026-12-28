@@ -87,7 +87,7 @@ export async function getAdminPlaceSummary() {
   return getCachedAdminPlaceSummary();
 }
 
-function buildPlaceConditions(
+export function buildPlaceConditions(
   filters: PlaceFilters | undefined,
   activeOnly: boolean,
 ): SQL | undefined {

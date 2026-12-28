@@ -1,0 +1,4 @@
+pre-push:
+  commands:
+    fix:
+      run: pnpm run fix

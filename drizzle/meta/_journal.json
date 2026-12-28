@@ -36,6 +36,13 @@
       "when": 1798365777863,
       "tag": "0004_clear_legion",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798377736548,
+      "tag": "0005_groovy_titanium_man",
+      "breakpoints": true
     }
   ]
 }

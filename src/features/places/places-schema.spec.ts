@@ -108,4 +108,13 @@ describe("placeFormSchema coordinates", () => {
       }).success,
     ).toBe(false);
   });
+
+  it("keeps partial updates to only the fields sent", () => {
+    expect(placeUpdateSchema.parse({ nameEn: "New name" })).toEqual({ nameEn: "New name" });
+    expect(placeUpdateSchema.parse({ isActive: false })).toEqual({ isActive: false });
+    expect(placeUpdateSchema.parse({ tags: ["wifi"] })).toEqual({ tags: ["wifi"] });
+    expect(placeUpdateSchema.parse({ photos: ["https://example.com/a.webp"] })).toEqual({
+      photos: ["https://example.com/a.webp"],
+    });
+  });
 });

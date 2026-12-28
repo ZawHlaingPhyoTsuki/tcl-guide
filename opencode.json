@@ -1,4 +1,12 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugin": ["@dietrichgebert/ponytail"]
+  "plugins": ["@dietrichgebert/ponytail"],
+  "mcp": {
+    "servers": {
+      "tcl-guide-admin": {
+        "type": "remote",
+        "url": "https://tcl-guide.vercel.app/api/admin/mcp"
+      }
+    }
+  }
 }
