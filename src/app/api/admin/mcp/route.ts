@@ -2,7 +2,11 @@ import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/
 import { requireMcpAuth } from "@better-auth/mcp";
 
 import { auth, getAdminMcpResource } from "@/lib/auth";
-import { actorFromClaims, createAdminMcpServer, isAdminClaims } from "@/features/admin-mcp/mcp-server";
+import {
+  actorFromClaims,
+  createAdminMcpServer,
+  isAdminClaims,
+} from "@/features/admin-mcp/mcp-server";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",

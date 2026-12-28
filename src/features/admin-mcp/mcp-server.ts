@@ -46,7 +46,6 @@ function err(message: string) {
   return { content: [{ type: "text" as const, text: message }], isError: true };
 }
 
-
 async function findPlace(id: string) {
   const [row] = await db
     .select({ place: places, category: categories, area: areas })
@@ -201,7 +200,14 @@ export function createAdminMcpServer(actor: AuditActor) {
       const slug = data.slug ?? (await generatePlaceSlug(data.nameEn));
       await assertPlaceSlugFree(slug);
       const id = randomUUID();
-      const after = { ...data, id, slug, isActive: false, tags: data.tags ?? [], photos: data.photos ?? [] };
+      const after = {
+        ...data,
+        id,
+        slug,
+        isActive: false,
+        tags: data.tags ?? [],
+        photos: data.photos ?? [],
+      };
       await db.batch([
         db.insert(places).values({ ...data, id, slug, isActive: false }),
         db.insert(adminMcpAuditLog).values(auditEntry(actor, "create_place", id, null, after)),
@@ -228,7 +234,10 @@ export function createAdminMcpServer(actor: AuditActor) {
       const updatedAt = new Date();
       const after = { ...before, ...data, updatedAt };
       await db.batch([
-        db.update(places).set({ ...data, updatedAt }).where(eq(places.id, id)),
+        db
+          .update(places)
+          .set({ ...data, updatedAt })
+          .where(eq(places.id, id)),
         db.insert(adminMcpAuditLog).values(auditEntry(actor, "update_place", id, before, after)),
       ]);
       revalidatePlacePages();

@@ -121,8 +121,6 @@ async function findPlace(id: string) {
   return { ...row.place, category: row.category, area: row.area };
 }
 
-
-
 function storageConfig() {
   const endpoint = process.env.AWS_ENDPOINT_URL_S3?.replace(/\/$/, "");
   const region = process.env.AWS_REGION;
@@ -164,8 +162,6 @@ async function deleteMany(urls: string[]) {
     ),
   );
 }
-
-
 
 export type PlaceImportPreview = {
   rows: PlaceImportPreviewRow[];
