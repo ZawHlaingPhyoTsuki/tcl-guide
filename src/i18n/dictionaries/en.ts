@@ -351,6 +351,7 @@ export const en = {
     deliveryServices: "Delivery services",
     reports: "Reports",
     mcpAudit: "MCP audit",
+    mcpConnect: "MCP connect",
     settings: "Settings",
     goToWebsite: "Go to Website",
     searchLink: "Search",
@@ -591,6 +592,27 @@ export const en = {
       update_delivery_service: "Update delivery service",
       set_delivery_service_visibility: "Set delivery service visibility",
     },
+  },
+  adminMcpConnect: {
+    kicker: "Admin MCP",
+    title: "Connect to admin MCP",
+    subtitle:
+      "Connect an AI client to the admin MCP server to manage places and delivery services.",
+    urlLabel: "Admin MCP server URL",
+    authLabel: "Authentication",
+    authBody:
+      "OAuth sign-in required. Only the configured admin account can connect and approve access.",
+    copy: "Copy",
+    copied: "Copied",
+    howTitle: "How to connect",
+    howBody:
+      "Add this URL as a custom MCP server in your AI app. When prompted, sign in with the admin account and approve access. No API key is needed.",
+    toolsTitle: "Available tools",
+    toolsBody:
+      "List, view, create, and update places and delivery services, including hidden records. Deletes are not exposed.",
+    noteTitle: "Note",
+    noteBody:
+      "Use the public MCP at /api/mcp for read-only lookups. The admin MCP is for management and requires admin access.",
   },
   adminDeliveryServices: {
     kicker: "Delivery and errand providers",

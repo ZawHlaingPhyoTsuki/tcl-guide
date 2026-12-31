@@ -352,6 +352,7 @@ export const my: Dictionary = {
     deliveryServices: "ပို့ဆောင်ဝန်ဆောင်မှုများ",
     reports: "တိုင်ကြားချက်များ",
     mcpAudit: "MCP စစ်ဆေးမှတ်တမ်း",
+    mcpConnect: "MCP ချိတ်ဆက်ရန်",
     settings: "ဆက်တင်များ",
     goToWebsite: "ဝက်ဘ်ဆိုက်သို့ သွားရန်",
     searchLink: "ရှာဖွေရန်",
@@ -586,6 +587,25 @@ export const my: Dictionary = {
       update_delivery_service: "ပို့ဆောင်ဝန်ဆောင်မှု ပြင်ဆင်",
       set_delivery_service_visibility: "ပို့ဆောင်ဝန်ဆောင်မှု မြင်နိုင်မှု ပြောင်း",
     },
+  },
+  adminMcpConnect: {
+    kicker: "Admin MCP",
+    title: "Admin MCP နဲ့ ချိတ်ဆက်ရန်",
+    subtitle: "ဆိုင်များနှင့် ပို့ဆောင်ဝန်ဆောင်မှုများကို စီမံရန် သင့် AI client ကို admin MCP server နဲ့ ချိတ်ဆက်ပါ။",
+    urlLabel: "Admin MCP server URL",
+    authLabel: "အကောင့်ဝင်ခြင်း",
+    authBody: "OAuth ဖြင့် အကောင့်ဝင်ရန် လိုအပ်သည်။ သတ်မှတ်ထားသော admin အကောင့်သာ ချိတ်ဆက်ပြီး ခွင့်ပြုနိုင်သည်။",
+    copy: "ကူးရန်",
+    copied: "ကူးပြီးပါပြီ",
+    howTitle: "ချိတ်ဆက်နည်း",
+    howBody:
+      "ဤ URL ကို သင့် AI app ထဲတွင် custom MCP server အဖြစ် ထည့်ပါ။ မေးလာပါက admin အကောင့်ဖြင့် ဝင်ရောက်ပြီး ခွင့်ပြုပါ။ API key ထည့်ရန် မလိုပါ။",
+    toolsTitle: "အသုံးပြုနိုင်သော tools",
+    toolsBody:
+      "ဖျောက်ထားသော မှတ်တမ်းများအပါအဝင် ဆိုင်များနှင့် ပို့ဆောင်ဝန်ဆောင်မှုများကို ကြည့်ရှု၊ ဖန်တီး၊ ပြင်ဆင်နိုင်သည်။ ဖျက်ခြင်းကို မဖွင့်ထားပါ။",
+    noteTitle: "မှတ်ချက်",
+    noteBody:
+      "ဖတ်ရှုရန်သာ လိုအပ်ပါက အများသုံး MCP (/api/mcp) ကို သုံးပါ။ Admin MCP သည် စီမံခန့်ခွဲရန်ဖြစ်ပြီး admin ခွင့်ပြုချက် လိုအပ်သည်။",
   },
   adminDeliveryServices: {
     kicker: "ပို့ဆောင်ရေးနှင့် အကူအညီဝန်ဆောင်မှုများ",
