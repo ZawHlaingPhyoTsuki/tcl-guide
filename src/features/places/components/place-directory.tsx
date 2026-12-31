@@ -47,7 +47,7 @@ export function PlaceDirectory({
         {/* Search and category filters stay together so neither can push past the viewport. */}
         <div className="mt-5 grid min-w-0 gap-3">
           <PlaceSearch className="max-w-xl" />
-          <PlaceFilterChips categories={categories} />
+          <PlaceFilterChips categories={categories} places={places} />
         </div>
       </Reveal>
 
