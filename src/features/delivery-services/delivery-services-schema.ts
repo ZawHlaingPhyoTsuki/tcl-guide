@@ -46,7 +46,6 @@ const inputFields = {
   address: clearableText,
   operatingHours: operatingHoursSchema.nullable().optional(),
   telegramUrl: clearableHttpsUrl(),
-  telegramChannelUrl: clearableHttpsUrl(),
   facebookUrl: clearableHttpsUrl(),
   tiktokUrl: clearableHttpsUrl(),
   googleMapsUrl: clearableHttpsUrl(),

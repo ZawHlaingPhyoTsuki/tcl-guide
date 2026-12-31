@@ -20,7 +20,6 @@ const rowSchema = z.looseObject({
     .optional()
     .nullable(),
   telegramUrl: z.string().trim().optional().nullable(),
-  telegramChannelUrl: z.string().trim().optional().nullable(),
   facebookUrl: z.string().trim().optional().nullable(),
   tiktokUrl: z.string().trim().optional().nullable(),
   googleMapsUrl: z.string().trim().optional().nullable(),
@@ -97,7 +96,6 @@ export function previewDeliveryServiceImportRows(
           }
         : undefined,
       telegramUrl: text(value.telegramUrl) ?? undefined,
-      telegramChannelUrl: text(value.telegramChannelUrl) ?? undefined,
       facebookUrl: text(value.facebookUrl) ?? undefined,
       tiktokUrl: text(value.tiktokUrl) ?? undefined,
       googleMapsUrl: text(value.googleMapsUrl) ?? undefined,

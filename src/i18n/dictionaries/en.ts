@@ -174,13 +174,11 @@ export const en = {
     coverage: "Coverage",
     payment: "Payment",
     telegram: "Telegram",
-    telegramChannel: "Telegram channel",
     facebook: "Facebook",
     tiktok: "TikTok",
     googleMaps: "Google Maps",
     call: "Call",
     openTelegram: "Open Telegram",
-    openChannel: "Open channel",
   },
   detailBack: "All places",
   drawer: {

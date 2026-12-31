@@ -126,7 +126,6 @@ export const deliveryServices = pgTable(
     address: text("address"),
     operatingHours: jsonb("operatingHours").$type<DeliveryServiceOperatingHours>(),
     telegramUrl: text("telegramUrl"),
-    telegramChannelUrl: text("telegramChannelUrl"),
     facebookUrl: text("facebookUrl"),
     tiktokUrl: text("tiktokUrl"),
     googleMapsUrl: text("googleMapsUrl"),

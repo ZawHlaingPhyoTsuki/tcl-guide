@@ -54,13 +54,11 @@ export function DeliveryServiceDetail({
     coverage: string;
     payment: string;
     telegram: string;
-    telegramChannel: string;
     facebook: string;
     tiktok: string;
     googleMaps: string;
     call: string;
     openTelegram: string;
-    openChannel: string;
   };
 }) {
   const hours = formatOperatingHours(service.operatingHours);
@@ -74,7 +72,6 @@ export function DeliveryServiceDetail({
     service.coverage ||
     paymentInfo ||
     service.telegramUrl ||
-    service.telegramChannelUrl ||
     service.facebookUrl ||
     service.tiktokUrl ||
     service.googleMapsUrl;
@@ -197,19 +194,6 @@ export function DeliveryServiceDetail({
                       className={externalLinkClass}
                     >
                       <span className="break-all">{service.telegramUrl}</span>
-                      <ExternalLink className="mt-1 size-3.5 shrink-0" aria-hidden />
-                    </a>
-                  </InfoRow>
-                ) : null}
-                {service.telegramChannelUrl ? (
-                  <InfoRow icon={ExternalLink} label={labels.telegramChannel}>
-                    <a
-                      href={service.telegramChannelUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={externalLinkClass}
-                    >
-                      <span className="break-all">{service.telegramChannelUrl}</span>
                       <ExternalLink className="mt-1 size-3.5 shrink-0" aria-hidden />
                     </a>
                   </InfoRow>

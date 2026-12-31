@@ -175,13 +175,11 @@ export const my: Dictionary = {
     coverage: "ဝန်ဆောင်မှုဧရိယာ",
     payment: "ငွေပေးချေမှု",
     telegram: "Telegram",
-    telegramChannel: "Telegram ချန်နယ်",
     facebook: "Facebook",
     tiktok: "TikTok",
     googleMaps: "Google Maps",
     call: "ဖုန်းခေါ်ရန်",
     openTelegram: "Telegram ဖွင့်ရန်",
-    openChannel: "ချန်နယ် ဖွင့်ရန်",
   },
   detailBack: "ဆိုင်အားလုံး",
   drawer: {

@@ -57,6 +57,13 @@
       "when": 1798752666351,
       "tag": "0007_fearless_cobalt_man",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798753844628,
+      "tag": "0008_swift_pestilence",
+      "breakpoints": true
     }
   ]
 }

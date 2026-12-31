@@ -75,7 +75,6 @@ function formatDeliveryService(service: PublicDeliveryService) {
     address: service.address,
     operatingHours: service.operatingHours,
     telegramUrl: service.telegramUrl,
-    telegramChannelUrl: service.telegramChannelUrl,
     paymentInfo: { my: service.paymentInfoMy, en: service.paymentInfoEn },
     coverage: service.coverage,
     imageUrl: service.imageUrl,

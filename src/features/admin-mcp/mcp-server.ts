@@ -180,7 +180,6 @@ function formatDeliveryService(row: NonNullable<Awaited<ReturnType<typeof findDe
     address: row.address,
     operatingHours: row.operatingHours,
     telegramUrl: row.telegramUrl,
-    telegramChannelUrl: row.telegramChannelUrl,
     facebookUrl: row.facebookUrl,
     tiktokUrl: row.tiktokUrl,
     googleMapsUrl: row.googleMapsUrl,

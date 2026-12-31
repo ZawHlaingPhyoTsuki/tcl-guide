@@ -154,7 +154,6 @@ export function AdminDeliveryServiceForm({
           address: toOptional(value.address) ?? (service ? null : undefined),
           operatingHours: operatingHours ?? (service ? null : undefined),
           telegramUrl: toOptional(value.telegramUrl) ?? (service ? null : undefined),
-          telegramChannelUrl: service?.telegramChannelUrl ?? (service ? null : undefined),
           facebookUrl: toOptional(value.facebookUrl) ?? (service ? null : undefined),
           tiktokUrl: toOptional(value.tiktokUrl) ?? (service ? null : undefined),
           googleMapsUrl: toOptional(value.googleMapsUrl) ?? (service ? null : undefined),

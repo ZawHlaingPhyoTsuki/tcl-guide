@@ -1,0 +1,1 @@
+ALTER TABLE "delivery_service" DROP COLUMN "telegramChannelUrl";
