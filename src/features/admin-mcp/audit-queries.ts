@@ -2,7 +2,7 @@ import { desc, eq } from "drizzle-orm";
 
 import { requireAdmin } from "@/features/auth/admin-session";
 import { db } from "@/lib/db";
-import { adminMcpAuditLog, places, user } from "@/lib/db/schema";
+import { adminMcpAuditLog, deliveryServices, places, user } from "@/lib/db/schema";
 
 export type McpAuditRow = {
   id: string;
@@ -10,6 +10,9 @@ export type McpAuditRow = {
   placeId: string | null;
   placeNameMy: string | null;
   placeNameEn: string | null;
+  deliveryServiceId: string | null;
+  deliveryServiceName: string | null;
+  deliveryServiceSlug: string | null;
   userId: string;
   userName: string | null;
   userEmail: string | null;
@@ -26,6 +29,9 @@ export async function listMcpAuditLogs(): Promise<McpAuditRow[]> {
       placeId: adminMcpAuditLog.placeId,
       placeNameMy: places.nameMy,
       placeNameEn: places.nameEn,
+      deliveryServiceId: adminMcpAuditLog.deliveryServiceId,
+      deliveryServiceName: deliveryServices.name,
+      deliveryServiceSlug: deliveryServices.slug,
       userId: adminMcpAuditLog.userId,
       userName: user.name,
       userEmail: user.email,
@@ -34,6 +40,7 @@ export async function listMcpAuditLogs(): Promise<McpAuditRow[]> {
     })
     .from(adminMcpAuditLog)
     .leftJoin(places, eq(adminMcpAuditLog.placeId, places.id))
+    .leftJoin(deliveryServices, eq(adminMcpAuditLog.deliveryServiceId, deliveryServices.id))
     .leftJoin(user, eq(adminMcpAuditLog.userId, user.id))
     .orderBy(desc(adminMcpAuditLog.createdAt));
 }
@@ -52,6 +59,9 @@ export async function getMcpAuditLog(id: string): Promise<McpAuditDetail | null>
       placeId: adminMcpAuditLog.placeId,
       placeNameMy: places.nameMy,
       placeNameEn: places.nameEn,
+      deliveryServiceId: adminMcpAuditLog.deliveryServiceId,
+      deliveryServiceName: deliveryServices.name,
+      deliveryServiceSlug: deliveryServices.slug,
       userId: adminMcpAuditLog.userId,
       userName: user.name,
       userEmail: user.email,
@@ -62,6 +72,7 @@ export async function getMcpAuditLog(id: string): Promise<McpAuditDetail | null>
     })
     .from(adminMcpAuditLog)
     .leftJoin(places, eq(adminMcpAuditLog.placeId, places.id))
+    .leftJoin(deliveryServices, eq(adminMcpAuditLog.deliveryServiceId, deliveryServices.id))
     .leftJoin(user, eq(adminMcpAuditLog.userId, user.id))
     .where(eq(adminMcpAuditLog.id, id));
   return row ?? null;

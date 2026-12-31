@@ -3,6 +3,10 @@ import { z } from "zod";
 
 import { getAreas } from "@/features/areas/areas-queries";
 import { getCategories } from "@/features/categories/categories-queries";
+import {
+  getDeliveryServices,
+  getPublicDeliveryServiceById,
+} from "@/features/delivery-services/delivery-services-queries";
 import { getPublicPlaceById, searchPublicPlaces } from "@/features/places/places-queries";
 
 type PublicPlace = Awaited<ReturnType<typeof searchPublicPlaces>>["items"][number];
@@ -55,6 +59,27 @@ function formatPlace(place: PublicPlace) {
     longitude: place.longitude,
     photos: place.photos,
     updatedAt: new Date(place.updatedAt).toISOString(),
+  };
+}
+
+type PublicDeliveryService = Awaited<ReturnType<typeof getDeliveryServices>>[number];
+
+function formatDeliveryService(service: PublicDeliveryService) {
+  return {
+    id: service.id,
+    slug: service.slug,
+    name: service.name,
+    description: { my: service.descriptionMy, en: service.descriptionEn },
+    services: { my: service.servicesMy, en: service.servicesEn },
+    phoneNumbers: service.phoneNumbers,
+    address: service.address,
+    operatingHours: service.operatingHours,
+    telegramUrl: service.telegramUrl,
+    telegramChannelUrl: service.telegramChannelUrl,
+    paymentInfo: { my: service.paymentInfoMy, en: service.paymentInfoEn },
+    coverage: service.coverage,
+    imageUrl: service.imageUrl,
+    updatedAt: new Date(service.updatedAt).toISOString(),
   };
 }
 
@@ -170,6 +195,45 @@ function createServer() {
       const place = await getPublicPlaceById(id);
       if (!place) return errorResult(`Place not found: ${id}`);
       return textResult(formatPlace(place));
+    },
+  );
+
+  server.registerTool(
+    "list_delivery_services",
+    {
+      title: "List delivery services",
+      description:
+        "List published delivery and errand services in Tachileik, Myanmar. " +
+        "Use when someone asks for delivery services, riders, or errand help. " +
+        'Examples: "delivery services in Tachileik", "ပို့ဆောင်ဝန်ဆောင်မှုရှိလား". ' +
+        "Returns only publicly visible services.",
+      annotations: { readOnlyHint: true },
+    },
+    async () => {
+      const services = await getDeliveryServices();
+      return textResult({
+        total: services.length,
+        items: services.map(formatDeliveryService),
+      });
+    },
+  );
+
+  server.registerTool(
+    "get_delivery_service",
+    {
+      title: "Get delivery service details",
+      description:
+        "Get complete public details for a published delivery service in Tachileik by its ID. " +
+        "Use after list_delivery_services when the user wants details about a specific service.",
+      inputSchema: z.object({
+        id: z.uuid().describe("Delivery service ID (from list_delivery_services)."),
+      }),
+      annotations: { readOnlyHint: true },
+    },
+    async ({ id }) => {
+      const service = await getPublicDeliveryServiceById(id);
+      if (!service) return errorResult(`Delivery service not found: ${id}`);
+      return textResult(formatDeliveryService(service));
     },
   );
 

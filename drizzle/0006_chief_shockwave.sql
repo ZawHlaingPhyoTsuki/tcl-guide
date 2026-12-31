@@ -1,0 +1,2 @@
+ALTER TABLE "admin_mcp_audit_log" ADD COLUMN "delivery_service_id" text;--> statement-breakpoint
+CREATE INDEX "admin_mcp_audit_log_delivery_service_id_idx" ON "admin_mcp_audit_log" USING btree ("delivery_service_id");

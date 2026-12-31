@@ -13,12 +13,14 @@ export const adminMcpAuditLog = pgTable(
     oauthClientId: text("oauth_client_id"),
     tool: text("tool").notNull(),
     placeId: text("place_id"),
+    deliveryServiceId: text("delivery_service_id"),
     before: jsonb("before"),
     after: jsonb("after"),
     createdAt: timestampColumn("created_at").notNull().defaultNow(),
   },
   (table) => [
     index("admin_mcp_audit_log_place_id_idx").on(table.placeId),
+    index("admin_mcp_audit_log_delivery_service_id_idx").on(table.deliveryServiceId),
     index("admin_mcp_audit_log_created_at_idx").on(table.createdAt),
   ],
 );

@@ -43,6 +43,13 @@
       "when": 1798377736548,
       "tag": "0005_groovy_titanium_man",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798747596164,
+      "tag": "0006_chief_shockwave",
+      "breakpoints": true
     }
   ]
 }

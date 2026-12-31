@@ -25,7 +25,11 @@ export function AdminMcpAuditDetail({ entry }: { entry: McpAuditDetail }) {
   const locale = useLocale();
   const placeName = entry.placeId
     ? displayName(entry.placeNameMy, entry.placeNameEn, locale) || t.adminMcpAudit.unknownPlace
-    : t.adminMcpAudit.noValue;
+    : null;
+  const deliveryServiceName =
+    entry.deliveryServiceId && !entry.placeId
+      ? entry.deliveryServiceName || t.adminMcpAudit.unknownDeliveryService
+      : null;
   const actor = entry.userName || entry.userEmail || t.adminMcpAudit.unknownActor;
   const tool = (t.adminMcpAudit.tools as Record<string, string>)[entry.tool] ?? entry.tool;
 
@@ -55,14 +59,25 @@ export function AdminMcpAuditDetail({ entry }: { entry: McpAuditDetail }) {
             <dd>{new Date(entry.createdAt).toLocaleString()}</dd>
           </div>
           <div className="grid gap-1">
-            <dt className="text-muted-foreground">{t.adminMcpAudit.place}</dt>
+            <dt className="text-muted-foreground">{t.adminMcpAudit.target}</dt>
             <dd>
               {entry.placeId ? (
                 <Link href={`/places/${entry.placeId}`} className="underline underline-offset-4">
                   {placeName}
                 </Link>
+              ) : entry.deliveryServiceId ? (
+                <Link
+                  href={
+                    entry.deliveryServiceSlug
+                      ? `/delivery-services/${entry.deliveryServiceSlug}`
+                      : "/dashboard/delivery-services"
+                  }
+                  className="underline underline-offset-4"
+                >
+                  {deliveryServiceName}
+                </Link>
               ) : (
-                placeName
+                t.adminMcpAudit.noValue
               )}
             </dd>
           </div>
