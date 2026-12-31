@@ -47,6 +47,14 @@ export async function getDeliveryServiceBySlug(slug: string) {
   return row;
 }
 
+export async function getPublicDeliveryServiceById(id: string) {
+  const [row] = await db
+    .select()
+    .from(deliveryServices)
+    .where(and(eq(deliveryServices.id, id), eq(deliveryServices.isActive, true)));
+  return row ?? null;
+}
+
 async function listDeliveryServices(activeOnly: boolean) {
   return db
     .select()

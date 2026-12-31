@@ -62,10 +62,12 @@ export function AdminMcpAudit({ entries }: { entries: McpAuditRow[] }) {
         <p className="text-sm text-muted-foreground">{t.adminMcpAudit.noMatch}</p>
       ) : (
         filtered.map((entry) => {
-          const placeName = entry.placeId
+          const target = entry.placeId
             ? displayName(entry.placeNameMy, entry.placeNameEn, locale) ||
               t.adminMcpAudit.unknownPlace
-            : t.adminMcpAudit.noValue;
+            : entry.deliveryServiceId
+              ? entry.deliveryServiceName || t.adminMcpAudit.unknownDeliveryService
+              : t.adminMcpAudit.noValue;
           const actor = entry.userName || entry.userEmail || t.adminMcpAudit.unknownActor;
           return (
             <div key={entry.id} className="rounded-xl border p-4">
@@ -75,7 +77,7 @@ export function AdminMcpAudit({ entries }: { entries: McpAuditRow[] }) {
                     <Badge variant="secondary">
                       {toolLabel(entry.tool, t.adminMcpAudit.tools as Record<string, string>)}
                     </Badge>
-                    <span className="text-sm font-medium">{placeName}</span>
+                    <span className="text-sm font-medium">{target}</span>
                   </div>
                   <p className="text-xs text-muted-foreground">
                     {t.adminMcpAudit.actor}: {actor}
