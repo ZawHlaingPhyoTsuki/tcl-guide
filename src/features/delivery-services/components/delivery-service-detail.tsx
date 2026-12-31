@@ -55,6 +55,9 @@ export function DeliveryServiceDetail({
     payment: string;
     telegram: string;
     telegramChannel: string;
+    facebook: string;
+    tiktok: string;
+    googleMaps: string;
     call: string;
     openTelegram: string;
     openChannel: string;
@@ -71,7 +74,10 @@ export function DeliveryServiceDetail({
     service.coverage ||
     paymentInfo ||
     service.telegramUrl ||
-    service.telegramChannelUrl;
+    service.telegramChannelUrl ||
+    service.facebookUrl ||
+    service.tiktokUrl ||
+    service.googleMapsUrl;
 
   return (
     <article className="grid grid-cols-1 gap-x-8 gap-y-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
@@ -204,6 +210,45 @@ export function DeliveryServiceDetail({
                       className={externalLinkClass}
                     >
                       <span className="break-all">{service.telegramChannelUrl}</span>
+                      <ExternalLink className="mt-1 size-3.5 shrink-0" aria-hidden />
+                    </a>
+                  </InfoRow>
+                ) : null}
+                {service.facebookUrl ? (
+                  <InfoRow icon={ExternalLink} label={labels.facebook}>
+                    <a
+                      href={service.facebookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={externalLinkClass}
+                    >
+                      <span className="break-all">{service.facebookUrl}</span>
+                      <ExternalLink className="mt-1 size-3.5 shrink-0" aria-hidden />
+                    </a>
+                  </InfoRow>
+                ) : null}
+                {service.tiktokUrl ? (
+                  <InfoRow icon={ExternalLink} label={labels.tiktok}>
+                    <a
+                      href={service.tiktokUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={externalLinkClass}
+                    >
+                      <span className="break-all">{service.tiktokUrl}</span>
+                      <ExternalLink className="mt-1 size-3.5 shrink-0" aria-hidden />
+                    </a>
+                  </InfoRow>
+                ) : null}
+                {service.googleMapsUrl ? (
+                  <InfoRow icon={MapPin} label={labels.googleMaps}>
+                    <a
+                      href={service.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={externalLinkClass}
+                    >
+                      <span className="break-all">{service.googleMapsUrl}</span>
                       <ExternalLink className="mt-1 size-3.5 shrink-0" aria-hidden />
                     </a>
                   </InfoRow>

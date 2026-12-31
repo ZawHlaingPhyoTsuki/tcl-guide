@@ -50,6 +50,13 @@
       "when": 1798747596164,
       "tag": "0006_chief_shockwave",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798752666351,
+      "tag": "0007_fearless_cobalt_man",
+      "breakpoints": true
     }
   ]
 }

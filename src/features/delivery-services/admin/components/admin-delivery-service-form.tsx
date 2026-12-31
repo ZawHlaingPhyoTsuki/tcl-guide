@@ -89,7 +89,9 @@ export function AdminDeliveryServiceForm({
         service?.operatingHours?.close ?? (service ? "" : "7:00 PM"),
       ),
       telegramUrl: service?.telegramUrl ?? "",
-      telegramChannelUrl: service?.telegramChannelUrl ?? "",
+      facebookUrl: service?.facebookUrl ?? "",
+      tiktokUrl: service?.tiktokUrl ?? "",
+      googleMapsUrl: service?.googleMapsUrl ?? "",
       paymentInfoMy: service?.paymentInfoMy ?? "",
       paymentInfoEn: service?.paymentInfoEn ?? "",
       coverage: service?.coverage ?? "",
@@ -152,7 +154,10 @@ export function AdminDeliveryServiceForm({
           address: toOptional(value.address) ?? (service ? null : undefined),
           operatingHours: operatingHours ?? (service ? null : undefined),
           telegramUrl: toOptional(value.telegramUrl) ?? (service ? null : undefined),
-          telegramChannelUrl: toOptional(value.telegramChannelUrl) ?? (service ? null : undefined),
+          telegramChannelUrl: service?.telegramChannelUrl ?? (service ? null : undefined),
+          facebookUrl: toOptional(value.facebookUrl) ?? (service ? null : undefined),
+          tiktokUrl: toOptional(value.tiktokUrl) ?? (service ? null : undefined),
+          googleMapsUrl: toOptional(value.googleMapsUrl) ?? (service ? null : undefined),
           paymentInfoMy: toOptional(value.paymentInfoMy) ?? (service ? null : undefined),
           paymentInfoEn: toOptional(value.paymentInfoEn) ?? (service ? null : undefined),
           coverage: toOptional(value.coverage) ?? (service ? null : undefined),
@@ -461,13 +466,33 @@ export function AdminDeliveryServiceForm({
             />
           )}
         </form.Field>
-        <form.Field name="telegramChannelUrl">
+        <form.Field name="facebookUrl">
           {(field) => (
             <FormTextField
-              id="delivery-channel"
-              label={t.adminDeliveryServiceForm.telegramChannelUrl}
+              id="delivery-facebook"
+              label={t.adminDeliveryServiceForm.facebookUrl}
               field={field}
-              placeholder="https://t.me/..."
+              placeholder="https://facebook.com/..."
+            />
+          )}
+        </form.Field>
+        <form.Field name="tiktokUrl">
+          {(field) => (
+            <FormTextField
+              id="delivery-tiktok"
+              label={t.adminDeliveryServiceForm.tiktokUrl}
+              field={field}
+              placeholder="https://tiktok.com/@..."
+            />
+          )}
+        </form.Field>
+        <form.Field name="googleMapsUrl">
+          {(field) => (
+            <FormTextField
+              id="delivery-google-maps"
+              label={t.adminDeliveryServiceForm.googleMapsUrl}
+              field={field}
+              placeholder="https://maps.google.com/..."
             />
           )}
         </form.Field>
