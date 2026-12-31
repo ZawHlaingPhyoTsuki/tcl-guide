@@ -61,6 +61,7 @@ export default async function DeliveryServicePage({
               googleMaps: t.deliveryServices.googleMaps,
               call: t.deliveryServices.call,
               openTelegram: t.deliveryServices.openTelegram,
+              directions: t.detail.directions,
             }}
           />
         </div>

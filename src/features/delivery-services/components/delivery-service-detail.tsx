@@ -59,6 +59,7 @@ export function DeliveryServiceDetail({
     googleMaps: string;
     call: string;
     openTelegram: string;
+    directions: string;
   };
 }) {
   const hours = formatOperatingHours(service.operatingHours);
@@ -152,6 +153,22 @@ export function DeliveryServiceDetail({
                 >
                   <Send aria-hidden />
                   {labels.openTelegram}
+                </a>
+              ) : null}
+              {service.googleMapsUrl ? (
+                <a
+                  href={service.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonVariants({
+                    variant:
+                      service.phoneNumbers?.[0] || service.telegramUrl ? "outline" : "default",
+                    size: "lg",
+                    className: "h-11 text-base",
+                  })}
+                >
+                  <MapPin aria-hidden />
+                  {labels.directions}
                 </a>
               ) : null}
             </div>
