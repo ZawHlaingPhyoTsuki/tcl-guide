@@ -104,7 +104,7 @@ export function DeliveryServiceDetail({
             {service.name}
           </h1>
           {description ? (
-            <p className="mt-4 max-w-prose text-base leading-7 whitespace-pre-line text-muted-foreground">
+            <p className="mt-4 max-w-prose text-base leading-7 wrap-break-word whitespace-pre-line text-muted-foreground">
               {description}
             </p>
           ) : null}
