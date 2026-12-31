@@ -29,7 +29,7 @@ export function PublicNavLinks() {
   ] as const;
 
   return (
-    <div className="ml-4 hidden items-center gap-1 sm:flex">
+    <div className="ml-4 hidden items-center gap-1 lg:flex">
       {links.map(({ href, label }) => {
         const active = isNavActive(pathname, href);
         return (

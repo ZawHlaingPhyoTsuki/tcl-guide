@@ -34,14 +34,14 @@ export function MobilePublicMenu() {
           <Button
             variant="ghost"
             size="icon"
-            className="sm:hidden"
+            className="lg:hidden"
             aria-label={t.mobileMenu.open}
           />
         }
       >
         <MenuIcon aria-hidden />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-48 sm:hidden">
+      <DropdownMenuContent align="end" className="w-48 lg:hidden">
         {links.map(({ href, label }) => {
           const active = isNavActive(pathname, href);
           return (

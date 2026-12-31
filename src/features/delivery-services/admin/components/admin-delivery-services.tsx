@@ -32,6 +32,7 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useDictionary, useLocale } from "@/i18n/dictionary-provider";
+import { PhotoPreviewDialog } from "@/features/places/components/photo-preview-dialog";
 
 import { deleteDeliveryService, updateDeliveryService } from "../../delivery-services-actions";
 import type { DeliveryService } from "../../types/delivery-service";
@@ -45,6 +46,9 @@ export function AdminDeliveryServices({ initialServices }: { initialServices: De
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<string | null>(null);
+  const [preview, setPreview] = useState<{ photos: string[]; name: string; index: number } | null>(
+    null,
+  );
 
   useEffect(() => {
     // oxlint-disable-next-line react/set-state-in-effect -- sync refreshed server data
@@ -144,13 +148,22 @@ export function AdminDeliveryServices({ initialServices }: { initialServices: De
             >
               {service.imageUrl ? (
                 <ItemMedia variant="image">
-                  {/* oxlint-disable-next-line nextjs/no-img-element -- external/storage URL */}
-                  <img
-                    src={service.imageUrl}
-                    alt=""
-                    loading="lazy"
-                    className="size-full object-cover"
-                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setPreview({ photos: [service.imageUrl!], name: service.name, index: 0 })
+                    }
+                    aria-label={service.name}
+                    className="block size-full cursor-zoom-in"
+                  >
+                    {/* oxlint-disable-next-line nextjs/no-img-element -- external/storage URL */}
+                    <img
+                      src={service.imageUrl}
+                      alt=""
+                      loading="lazy"
+                      className="size-full object-cover"
+                    />
+                  </button>
                 </ItemMedia>
               ) : null}
               <ItemContent className="min-w-0">
@@ -225,6 +238,15 @@ export function AdminDeliveryServices({ initialServices }: { initialServices: De
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <PhotoPreviewDialog
+        photos={preview?.photos ?? []}
+        index={preview?.index ?? 0}
+        placeName={preview?.name ?? ""}
+        open={preview !== null}
+        onOpenChange={(open) => !open && setPreview(null)}
+        onIndexChange={(index) => setPreview((current) => (current ? { ...current, index } : null))}
+      />
     </div>
   );
 }

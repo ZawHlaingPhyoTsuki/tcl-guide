@@ -56,10 +56,12 @@ export default async function DeliveryServicePage({
               coverage: t.deliveryServices.coverage,
               payment: t.deliveryServices.payment,
               telegram: t.deliveryServices.telegram,
-              telegramChannel: t.deliveryServices.telegramChannel,
+              facebook: t.deliveryServices.facebook,
+              tiktok: t.deliveryServices.tiktok,
+              googleMaps: t.deliveryServices.googleMaps,
               call: t.deliveryServices.call,
               openTelegram: t.deliveryServices.openTelegram,
-              openChannel: t.deliveryServices.openChannel,
+              directions: t.detail.directions,
             }}
           />
         </div>

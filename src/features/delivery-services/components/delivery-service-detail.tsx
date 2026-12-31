@@ -54,10 +54,12 @@ export function DeliveryServiceDetail({
     coverage: string;
     payment: string;
     telegram: string;
-    telegramChannel: string;
+    facebook: string;
+    tiktok: string;
+    googleMaps: string;
     call: string;
     openTelegram: string;
-    openChannel: string;
+    directions: string;
   };
 }) {
   const hours = formatOperatingHours(service.operatingHours);
@@ -71,7 +73,9 @@ export function DeliveryServiceDetail({
     service.coverage ||
     paymentInfo ||
     service.telegramUrl ||
-    service.telegramChannelUrl;
+    service.facebookUrl ||
+    service.tiktokUrl ||
+    service.googleMapsUrl;
 
   return (
     <article className="grid grid-cols-1 gap-x-8 gap-y-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
@@ -101,7 +105,7 @@ export function DeliveryServiceDetail({
             {service.name}
           </h1>
           {description ? (
-            <p className="mt-4 max-w-prose text-base leading-7 whitespace-pre-line text-muted-foreground">
+            <p className="mt-4 max-w-prose text-base leading-7 wrap-break-word whitespace-pre-line text-muted-foreground">
               {description}
             </p>
           ) : null}
@@ -151,6 +155,22 @@ export function DeliveryServiceDetail({
                   {labels.openTelegram}
                 </a>
               ) : null}
+              {service.googleMapsUrl ? (
+                <a
+                  href={service.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonVariants({
+                    variant:
+                      service.phoneNumbers?.[0] || service.telegramUrl ? "outline" : "default",
+                    size: "lg",
+                    className: "h-11 text-base",
+                  })}
+                >
+                  <MapPin aria-hidden />
+                  {labels.directions}
+                </a>
+              ) : null}
             </div>
 
             {hasInfo ? (
@@ -195,15 +215,41 @@ export function DeliveryServiceDetail({
                     </a>
                   </InfoRow>
                 ) : null}
-                {service.telegramChannelUrl ? (
-                  <InfoRow icon={ExternalLink} label={labels.telegramChannel}>
+                {service.facebookUrl ? (
+                  <InfoRow icon={ExternalLink} label={labels.facebook}>
                     <a
-                      href={service.telegramChannelUrl}
+                      href={service.facebookUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={externalLinkClass}
                     >
-                      <span className="break-all">{service.telegramChannelUrl}</span>
+                      <span className="break-all">{service.facebookUrl}</span>
+                      <ExternalLink className="mt-1 size-3.5 shrink-0" aria-hidden />
+                    </a>
+                  </InfoRow>
+                ) : null}
+                {service.tiktokUrl ? (
+                  <InfoRow icon={ExternalLink} label={labels.tiktok}>
+                    <a
+                      href={service.tiktokUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={externalLinkClass}
+                    >
+                      <span className="break-all">{service.tiktokUrl}</span>
+                      <ExternalLink className="mt-1 size-3.5 shrink-0" aria-hidden />
+                    </a>
+                  </InfoRow>
+                ) : null}
+                {service.googleMapsUrl ? (
+                  <InfoRow icon={MapPin} label={labels.googleMaps}>
+                    <a
+                      href={service.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={externalLinkClass}
+                    >
+                      <span className="break-all">{service.googleMapsUrl}</span>
                       <ExternalLink className="mt-1 size-3.5 shrink-0" aria-hidden />
                     </a>
                   </InfoRow>

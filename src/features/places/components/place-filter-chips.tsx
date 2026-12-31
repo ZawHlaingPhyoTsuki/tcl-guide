@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { LayoutGrid } from "lucide-react";
 
 import type { Category } from "@/features/categories/types/category";
@@ -9,17 +10,26 @@ import { useDictionary, useLocale } from "@/i18n/dictionary-provider";
 import { displayName } from "@/i18n/display-name";
 
 import { useUrlParam } from "../hooks/use-url-param";
+import type { Place } from "../types/place";
 
 export function PlaceFilterChips({
   categories,
+  places,
   className,
 }: {
   categories: Category[];
+  places?: Pick<Place, "categoryId">[];
   className?: string;
 }) {
   const [active, setActive] = useUrlParam("category");
   const t = useDictionary();
   const locale = useLocale();
+  const counts = useMemo(() => {
+    if (!places) return null;
+    const map = new Map<string, number>();
+    for (const p of places) map.set(p.categoryId, (map.get(p.categoryId) ?? 0) + 1);
+    return map;
+  }, [places]);
 
   return (
     <fieldset
@@ -38,6 +48,7 @@ export function PlaceFilterChips({
       >
         <LayoutGrid aria-hidden />
         {t.chips.all}
+        {counts ? ` (${places?.length ?? 0})` : null}
       </Button>
       {categories.map((category) => {
         const isActive = active === category.slug;
@@ -51,6 +62,7 @@ export function PlaceFilterChips({
             className="h-9 shrink-0 px-3.5"
           >
             {displayName(category.nameMy, category.nameEn, locale)}
+            {counts ? ` (${counts.get(category.id) ?? 0})` : null}
           </Button>
         );
       })}

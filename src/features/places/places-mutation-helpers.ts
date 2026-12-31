@@ -37,9 +37,13 @@ export async function generatePlaceSlug(nameEn?: string | null) {
 
 export function revalidatePlacePages() {
   revalidateTag("places", { expire: 0 });
+  revalidateTag("categories", { expire: 0 });
+  revalidateTag("areas", { expire: 0 });
   revalidatePath("/");
   revalidatePath("/map");
   revalidatePath("/dashboard");
   revalidatePath("/dashboard/places");
+  revalidatePath("/dashboard/categories");
+  revalidatePath("/dashboard/areas");
   revalidatePath("/places/[id]", "page");
 }

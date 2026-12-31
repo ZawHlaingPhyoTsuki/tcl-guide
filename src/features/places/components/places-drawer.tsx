@@ -34,6 +34,7 @@ const VARIANT_CLASSES = {
 export function PlacesDrawer({
   places,
   categories,
+  allPlaces,
   selectedPlaceId,
   onSelect,
   open,
@@ -44,6 +45,7 @@ export function PlacesDrawer({
 }: {
   places: Place[];
   categories: Category[];
+  allPlaces?: Place[];
   selectedPlaceId: string | null;
   onSelect: (id: string) => void;
   open: boolean;
@@ -164,7 +166,7 @@ export function PlacesDrawer({
           </Suspense>
         </div>
         <div className={classes.chips}>
-          <PlaceFilterChips categories={categories} />
+          <PlaceFilterChips categories={categories} places={allPlaces ?? places} />
         </div>
         <div className={classes.list}>
           <PlaceList places={places} selectedPlaceId={selectedPlaceId} onSelect={onSelect} />

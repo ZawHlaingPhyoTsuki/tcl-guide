@@ -77,6 +77,7 @@ export function PlacesExplorer({
         variant="side"
         places={filteredPlaces}
         categories={categories}
+        allPlaces={places}
         selectedPlaceId={effectiveSelected}
         onSelect={setSelectedPlaceId}
         open={sidebarOpen}
@@ -110,7 +111,11 @@ export function PlacesExplorer({
           </div>
           <Suspense fallback={<div className="h-9" />}>
             {/* Mobile: filter chips overlay below the search bar. */}
-            <PlaceFilterChips categories={categories} className="pointer-events-auto w-full" />
+            <PlaceFilterChips
+              categories={categories}
+              places={places}
+              className="pointer-events-auto w-full"
+            />
           </Suspense>
         </div>
 
@@ -119,6 +124,7 @@ export function PlacesExplorer({
           variant="bottom"
           places={filteredPlaces}
           categories={categories}
+          allPlaces={places}
           selectedPlaceId={effectiveSelected}
           onSelect={handleMobileSelect}
           open={drawerOpen}
