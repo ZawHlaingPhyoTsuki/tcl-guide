@@ -34,6 +34,7 @@ const base = {
   tags: [],
   latitude: null,
   longitude: null,
+  logoUrl: null,
   photos: [],
   isActive: true,
   createdAt: new Date(),

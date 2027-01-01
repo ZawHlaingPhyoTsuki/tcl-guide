@@ -48,6 +48,7 @@ const placeInputFields = {
   tags: z.array(z.enum(PLACE_TAGS)).optional(),
   latitude: z.number().min(-90).max(90).nullable().optional(),
   longitude: z.number().min(-180).max(180).nullable().optional(),
+  logoUrl: httpsUrlSchema("Enter a valid logo URL starting with https://").nullable().optional(),
   photos: z.array(z.string().url()).optional(),
   isActive: z.boolean().optional(),
 };

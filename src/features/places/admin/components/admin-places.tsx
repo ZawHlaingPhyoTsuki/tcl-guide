@@ -293,13 +293,13 @@ export function AdminPlaces({
               variant="outline"
               className="bg-card sm:flex-nowrap hover:bg-muted/30"
             >
-              {place.photos[0] ? (
+              {(place.logoUrl ?? place.photos[0]) ? (
                 <ItemMedia variant="image">
                   <button
                     type="button"
                     onClick={() =>
                       setPreview({
-                        photos: place.photos,
+                        photos: place.photos.length > 0 ? place.photos : [place.logoUrl!],
                         name: displayName(place.nameMy, place.nameEn, locale),
                         index: 0,
                       })
@@ -310,13 +310,13 @@ export function AdminPlaces({
                     className="block size-full cursor-zoom-in"
                   >
                     {/* oxlint-disable-next-line nextjs/no-img-element -- external/storage URL */}
-                    <img src={place.photos[0]} alt="" />
+                    <img src={(place.logoUrl ?? place.photos[0])!} alt="" />
                   </button>
                 </ItemMedia>
               ) : null}
-              {place.photos.length > 1 ? (
+              {place.photos.length > 0 ? (
                 <span className="text-xs text-muted-foreground tabular-nums">
-                  +{place.photos.length - 1}
+                  {place.photos.length}
                 </span>
               ) : null}
               <ItemContent className="min-w-0">

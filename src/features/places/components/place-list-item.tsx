@@ -52,11 +52,11 @@ export function PlaceListItem({
         aria-pressed={active}
         className="flex min-w-0 flex-1 items-center gap-3 rounded-lg text-left focus:outline-none"
       >
-        {place.photos[0] ? (
+        {(place.logoUrl ?? place.photos[0]) ? (
           <>
             {/* oxlint-disable-next-line nextjs/no-img-element -- external/storage URL */}
             <img
-              src={place.photos[0]}
+              src={place.logoUrl ?? place.photos[0]}
               alt=""
               loading="lazy"
               className="size-16 shrink-0 rounded-xl object-cover"

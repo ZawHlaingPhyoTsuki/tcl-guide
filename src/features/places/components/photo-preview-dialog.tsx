@@ -38,7 +38,7 @@ export function PhotoPreviewDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-2xl">
+      <DialogContent className="sm:max-w-3xl">
         <DialogHeader>
           <DialogTitle className="sr-only">{t.photoDialog.title(placeName)}</DialogTitle>
         </DialogHeader>
@@ -46,13 +46,13 @@ export function PhotoPreviewDialog({
         <img
           src={photos[current]}
           alt={t.photoDialog.photoAlt(current + 1, total)}
-          className="max-h-[70vh] w-full object-contain"
+          className="max-h-[72dvh] w-full rounded-xl bg-muted object-contain"
         />
         <div className="flex items-center justify-between gap-2">
           <Button
             type="button"
             variant="outline"
-            size="icon-sm"
+            className="size-10"
             disabled={current === 0}
             onClick={() => onIndexChange(current - 1)}
             aria-label={t.photoDialog.previous}
@@ -65,7 +65,7 @@ export function PhotoPreviewDialog({
           <Button
             type="button"
             variant="outline"
-            size="icon-sm"
+            className="size-10"
             disabled={current === total - 1}
             onClick={() => onIndexChange(current + 1)}
             aria-label={t.photoDialog.next}

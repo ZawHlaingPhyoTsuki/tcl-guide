@@ -28,6 +28,7 @@ const placeImportRowSchema = z.looseObject({
   tags: z.array(z.string()).optional(),
   latitude: optionalNumber,
   longitude: optionalNumber,
+  logoUrl: optionalText,
   photos: z.array(z.string()).optional(),
   isActive: z.boolean().optional(),
 });
@@ -149,6 +150,7 @@ export function previewPlaceImportRows(
       tags: value.tags ?? [],
       latitude: value.latitude ?? null,
       longitude: value.longitude ?? null,
+      logoUrl: text(value.logoUrl),
       photos: value.photos ?? [],
       isActive: false,
     };

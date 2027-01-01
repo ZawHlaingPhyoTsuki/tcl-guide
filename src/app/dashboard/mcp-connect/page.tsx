@@ -1,7 +1,8 @@
 import { CopyUrl } from "@/features/connect/components/copy-url";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { siteUrl } from "@/lib/site-url";
 
-const ADMIN_MCP_URL = "https://tcl-guide.vercel.app/api/admin/mcp";
+const ADMIN_MCP_URL = `${siteUrl()}/api/admin/mcp`;
 
 export default async function AdminMcpConnectPage() {
   const t = await getDictionary();

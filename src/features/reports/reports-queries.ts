@@ -4,9 +4,11 @@ import { requireAdmin } from "@/features/auth/admin-session";
 import { db } from "@/lib/db";
 import { placeReports, places } from "@/lib/db/schema";
 
+import type { ReportKind } from "./reports-schema";
+
 export type PlaceReportRow = {
   id: string;
-  kind: "place_issue" | "new_place" | "other";
+  kind: ReportKind;
   placeId: string | null;
   placeName: string | null;
   placeNameMy: string | null;

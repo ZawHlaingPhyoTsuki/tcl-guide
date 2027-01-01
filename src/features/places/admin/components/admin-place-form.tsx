@@ -113,6 +113,9 @@ export function AdminPlaceForm({
   onSaved: (place: Place) => void;
   onCancel: () => void;
 }) {
+  const [logoUrl, setLogoUrl] = useState<string | null>(place?.logoUrl ?? null);
+  const [removedLogo, setRemovedLogo] = useState<string | null>(null);
+  const [pendingLogo, setPendingLogo] = useState<{ file: File; previewUrl: string } | null>(null);
   const [photos, setPhotos] = useState<string[]>([...(place?.photos ?? [])]);
   const [removedPhotos, setRemovedPhotos] = useState<string[]>([]);
   // Selected but not yet uploaded. Nothing reaches storage until submit,
@@ -121,7 +124,9 @@ export function AdminPlaceForm({
   const [error, setError] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [photoError, setPhotoError] = useState<string | null>(null);
+  const [logoError, setLogoError] = useState<string | null>(null);
   const [previewIndex, setPreviewIndex] = useState<number | null>(null);
+  const [logoPreviewOpen, setLogoPreviewOpen] = useState(false);
   // Slug auto-fills from the English name until the admin types one;
   // editing a place that already has a slug never overwrites it.
   const [slugTouched, setSlugTouched] = useState(!!place?.slug);
@@ -136,6 +141,16 @@ export function AdminPlaceForm({
   useEffect(
     () => () => {
       pendingRef.current.forEach((item) => URL.revokeObjectURL(item.previewUrl));
+    },
+    [],
+  );
+  const pendingLogoRef = useRef(pendingLogo);
+  useEffect(() => {
+    pendingLogoRef.current = pendingLogo;
+  }, [pendingLogo]);
+  useEffect(
+    () => () => {
+      if (pendingLogoRef.current) URL.revokeObjectURL(pendingLogoRef.current.previewUrl);
     },
     [],
   );
@@ -178,6 +193,7 @@ export function AdminPlaceForm({
       // Upload staged files first. On failure the batch URLs are deleted
       // again, so a failed save never leaves orphans behind either.
       const uploaded: string[] = [];
+      let uploadedLogo: string | null = null;
       const priceMin =
         value.priceMin.trim() === "" ? (place ? null : undefined) : Number(value.priceMin);
       const priceMax =
@@ -206,12 +222,29 @@ export function AdminPlaceForm({
         tags: value.tags,
         latitude: latitudeText ? Number(latitudeText) : place ? null : undefined,
         longitude: longitudeText ? Number(longitudeText) : place ? null : undefined,
+        logoUrl: logoUrl ?? (place ? null : undefined),
         photos,
         isActive: value.isActive,
       };
       try {
         let convertedCount = 0;
         let convertedBytes = 0;
+        if (pendingLogoRef.current) {
+          const prepared = await prepareImageForUpload(pendingLogoRef.current.file);
+          if (prepared.converted) {
+            convertedCount += 1;
+            convertedBytes += prepared.savedBytes;
+          }
+          const ticket = await requestUpload(prepared.file.type);
+          const response = await fetch(ticket.uploadUrl, {
+            method: "PUT",
+            headers: { "Content-Type": prepared.file.type },
+            body: prepared.file,
+          });
+          if (!response.ok)
+            throw new Error(t.adminForm.errorUpload(pendingLogoRef.current.file.name));
+          uploadedLogo = ticket.url;
+        }
         for (const item of pendingRef.current) {
           const prepared = await prepareImageForUpload(item.file);
           if (prepared.converted) {
@@ -231,21 +264,31 @@ export function AdminPlaceForm({
           const savedKb = Math.round(convertedBytes / 1024);
           toast.success(formatPhotoShrinkHint(convertedCount, savedKb));
         }
+        input.logoUrl = uploadedLogo ?? logoUrl ?? (place ? null : undefined);
         input.photos = [...photos, ...uploaded];
         const saved = place ? await updatePlace(place.id, input) : await createPlace(input);
         try {
-          await Promise.all(removedPhotos.map((url) => removeUpload(url)));
+          await Promise.all([
+            ...removedPhotos.map((url) => removeUpload(url)),
+            ...(removedLogo && removedLogo !== saved.logoUrl ? [removeUpload(removedLogo)] : []),
+          ]);
         } catch {
           setError(t.adminForm.errorPhotosRemoved);
           return;
         }
         setRemovedPhotos([]);
+        setRemovedLogo(null);
         pendingRef.current.forEach((item) => URL.revokeObjectURL(item.previewUrl));
         setPending([]);
+        if (pendingLogoRef.current) URL.revokeObjectURL(pendingLogoRef.current.previewUrl);
+        setPendingLogo(null);
         onSaved(saved);
       } catch (requestError) {
         // The place was not saved, so batch URLs would orphan — delete them.
-        await Promise.allSettled(uploaded.map((url) => removeUpload(url)));
+        await Promise.allSettled([
+          ...uploaded.map((url) => removeUpload(url)),
+          ...(uploadedLogo ? [removeUpload(uploadedLogo)] : []),
+        ]);
         setError(userError(requestError, t.adminForm.errorSave));
       } finally {
         setIsSaving(false);
@@ -261,6 +304,30 @@ export function AdminPlaceForm({
       form.setFieldValue("slug", slugifyPlaceName(nameEnValue) ?? "");
     }
   }, [nameEnValue, slugTouched, form]);
+
+  function stageLogo(file: File | undefined) {
+    if (!file) return;
+    setLogoError(null);
+    if (!(ACCEPTED_IMAGE_TYPES as readonly string[]).includes(file.type)) {
+      setLogoError(t.adminForm.errorFileType(file.name));
+      return;
+    }
+    if (file.size > MAX_IMAGE_BYTES) {
+      setLogoError(t.adminForm.errorFileSize(file.name));
+      return;
+    }
+    if (pendingLogoRef.current) URL.revokeObjectURL(pendingLogoRef.current.previewUrl);
+    setPendingLogo({ file, previewUrl: URL.createObjectURL(file) });
+  }
+
+  function clearLogo() {
+    if (pendingLogoRef.current) URL.revokeObjectURL(pendingLogoRef.current.previewUrl);
+    setPendingLogo(null);
+    if (logoUrl) {
+      setRemovedLogo(logoUrl);
+      setLogoUrl(null);
+    }
+  }
 
   function stageFiles(files: File[]) {
     if (files.length === 0) return;
@@ -290,6 +357,8 @@ export function AdminPlaceForm({
   function handleCancel() {
     pendingRef.current.forEach((item) => URL.revokeObjectURL(item.previewUrl));
     setPending([]);
+    if (pendingLogoRef.current) URL.revokeObjectURL(pendingLogoRef.current.previewUrl);
+    setPendingLogo(null);
     onCancel();
   }
 
@@ -432,6 +501,44 @@ export function AdminPlaceForm({
             );
           }}
         </form.Field>
+        <div className="grid gap-1">
+          <Label htmlFor="logo">{t.adminForm.logo}</Label>
+          <Input
+            id="logo"
+            type="file"
+            accept={ACCEPTED_IMAGE_TYPES.join(",")}
+            disabled={isSaving}
+            onChange={(event) => {
+              stageLogo(event.target.files?.[0]);
+              event.target.value = "";
+            }}
+          />
+          <p className="text-xs text-muted-foreground">{t.adminForm.logoHint}</p>
+          {logoUrl || pendingLogo ? (
+            <div className="flex flex-wrap gap-2">
+              <Attachment size="sm" state="done" className="min-w-0">
+                <AttachmentMedia variant="image">
+                  {/* oxlint-disable-next-line nextjs/no-img-element -- preview URLs may be local object URLs */}
+                  <img src={pendingLogo?.previewUrl ?? logoUrl ?? ""} alt={t.adminForm.logo} />
+                </AttachmentMedia>
+                <AttachmentTrigger
+                  onClick={() => setLogoPreviewOpen(true)}
+                  aria-label={t.adminForm.previewLabel(t.adminForm.logo)}
+                />
+                <AttachmentActions>
+                  <AttachmentAction aria-label={t.adminForm.removeLogo} onClick={clearLogo}>
+                    <X />
+                  </AttachmentAction>
+                </AttachmentActions>
+              </Attachment>
+            </div>
+          ) : null}
+          {logoError ? (
+            <p role="alert" className="text-destructive text-xs">
+              {logoError}
+            </p>
+          ) : null}
+        </div>
         <div className="grid gap-1">
           <Label htmlFor="photos">{t.adminForm.photos}</Label>
           <Input
@@ -702,16 +809,28 @@ export function AdminPlaceForm({
       </FieldGroup>
       <form.Subscribe selector={(state) => state.values.nameMy}>
         {(nameMy) => (
-          <PhotoPreviewDialog
-            photos={allPhotos}
-            index={previewIndex ?? 0}
-            placeName={nameMy}
-            open={previewIndex !== null}
-            onOpenChange={(open) => {
-              if (!open) setPreviewIndex(null);
-            }}
-            onIndexChange={setPreviewIndex}
-          />
+          <>
+            <PhotoPreviewDialog
+              photos={allPhotos}
+              index={previewIndex ?? 0}
+              placeName={nameMy}
+              open={previewIndex !== null}
+              onOpenChange={(open) => {
+                if (!open) setPreviewIndex(null);
+              }}
+              onIndexChange={setPreviewIndex}
+            />
+            <PhotoPreviewDialog
+              photos={[pendingLogo?.previewUrl ?? logoUrl ?? ""]}
+              index={0}
+              placeName={nameMy}
+              open={logoPreviewOpen && Boolean(pendingLogo?.previewUrl ?? logoUrl)}
+              onOpenChange={(open) => {
+                if (!open) setLogoPreviewOpen(false);
+              }}
+              onIndexChange={() => {}}
+            />
+          </>
         )}
       </form.Subscribe>
     </form>

@@ -11,7 +11,7 @@ export const REPORT_REASONS = [
 
 export type ReportReason = (typeof REPORT_REASONS)[number];
 
-export const REPORT_KINDS = ["place_issue", "new_place", "other"] as const;
+export const REPORT_KINDS = ["place_issue", "new_place", "new_delivery_service", "other"] as const;
 export type ReportKind = (typeof REPORT_KINDS)[number];
 
 export const REPORT_STATUSES = ["pending", "resolved", "dismissed"] as const;
@@ -40,7 +40,7 @@ export type CreateReportInput = CreatePlaceIssueInput;
 
 export const createPublicSubmissionSchema = z
   .object({
-    kind: z.enum(["new_place", "other"]),
+    kind: z.enum(["new_place", "new_delivery_service", "other"]),
     placeId: z.undefined().optional(),
     placeName: z.string().trim().max(200).optional(),
     reason: z.undefined().optional(),
@@ -49,11 +49,14 @@ export const createPublicSubmissionSchema = z
     website: honeypotSchema,
   })
   .superRefine((value, ctx) => {
-    if (value.kind === "new_place" && !value.placeName) {
+    if ((value.kind === "new_place" || value.kind === "new_delivery_service") && !value.placeName) {
       ctx.addIssue({
         code: "custom",
         path: ["placeName"],
-        message: "Place name is required",
+        message:
+          value.kind === "new_delivery_service"
+            ? "Delivery service name is required"
+            : "Place name is required",
       });
     }
   });

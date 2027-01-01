@@ -35,10 +35,10 @@ function PlaceCard({ place }: { place: Place }) {
         className="gap-0 rounded-2xl border border-border bg-card py-0 ring-0 transition-[border-color,box-shadow,transform] duration-[var(--motion-duration-hover)] ease-[var(--motion-ease-out)] group-hover:-translate-y-0.5 group-hover:border-primary/40 group-hover:shadow-md motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
       >
         <div className="relative aspect-4/3 w-full overflow-hidden bg-muted">
-          {place.photos[0] ? (
+          {(place.logoUrl ?? place.photos[0]) ? (
             // oxlint-disable-next-line nextjs/no-img-element -- external/storage URL
             <img
-              src={place.photos[0]}
+              src={place.logoUrl ?? place.photos[0]}
               alt=""
               loading="lazy"
               className="size-full object-cover transition-transform duration-[var(--motion-duration-image)] ease-[var(--motion-ease-out)] group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"

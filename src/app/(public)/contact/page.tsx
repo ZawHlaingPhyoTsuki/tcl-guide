@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { Route } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Inbox, Mail, MapPin } from "lucide-react";
-import { FacebookIcon } from "@/components/icons/facebook-icon";
+import { FacebookIcon } from "@/components/icons/social-icons";
 
 import { PageHeader } from "@/components/page-header";
 import { PublicFooter } from "@/components/public-footer";
