@@ -223,6 +223,8 @@ export const my: Dictionary = {
     telegram: "Telegram",
     share: "မျှဝေရန်",
     copied: "လင့်ခ် ကူးပြီးပါပြီ",
+    copyLink: "လင့်ခ်ကူးယူရန်",
+    moreShare: "နောက်ထပ်",
     updated: (relative: string) => `${relative} မှာ အပ်ဒိတ်လုပ်ထားသည်`,
     correction: "အမှားတွေ့ပါသလား။ ပြင်ဆင်ရန် အကြံပြုပါ",
     reportIssue: "ပြဿနာ တိုင်ကြားရန်",

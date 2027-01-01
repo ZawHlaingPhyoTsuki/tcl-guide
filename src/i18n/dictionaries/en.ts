@@ -222,6 +222,8 @@ export const en = {
     telegram: "Telegram",
     share: "Share",
     copied: "Link copied",
+    copyLink: "Copy link",
+    moreShare: "More",
     updated: (relative: string) => `Updated ${relative}`,
     correction: "See something wrong? Suggest a correction",
     reportIssue: "Report an issue",

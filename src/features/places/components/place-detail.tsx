@@ -13,13 +13,14 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import { FacebookIcon } from "@/components/icons/facebook-icon";
+import { FacebookIcon } from "@/components/icons/social-icons";
 import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { displayName } from "@/i18n/display-name";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { getLocale } from "@/i18n/get-locale";
 import { ReportPlaceDialog } from "@/features/reports/components/report-place-dialog";
+import { siteUrl } from "@/lib/site-url";
 
 import { formatPriceRange } from "../places-constants";
 import type { Place } from "../types/place";
@@ -222,6 +223,7 @@ export async function PlaceDetail({
           ) : null}
           <SharePlaceButton
             variant="secondary"
+            url={`${siteUrl()}/places/${place.id}`}
             title={name}
             label={t.detail.share}
             copiedLabel={t.detail.copied}

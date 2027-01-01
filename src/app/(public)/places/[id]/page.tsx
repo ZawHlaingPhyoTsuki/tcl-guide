@@ -19,9 +19,28 @@ export async function generateMetadata({ params }: PageProps<"/places/[id]">): P
   const primary = displayName(place.nameMy, place.nameEn, locale);
   const secondary = displayName(place.nameEn, place.nameMy, locale);
   const image = place.logoUrl ?? place.photos[0];
+  const fullTitle = secondary && secondary !== primary ? `${primary} · ${secondary}` : primary;
+  const description = displayName(place.descriptionMy, place.descriptionEn, locale);
+  const path = `/places/${place.id}`;
   return {
-    title: secondary && secondary !== primary ? `${primary} · ${secondary}` : primary,
-    openGraph: image ? { images: [image] } : undefined,
+    title: fullTitle,
+    description: description || undefined,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      siteName: "TCL Guide",
+      title: fullTitle,
+      description: description || undefined,
+      url: path,
+      locale: locale === "my" ? "my_MM" : "en_US",
+      images: image ? [{ url: image }] : undefined,
+    },
+    twitter: {
+      card: image ? "summary_large_image" : "summary",
+      title: fullTitle,
+      description: description || undefined,
+      images: image ? [image] : undefined,
+    },
   };
 }
 
