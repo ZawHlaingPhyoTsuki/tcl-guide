@@ -25,6 +25,7 @@ import { formatPriceRange } from "../places-constants";
 import type { Place } from "../types/place";
 import { PlaceGallery } from "./place-gallery";
 import { PlaceLocationMap } from "./place-location-map";
+import { PlaceLogo } from "./place-logo";
 import { PlaceProfileTabs } from "./place-profile-tabs";
 import { formatRelativeUpdated } from "./relative-updated";
 import { SharePlaceButton } from "./share-place-button";
@@ -195,18 +196,7 @@ export async function PlaceDetail({
             </ul>
           </div>
 
-          <div className="grid size-24 shrink-0 place-items-center overflow-hidden rounded-full border bg-card sm:size-28">
-            {avatar ? (
-              // oxlint-disable-next-line nextjs/no-img-element -- external/storage URL
-              <img
-                src={avatar}
-                alt=""
-                className={`size-full ${place.logoUrl ? "object-contain p-2.5" : "object-cover"}`}
-              />
-            ) : (
-              <MapPin className="size-8 text-muted-foreground" aria-hidden />
-            )}
-          </div>
+          <PlaceLogo image={avatar ?? null} name={name} isLogo={Boolean(place.logoUrl)} />
         </div>
 
         <div className="mt-4 flex items-center gap-2">
