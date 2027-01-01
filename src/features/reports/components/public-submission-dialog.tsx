@@ -27,7 +27,7 @@ import { useDictionary } from "@/i18n/dictionary-provider";
 
 import { createPublicSubmission } from "../reports-actions";
 
-type SubmissionKind = "new_place" | "other";
+type SubmissionKind = "new_place" | "new_delivery_service" | "other";
 
 function FieldError({ errors }: { errors: Array<string | { message?: string } | undefined> }) {
   return (
@@ -51,6 +51,7 @@ export function PublicSubmissionDialog() {
 
   const kindOptions = [
     { value: "new_place", label: t.submission.kinds.new_place },
+    { value: "new_delivery_service", label: t.submission.kinds.new_delivery_service },
     { value: "other", label: t.submission.kinds.other },
   ];
 
@@ -157,23 +158,35 @@ export function PublicSubmissionDialog() {
 
             <form.Subscribe selector={(state) => state.values.kind}>
               {(kind) =>
-                kind === "new_place" ? (
+                kind === "new_place" || kind === "new_delivery_service" ? (
                   <form.Field
                     name="placeName"
                     validators={{
                       onSubmit: ({ value }) =>
-                        value.trim() ? undefined : t.submission.placeNameRequired,
+                        value.trim()
+                          ? undefined
+                          : kind === "new_delivery_service"
+                            ? t.submission.deliveryServiceNameRequired
+                            : t.submission.placeNameRequired,
                     }}
                   >
                     {(field) => (
                       <div className="grid gap-2">
-                        <Label htmlFor={field.name}>{t.submission.placeName}</Label>
+                        <Label htmlFor={field.name}>
+                          {kind === "new_delivery_service"
+                            ? t.submission.deliveryServiceName
+                            : t.submission.placeName}
+                        </Label>
                         <Input
                           id={field.name}
                           value={field.state.value}
                           onBlur={field.handleBlur}
                           onChange={(e) => field.handleChange(e.target.value)}
-                          placeholder={t.submission.placeNamePlaceholder}
+                          placeholder={
+                            kind === "new_delivery_service"
+                              ? t.submission.deliveryServiceNamePlaceholder
+                              : t.submission.placeNamePlaceholder
+                          }
                           maxLength={200}
                         />
                         <FieldError errors={field.state.meta.errors} />
@@ -202,9 +215,9 @@ export function PublicSubmissionDialog() {
                         onBlur={field.handleBlur}
                         onChange={(e) => field.handleChange(e.target.value)}
                         placeholder={
-                          kind === "new_place"
-                            ? t.submission.detailsPlaceholder
-                            : t.submission.detailsOtherPlaceholder
+                          kind === "other"
+                            ? t.submission.detailsOtherPlaceholder
+                            : t.submission.detailsPlaceholder
                         }
                         maxLength={1000}
                         rows={4}

@@ -236,11 +236,15 @@ export const en = {
     kind: "Type",
     kinds: {
       new_place: "New place",
+      new_delivery_service: "New delivery service",
       other: "Other",
     },
     placeName: "Place name",
     placeNamePlaceholder: "Name of the place",
     placeNameRequired: "Enter the place name",
+    deliveryServiceName: "Delivery service name",
+    deliveryServiceNamePlaceholder: "Name of the delivery service",
+    deliveryServiceNameRequired: "Enter the delivery service name",
     details: "Details",
     detailsPlaceholder: "Address/area, map link, hours, phone, or anything useful",
     detailsOtherPlaceholder: "Your message",
@@ -559,6 +563,7 @@ export const en = {
     kinds: {
       place_issue: "Place issue",
       new_place: "New place suggestion",
+      new_delivery_service: "New delivery service suggestion",
       other: "Other message",
     },
   },

@@ -237,11 +237,15 @@ export const my: Dictionary = {
     kind: "အမျိုးအစား",
     kinds: {
       new_place: "နေရာအသစ်",
+      new_delivery_service: "ပို့ဆောင်ဝန်ဆောင်မှုအသစ်",
       other: "အခြား",
     },
     placeName: "နေရာအမည်",
     placeNamePlaceholder: "နေရာ၏ အမည်",
     placeNameRequired: "နေရာအမည် ထည့်ပါ",
+    deliveryServiceName: "ပို့ဆောင်ဝန်ဆောင်မှုအမည်",
+    deliveryServiceNamePlaceholder: "ပို့ဆောင်ဝန်ဆောင်မှု၏ အမည်",
+    deliveryServiceNameRequired: "ပို့ဆောင်ဝန်ဆောင်မှုအမည် ထည့်ပါ",
     details: "အသေးစိတ်",
     detailsPlaceholder: "လိပ်စာ/ဧရိယာ၊ မြေပုံလင့်ခ်၊ ဖွင့်ချိန်၊ ဖုန်း သို့မဟုတ် အသုံးဝင်တဲ့ အချက်အလက်များ",
     detailsOtherPlaceholder: "သင့်မက်ဆေ့ဂျ်",
@@ -554,6 +558,7 @@ export const my: Dictionary = {
     kinds: {
       place_issue: "နေရာ ပြဿနာ",
       new_place: "နေရာအသစ် အကြံပြုချက်",
+      new_delivery_service: "ပို့ဆောင်ဝန်ဆောင်မှုအသစ် အကြံပြုချက်",
       other: "အခြား မက်ဆေ့ဂျ်",
     },
   },

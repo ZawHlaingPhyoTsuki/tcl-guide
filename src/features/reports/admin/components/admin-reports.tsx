@@ -43,6 +43,7 @@ export function AdminReports({ reports }: { reports: PlaceReportRow[] }) {
     { value: "all", label: t.adminReports.allKinds },
     { value: "place_issue", label: t.adminReports.kinds.place_issue },
     { value: "new_place", label: t.adminReports.kinds.new_place },
+    { value: "new_delivery_service", label: t.adminReports.kinds.new_delivery_service },
     { value: "other", label: t.adminReports.kinds.other },
   ];
 
