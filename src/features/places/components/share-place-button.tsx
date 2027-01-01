@@ -88,9 +88,12 @@ export function SharePlaceButton({
         }
       }}
     >
-      <DialogTrigger className={cn(buttonVariants({ variant }), "h-11 rounded-full px-4")}>
+      <DialogTrigger
+        aria-label={label}
+        className={cn(buttonVariants({ variant }), "size-11 shrink-0 rounded-full bg-card p-0")}
+      >
         <Share2 aria-hidden />
-        {label}
+        <span className="sr-only">{label}</span>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>

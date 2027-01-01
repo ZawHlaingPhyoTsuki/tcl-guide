@@ -216,25 +216,27 @@ export async function PlaceDetail({
             <a
               href={tel(place.phone)}
               aria-label={t.detail.phone}
-              className={cn(buttonVariants({ variant: "outline" }), "h-11 w-11 rounded-full p-0")}
+              className={cn(
+                buttonVariants({ variant: "outline" }),
+                "size-11 shrink-0 rounded-full bg-card p-0",
+              )}
             >
               <Phone aria-hidden />
             </a>
           ) : null}
           <SharePlaceButton
-            variant="secondary"
+            variant="outline"
             url={`${siteUrl()}/places/${place.id}`}
             title={name}
             label={t.detail.share}
             copiedLabel={t.detail.copied}
           />
-          {/* text-[0px] hides the dialog trigger's label visually; screen readers still read it. */}
           <ReportPlaceDialog
             placeId={place.id}
             placeName={name}
             className={cn(
-              buttonVariants({ variant: "secondary" }),
-              "h-11 w-11 shrink-0 gap-0 rounded-full p-0 [&>span]:sr-only [&_svg]:size-4",
+              buttonVariants({ variant: "outline" }),
+              "size-11 shrink-0 rounded-full bg-card p-0",
             )}
           />
         </div>

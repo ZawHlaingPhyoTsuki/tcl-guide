@@ -80,13 +80,16 @@ export function ReportPlaceDialog({
       }}
     >
       <DialogTrigger
+        aria-label={t.detail.reportIssue}
         className={
           className ??
           "inline-flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
         }
       >
-        <FlagIcon className="size-4 shrink-0 text-primary" aria-hidden />
-        <span className="flex-1 leading-relaxed text-left">{t.detail.reportIssue}</span>
+        <FlagIcon className="size-4 shrink-0" aria-hidden />
+        <span className={className ? "sr-only" : "flex-1 text-left leading-relaxed"}>
+          {t.detail.reportIssue}
+        </span>
       </DialogTrigger>
       <DialogContent className="max-w-md">
         <DialogHeader>
