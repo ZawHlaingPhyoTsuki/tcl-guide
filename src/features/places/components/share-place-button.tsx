@@ -3,16 +3,21 @@
 import { useState } from "react";
 import { Share2 } from "lucide-react";
 
+import type { VariantProps } from "class-variance-authority";
+import { cn } from "cn";
+
 import { buttonVariants } from "@/components/ui/button";
 
 export function SharePlaceButton({
   title,
   label,
   copiedLabel,
+  variant = "outline",
 }: {
   title: string;
   label: string;
   copiedLabel: string;
+  variant?: VariantProps<typeof buttonVariants>["variant"];
 }) {
   const [copied, setCopied] = useState(false);
 
@@ -31,7 +36,7 @@ export function SharePlaceButton({
     <button
       type="button"
       onClick={() => void share()}
-      className={buttonVariants({ variant: "outline", size: "sm" })}
+      className={cn(buttonVariants({ variant }), "h-11 rounded-full px-4")}
     >
       <Share2 aria-hidden />
       {copied ? copiedLabel : label}

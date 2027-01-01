@@ -68,6 +68,7 @@ export const places = pgTable(
     tags: text("tags").array().$type<PlaceTag[]>().notNull().default([]),
     latitude: doublePrecision("latitude"),
     longitude: doublePrecision("longitude"),
+    logoUrl: text("logoUrl"),
     photos: text("photos").array().notNull().default([]),
     isActive: boolean("isActive").notNull().default(true),
     createdByAdminId: text("createdByAdminId"),

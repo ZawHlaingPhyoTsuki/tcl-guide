@@ -42,7 +42,7 @@ export function PlaceLocationMap({ place }: { place: Place }) {
     <section
       ref={ref}
       aria-label={t.locationMap.label}
-      className="relative h-56 overflow-hidden rounded-2xl border"
+      className="relative h-64 overflow-hidden rounded-2xl border sm:h-80"
     >
       {near ? (
         <>

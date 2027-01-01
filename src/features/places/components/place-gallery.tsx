@@ -1,111 +1,46 @@
 "use client";
 
-import Image from "next/image";
-import { useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, ImageOff } from "lucide-react";
+import { useState } from "react";
+import { ImageOff } from "lucide-react";
 
-import { PhotoPreviewDialog } from "./photo-preview-dialog";
 import { useDictionary } from "@/i18n/dictionary-provider";
 
+import { PhotoPreviewDialog } from "./photo-preview-dialog";
+
 export function PlaceGallery({ photos, name }: { photos: string[]; name: string }) {
-  const trackRef = useRef<HTMLUListElement>(null);
   const t = useDictionary();
-  const [index, setIndex] = useState(0);
   const [preview, setPreview] = useState<number | null>(null);
 
   if (photos.length === 0) {
     return (
-      <div
-        className="bg-muted text-muted-foreground flex aspect-4/3 w-full flex-col items-center justify-center gap-2 rounded-2xl sm:aspect-video"
-        aria-label={t.gallery.noPhotos}
-      >
+      <div className="flex flex-col items-center gap-2 py-16 text-muted-foreground">
         <ImageOff className="size-6" aria-hidden />
         <span className="text-sm">{t.gallery.noPhotos}</span>
       </div>
     );
   }
 
-  function go(direction: -1 | 1) {
-    const el = trackRef.current;
-    if (!el) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollBy({ left: direction * el.clientWidth, behavior: reduce ? "auto" : "smooth" });
-  }
-
-  function scrollTo(photoIndex: number) {
-    const el = trackRef.current;
-    if (!el) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollTo({ left: photoIndex * el.clientWidth, behavior: reduce ? "auto" : "smooth" });
-  }
-
-  const arrow =
-    "bg-background/90 text-foreground hover:bg-background absolute top-1/2 hidden size-9 -translate-y-1/2 items-center justify-center rounded-xl border shadow-sm outline-offset-2 focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-0 md:flex";
-
   return (
-    <div className="relative overflow-hidden rounded-2xl border bg-muted shadow-sm">
-      <ul
-        ref={trackRef}
-        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scrollable region needs keyboard focus
-        tabIndex={0}
-        aria-label={t.gallery.photosOf(name)}
-        onScroll={(e) => {
-          const el = e.currentTarget;
-          setIndex(Math.round(el.scrollLeft / el.clientWidth));
-        }}
-        className="flex snap-x snap-mandatory overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden"
-      >
+    <>
+      <div className="grid grid-cols-3 gap-0.5">
         {photos.map((photo, i) => (
-          <li
+          <button
             key={photo}
-            className="relative aspect-4/3 w-full shrink-0 snap-center sm:aspect-video"
+            type="button"
+            onClick={() => setPreview(i)}
+            aria-label={t.gallery.expand(i + 1, photos.length)}
+            className="relative aspect-3/4 overflow-hidden bg-muted -outline-offset-2 focus-visible:outline-2"
           >
-            <Image
+            {/* oxlint-disable-next-line nextjs/no-img-element -- external/storage URL */}
+            <img
               src={photo}
-              alt={i === 0 ? name : `${name} photo ${i + 1}`}
-              fill
-              className="object-cover"
-              preload={i === 0}
-              sizes="(max-width: 1024px) 100vw, 640px"
+              alt={i === 0 ? name : ""}
+              loading={i < 6 ? "eager" : "lazy"}
+              className="absolute inset-0 size-full object-cover"
             />
-            <button
-              type="button"
-              onClick={() => setPreview(i)}
-              aria-label={t.gallery.expand(i + 1, photos.length)}
-              className="absolute inset-0 cursor-zoom-in outline-offset-2 focus-visible:outline-2"
-            />
-          </li>
+          </button>
         ))}
-      </ul>
-
-      {photos.length > 1 ? (
-        <>
-          <button
-            type="button"
-            onClick={() => go(-1)}
-            disabled={index === 0}
-            aria-label={t.gallery.previous}
-            className={`${arrow} left-3`}
-          >
-            <ChevronLeft className="size-5" aria-hidden />
-          </button>
-          <button
-            type="button"
-            onClick={() => go(1)}
-            disabled={index === photos.length - 1}
-            aria-label={t.gallery.next}
-            className={`${arrow} right-3`}
-          >
-            <ChevronRight className="size-5" aria-hidden />
-          </button>
-          <span
-            className="absolute right-3 bottom-3 rounded-lg bg-black/70 px-2 py-1 text-xs text-white tabular-nums"
-            aria-live="polite"
-          >
-            {index + 1} / {photos.length}
-          </span>
-        </>
-      ) : null}
+      </div>
 
       {preview !== null ? (
         <PhotoPreviewDialog
@@ -113,15 +48,12 @@ export function PlaceGallery({ photos, name }: { photos: string[]; name: string 
           index={preview}
           placeName={name}
           open
-          onOpenChange={(o) => {
-            if (!o) setPreview(null);
+          onOpenChange={(open) => {
+            if (!open) setPreview(null);
           }}
-          onIndexChange={(i) => {
-            setPreview(i);
-            scrollTo(i);
-          }}
+          onIndexChange={setPreview}
         />
       ) : null}
-    </div>
+    </>
   );
 }

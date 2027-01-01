@@ -30,6 +30,7 @@ export type PlaceMutation = {
   tags?: PlaceTag[];
   latitude?: number | null;
   longitude?: number | null;
+  logoUrl?: string | null;
   photos?: string[];
   isActive?: boolean;
 };
@@ -63,6 +64,7 @@ export type Place = {
   tags: PlaceTag[];
   latitude: number | null;
   longitude: number | null;
+  logoUrl: string | null;
   photos: string[];
   isActive: boolean;
   createdAt: Date;
